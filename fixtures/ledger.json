@@ -1,0 +1,12 @@
+{
+  "source":"imported",
+  "original_kobo":100000000,
+  "events":[
+    {"kind":"reported","id":"t1","kobo":60000000,"outstanding":100000000,"collectible":100000000},
+    {"kind":"confirmed","id":"t1","kobo":60000000,"outstanding":40000000,"collectible":40000000},
+    {"kind":"confirmed","id":"t1","kobo":60000000,"outstanding":40000000,"collectible":40000000},
+    {"kind":"disputed","id":"d1","kobo":10000000,"outstanding":40000000,"collectible":30000000},
+    {"kind":"credit_resolves_dispute","id":"c1","kobo":10000000,"outstanding":30000000,"collectible":30000000},
+    {"kind":"confirmed","id":"t2","kobo":30000000,"outstanding":0,"collectible":0}
+  ]
+}

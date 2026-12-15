@@ -1,0 +1,92 @@
+.desk .deliveries .job {
+  margin-block: 22px;
+  padding-block: 12px;
+  border-top: 1px solid #ccd5da;
+}
+.desk .job h3 {
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: -0.04em;
+}
+.job .badge,
+.job .flag {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 14px;
+  color: var(--le-navy);
+  background: var(--le-lime);
+}
+.job .flag {
+  color: #802c14;
+  background: #fff1e5;
+}
+.jobFacts,
+.jobActions {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  margin: 18px 0;
+}
+.jobFacts {
+  font-size: 14px;
+  color: #465365;
+}
+.jobFacts > div {
+  background: var(--le-paper);
+  padding: 18px;
+  border-radius: 16px;
+  line-height: 1.5;
+}
+.jobFacts strong {
+  display: block;
+  color: var(--le-navy);
+  margin: 6px 0;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.desk .jobActions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+}
+.desk .jobActions form,
+.desk .approval {
+  border: 1px solid #bfc7ce;
+  margin: 0;
+  padding: clamp(14px, 2.2vw, 24px);
+  border-radius: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.desk .jobActions h3 {
+  font-size: 20px;
+  margin: 0;
+}
+.job ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+.job li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.desk .job .stopJob {
+  grid-column: 1 / -1;
+  border: 0;
+  font-size: 14px;
+}
+.desk .approval {
+  margin-block: 20px;
+}
+.desk .jobActions label {
+  min-width: 0;
+}
+.desk .jobActions button {
+  width: 100%;
+}

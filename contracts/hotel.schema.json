@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "const": "simulation"
+    },
+    "now": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "const": "AGO"
+        },
+        "litres": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "enum": [
+            "private",
+            "marketplace",
+            "hybrid"
+          ]
+        },
+        "terms": {
+          "const": "prepaid"
+        }
+      },
+      "required": [
+        "product",
+        "litres",
+        "zone",
+        "deadline",
+        "mode",
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "offers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "seller": {
+            "type": "string",
+            "minLength": 1
+          },
+          "existing": {
+            "type": "boolean"
+          },
+          "price_kobo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "delivery_kobo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "additional_kobo": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "eta": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "seller",
+          "existing",
+          "price_kobo",
+          "delivery_kobo",
+          "additional_kobo",
+          "eta",
+          "expires"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accepted_litres": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "totals_kobo": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "eligible": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excluded": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "saving_kobo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "short_litres": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "disputed_fee_kobo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "totals_kobo",
+        "eligible",
+        "excluded",
+        "saving_kobo",
+        "short_litres",
+        "disputed_fee_kobo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "mode",
+    "now",
+    "request",
+    "offers",
+    "accepted_litres",
+    "expected"
+  ],
+  "additionalProperties": false
+}

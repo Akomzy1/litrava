@@ -1,0 +1,4 @@
+interface:
+  display_name: "LitravaEnergies"
+  short_description: "Build and review the LitravaEnergies site and PWA"
+  default_prompt: "Use $litrava-energies to check this project against its brand and identify the next planned milestone without changing files."

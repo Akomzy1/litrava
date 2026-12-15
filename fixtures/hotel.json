@@ -1,0 +1,12 @@
+{
+  "mode":"simulation",
+  "now":"2027-01-14T08:00:00Z",
+  "request":{"product":"AGO","litres":600,"zone":"Lekki Phase 1","deadline":"2027-01-14T14:00:00Z","mode":"hybrid","terms":"prepaid"},
+  "offers":[
+    {"seller":"A","existing":true,"price_kobo":125500,"delivery_kobo":1800000,"additional_kobo":0,"eta":"2027-01-14T13:00:00Z","expires":"2027-01-14T08:30:00Z"},
+    {"seller":"B","existing":false,"price_kobo":127000,"delivery_kobo":400000,"additional_kobo":0,"eta":"2027-01-14T12:00:00Z","expires":"2027-01-14T08:30:00Z"},
+    {"seller":"C","existing":false,"price_kobo":124000,"delivery_kobo":500000,"additional_kobo":0,"eta":"2027-01-14T16:00:00Z","expires":"2027-01-14T08:30:00Z"}
+  ],
+  "accepted_litres":570,
+  "expected":{"totals_kobo":{"A":77100000,"B":76600000,"C":74900000},"eligible":["B","A"],"excluded":{"C":"late"},"saving_kobo":500000,"short_litres":30,"disputed_fee_kobo":0}
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "simulation",
+  "generator": {
+    "opening_l":720,"closing_l":600,"reserve_l":120,"runtime_h":10,
+    "metered_kwh":400,"cost_per_l_kobo":130000,"lead_days":1,
+    "daily_l":[120,160],"review_days":[3,2],
+    "expected_l_per_h":12,"fuel_per_kwh_kobo":39000
+  },
+  "station_comparison":{
+    "litres":40,"rate_per_km_kobo":15000,
+    "stations":[
+      {"id":"A","price_kobo":120000,"extra_km":8,"trip_kobo":4920000},
+      {"id":"B","price_kobo":122000,"extra_km":1,"trip_kobo":4895000}
+    ]
+  },
+  "fuel_card_review":{
+    "litres":50,"unit_kobo":120000,"charge_kobo":6000000,"before_l":12,
+    "cases":[
+      {"after_l":null,"outcome":"insufficient"},
+      {"after_l":12,"outcome":"review"},
+      {"after_l":62,"outcome":"supported"}
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+.desk .trading {
+  container-type: inline-size;
+}
+.trading h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  margin-top: 8px;
+}
+.trading summary {
+  scroll-margin-top: 160px;
+}
+.trading .exchange button {
+  margin-block: 6px;
+}
+.trading .invite {
+  background: var(--le-navy);
+  border-radius: 16px;
+  padding: 4px 18px;
+  margin-block: 18px;
+  color: white;
+}
+.trading .invite summary {
+  color: var(--le-lime);
+}
+.trading .invite summary::after {
+  content: "↗";
+  float: right;
+}
+.desk .trading .invite p {
+  color: white;
+}
+.desk .trading .invite input,
+.desk .trading .invite select {
+  color: var(--le-navy);
+}
+.desk .trading .invite button:not(.light) {
+  background: var(--le-lime);
+  color: var(--le-navy);
+}
+.trading .exchange {
+  background: var(--le-paper);
+  border-radius: 18px;
+  padding: clamp(14px, 3cqw, 30px);
+  margin-block: 16px;
+}
+.trading .exchange h3 {
+  font-size: clamp(22px, 4cqw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-top: 8px;
+}
+.trading .scope-tags,
+.trading .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 18px;
+}
+.scope-tags span {
+  font-size: 14px;
+  background: white;
+  padding: 9px 14px;
+  border-radius: 24px;
+}
+.trading .exchange .clauses {
+  border-left: 3px solid #83b73a;
+  background: white;
+  padding: 16px;
+  margin: 14px 0;
+}
+.clauses blockquote {
+  margin-top: 10px;
+  font-family: var(--le-mono);
+  font-size: 14px;
+}
+.trading .fingerprint {
+  font: 12px / 1.6 var(--le-mono);
+  margin-block: 12px;
+}
+.desk .trading .warn {
+  color: #842e12;
+  font-weight: 700;
+}
+.desk .trading form {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.desk .trading .contract-form {
+  max-width: 760px;
+  align-items: end;
+}
+.desk .trading .contract-form[hidden] {
+  display: none;
+}
+.desk .trading label {
+  min-width: 0;
+}
+.trading .wide {
+  grid-column: 1 / -1;
+}
+.trading summary svg {
+  display: inline;
+  vertical-align: middle;
+}
+@container (min-width: 680px) {
+  .desk .trading .contract-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}

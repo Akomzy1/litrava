@@ -1,0 +1,8 @@
+[
+  {"case":"pending all","orders":false,"fee":false,"existing":false,"dispute":false,"accepted_l":0,"expected_fee_kobo":0},
+  {"case":"ordering only","orders":true,"fee":false,"existing":false,"dispute":false,"accepted_l":600,"expected_fee_kobo":0},
+  {"case":"incumbent","orders":true,"fee":true,"existing":true,"dispute":false,"accepted_l":600,"expected_fee_kobo":0},
+  {"case":"pending shortfall","orders":true,"fee":true,"existing":false,"dispute":true,"accepted_l":570,"expected_fee_kobo":0},
+  {"case":"resolved shortfall","orders":true,"fee":true,"existing":false,"dispute":false,"accepted_l":570,"expected_fee_kobo":570000},
+  {"case":"eligible match","orders":true,"fee":true,"existing":false,"dispute":false,"accepted_l":600,"expected_fee_kobo":600000}
+]

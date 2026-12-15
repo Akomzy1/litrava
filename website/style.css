@@ -1,0 +1,279 @@
+@font-face{font-family:DM;src:url(assets/Sans.woff);font-display:swap}
+@font-face{font-family:DM;src:url(assets/Bold.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Editorial;src:url(assets/Italic.woff);font-style:italic;font-display:swap}
+@font-face{font-family:Small;src:url(assets/Mono.woff);font-display:swap}
+/* The stage stays fixed while Scroll Craft moves the three camera planes. */
+:root {
+  --night: var(--le-navy);
+  --lime: var(--le-lime);
+  --paper: var(--le-paper);
+  --edge: clamp(16px, 5.5vw, 120px);
+  --sc-canvas: var(--night);
+  --sc-ink: white;
+  --sc-accent: var(--lime);
+  --sc-accent-ink: var(--night);
+  --sc-font-text: DM, Arial, sans-serif;
+  --sc-font-display: DM, Arial, sans-serif;
+  --sc-font-mono: Small, monospace;
+  color-scheme: dark;
+}
+body {font: 400 1rem/1.5 var(--sc-font-text); letter-spacing: -.012em}
+button {background: none; border: 0; cursor: pointer; padding: 0; letter-spacing: inherit; min-height: 44px}
+button:focus-visible, a:focus-visible {outline: 2px solid var(--lime); outline-offset: 4px}
+svg {stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; width: 21px; height: 21px; flex-shrink: 0}
+#symbols {position: absolute; width: 0; height: 0}
+[hidden] {display: none !important}
+.skip {
+  position: fixed; top: 8px; left: var(--edge); z-index: 80;
+  padding: 12px 18px; border-radius: 12px; background: var(--lime); color: var(--night);
+  transform: translateY(-160%);
+}
+.skip:focus {transform: none}
+main:focus {outline: none}
+header, footer {
+  position: fixed; left: var(--edge); right: var(--edge);
+  display: flex; align-items: center; justify-content: space-between; z-index: 40;
+}
+header {top: 0; height: clamp(60px, 10svh, 108px); border-bottom: 1px solid #e9f3ff38}
+.wordmark img {width: clamp(125px, 39vw, 224px)}
+nav {display: none}
+.utilities, .ask, .actions, .primary, .more, .more span:first-child, .label, .chapters,
+.chapters button, .stepper, .dialog-top, .close {display: flex; align-items: center}
+.utilities {gap: 6px}
+.ask {padding: 0 10px; gap: 6px; font-size: 13px; border: 1px solid #ffffff70; border-radius: 40px; background: #04122a44; backdrop-filter: blur(12px)}
+.ask svg {color: var(--lime); width: 17px}
+.ask:hover {border-color: var(--lime)}
+#menu {display: grid; place-items: center; width: 44px; margin-right: -10px}
+
+[data-sc-world], .atmosphere, .trace, [data-sc-world-copy] {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+}
+[data-sc-segment] {position: absolute; inset: 0; background: var(--night)}
+[data-sc-segment]:not(:first-child) {opacity: 0}
+.scene {position: absolute; inset: auto 0 0; height: 55%; transform: translate3d(var(--px,0),var(--py,0),0)}
+.lens, .lens img, .lens video {width: 100%; height: 100%}
+.lens.sc-world__poster {position: relative; transform-origin: 74% 52%}
+.lens video {position: absolute; inset: 0; opacity: 0; transition: opacity .3s}
+.lens video.ready {opacity: 1}
+@media (prefers-reduced-motion: no-preference) {
+  .caption.active > :is(h1,h2,p) {animation: arrive .35s ease-out}
+  @keyframes arrive {
+    from {transform: translateY(10px); opacity: .65}
+    to {transform: translateY(0); opacity: 1}
+  }
+}
+.lens img, .lens video {object-fit: cover; object-position: 93% 50%}
+[data-sc-segment]:nth-child(2) img {object-position: 85% 50%}
+[data-sc-segment]:last-child img {object-position: 85% 50%}
+.atmosphere {
+  z-index: 4;
+  background: linear-gradient(180deg,var(--night) 45%,#04122acc 51%,transparent 65%),
+              linear-gradient(0deg,#020c21 1%,#020c21e6 8%,transparent 25%);
+}
+.trace {width: 100%; height: 100%; z-index: 5; color: var(--lime); stroke-width: 2; mask-image: linear-gradient(transparent 48%,black 59%,black 82%,transparent 92%)}
+.trail {stroke-opacity: .46; stroke-width: 1}
+.beacon {stroke-width: 1; fill: #04122a40}
+.beacon circle:last-child {fill: var(--lime)}
+[data-sc-world-copy] {z-index: 20}
+.caption {position: absolute; inset: 14% var(--edge) auto; visibility: hidden}
+.caption.active {visibility: visible; pointer-events: auto}
+.label, .dialog-top span {font: 400 clamp(10px, .86vw, 14px)/1.4 var(--sc-font-mono); text-transform: uppercase; letter-spacing: .095em}
+.label {gap: 10px; color: #eaf2ff}
+.label i {width: 7px; height: 7px; margin: 0 4px; border-radius: 50%; background: var(--lime); outline: 1px solid #c1fe5577; outline-offset: 4px}
+.label b {width: 1px; height: 1em; background: #ffffff66; transform: rotate(18deg)}
+.caption h1, .caption h2 {
+  font: 400 min(15vw,8.65svh)/1.02 var(--sc-font-display);
+  letter-spacing: -.052em; margin: 2svh 0 2.7svh -.05em;
+}
+em {font: italic 400 1em/1.04 Editorial,Georgia,serif; letter-spacing: -.042em; color: var(--lime)}
+.caption p {font-size: 1rem; max-width: 26em; line-height: 1.48; margin: 0; color: #e5ebf5; text-wrap: pretty}
+.actions {gap: 16px; margin-top: 2.8svh}
+.primary {
+  background: var(--lime); color: var(--night); padding: 0 15px; gap: 10px;
+  min-height: 48px; font-size: 14px; font-weight: 700; border-radius: 40px;
+  transition: background .22s, transform .22s;
+}
+.primary svg {transition: transform .22s; width: 18px}
+.primary:hover {background: #daff95; transform: translateY(-2px)}
+.primary:hover svg {transform: translate(2px,-2px)}
+.more {font-size: 14px; gap: 9px; white-space: nowrap}
+.more span:first-child, .stepper button {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ffffff90;
+  justify-content: center; transition: background .2s, color .2s, border-color .2s;
+}
+.more svg {width: 14px}
+.more:hover span:first-child, .stepper button:hover {background: white; color: var(--night); border-color: white}
+footer {bottom: max(3.8svh,env(safe-area-inset-bottom))}
+.chapters {width: 100%; gap: 4vw}
+.chapters button {
+  position: relative; gap: 8px; flex: 1; padding: 0 0 6px;
+  font-size: 15px; color: #c1ccdb; transition: color .2s;
+}
+.chapters button::before, .chapters button::after {content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #ffffff52}
+.chapters button::after {background: var(--lime); height: 2px; transform-origin: left; transform: scaleX(0); transition: transform .4s}
+.chapters button[aria-current], .chapters button:hover {color: white}
+.chapters button[aria-current]::after {transform: scaleX(1)}
+.chapters button[aria-current] svg {color: var(--lime)}
+.chapters img, .stepper {display: none}
+.stepper {gap: 12px}
+.stepper button {display: grid; place-items: center; width: 50px; height: 50px; backdrop-filter: blur(14px); background: #04122a55}
+#previous svg {transform: rotate(180deg)}
+@media (min-width: 660px) {
+  .stepper {display: flex}
+  .chapters {gap: 2vw; width: min(56vw, 890px)}
+  .chapters button {gap: 12px; font-size: clamp(16px,1.32vw,24px); padding-bottom: 16px}
+  .chapters img {display: block; width: min(5.4vw,96px); aspect-ratio: 1.52; object-fit: cover; object-position: 94% center; border-radius: 7px; opacity: .78; transition: opacity .25s, transform .25s}
+  .chapters button[aria-current] img, .chapters button:hover img {opacity: 1}
+  .chapters button:hover img {transform: translateY(-3px)}
+  .chapters svg {display: none}
+  .ask {font-size: 16px; height: 46px; padding: 0 20px; gap: 10px}
+  .ask svg {width: 21px}
+  .label {font-size: clamp(12px,.87vw,15px); gap: 15px}
+  .caption p {font-size: clamp(18px,1.38vw,24px)}
+  .primary {padding: 0 24px; gap: 22px; min-height: clamp(54px,4vw,68px); font-size: clamp(16px,1.16vw,20px)}
+  .primary svg {width: 21px}
+  .more {font-size: clamp(16px,1.12vw,20px); gap: 12px}
+  .more span:first-child {width: 42px; height: 42px}
+  .actions {gap: 2.15vw; margin-top: 4svh}
+}
+@media (min-width: 880px) and (min-height: 551px) {
+  nav {display: flex; position: absolute; left: 52%; transform: translateX(-50%); gap: clamp(26px,3vw,64px); font-size: clamp(15px,1.1vw,20px)}
+  nav button:hover {color: var(--lime)}
+  #menu {display: none}
+  .wordmark img {width: clamp(175px,15.25vw,270px)}
+  header {height: clamp(72px,11.2svh,118px)}
+}
+/* Align the video and fallback poster. Fit the entire cab and tank on phones. */
+@media (orientation: portrait) {
+  [data-sc-waypoint="Diesel"] .lens :is(img, video) {
+    position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+    height: min(100%,98vw);
+    mask-image: linear-gradient(transparent,black 24%,black 83%,transparent);
+  }
+}
+@media (orientation: landscape) {
+  .scene {height: 100%}
+  .lens img, .lens video {object-position: 90% 50%}
+  [data-sc-segment]:nth-child(2) img {object-position: 89% 50%}
+  [data-sc-segment]:last-child img {object-position: 75% 50%}
+  .atmosphere {
+    background: linear-gradient(90deg,#030e25e6,#030e25cd 32%,#030e259c 46%,transparent 69%),
+                linear-gradient(0deg,#020c21f7,transparent 26%),linear-gradient(180deg,#040f2a95,transparent 22%);
+  }
+  .trace {mask-image: linear-gradient(90deg,transparent 32%,black 50%)}
+  .caption {inset: 49% auto auto var(--edge); transform: translateY(-50%); width: max-content; max-width: 60%}
+  .caption h1, .caption h2 {font-size: min(8.3vw,13.1svh); margin: 2.9svh 0 4svh -.05em}
+  .caption p {max-width: min(24em,45vw)}
+  footer {bottom: 5svh}
+}
+@media (min-width: 660px) and (orientation: portrait) {
+  .caption h1, .caption h2 {font-size: min(12vw,8svh)}
+  .caption {top: 12%}
+  .caption p {max-width: 29em}
+}
+@media (max-height: 740px) {
+  .caption h1, .caption h2 {margin-top: 1.7svh; margin-bottom: 2.4svh}
+  .caption p {font-size: clamp(14px,2.3svh,17px)}
+  .actions {margin-top: 2.4svh}
+  footer {bottom: 2.7svh}
+  .primary {min-height: 44px}
+  .chapters button {padding-bottom: 8px}
+}
+@media (max-width: 425px) {
+  .primary {padding: 0 12px; gap: 6px}
+  .actions {gap: 12px}
+  .more {gap: 6px; font-size: 13px}
+}
+@media (max-width: 370px) {
+  .more .play-label {display: none}
+  .more span:first-child {width: 44px; height: 44px}
+  .wordmark img {width: 125px}
+  .ask {font-size: 12px; padding: 0 7px}
+  .chapters button {font-size: 14px; gap: 5px}
+  .label {gap: 8px; letter-spacing: .055em}
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .atmosphere {
+    background: linear-gradient(90deg,#031029f5,#031029bc 48%,transparent 80%),
+                linear-gradient(0deg,#020c21ef,transparent 30%);
+  }
+  .trace {mask-image: linear-gradient(90deg,transparent 38%,black 56%)}
+  header {height: 48px}
+  .wordmark img {width: 146px}
+  .ask {font-size: 13px; height: 40px}
+  .caption {top: 49%}
+  .caption h1, .caption h2 {font-size: 10.6svh; margin: 1svh 0 2svh}
+  .caption p {max-width: 57vw; font-size: clamp(13px,3.35svh,16px); line-height: 1.3}
+  .label {font-size: 10px}
+  .actions {margin-top: 2svh; gap: 14px}
+  .primary {font-size: 14px; padding: 0 12px; gap: 8px}
+  .more {font-size: 13px; gap: 6px}
+  .more span:first-child {width: 32px; height: 32px}
+  .chapters button {padding: 0; font-size: 14px}
+  .chapters img {display: none}
+  .chapters svg {display: block; width: 18px}
+  .stepper button {width: 44px; height: 44px}
+  footer {bottom: 4px}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important; animation: none !important; scroll-behavior: auto !important}
+  .scene, .lens.sc-world__poster, .primary:hover, .primary:hover svg, .chapters button:hover img {transform: none !important}
+  .trace, .lens video {display: none}
+}
+
+html:has(dialog[open]){overflow:hidden}
+dialog{color-scheme:light;width:min(580px,94vw);max-width:100%;max-height:91dvh;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--night);border:none;border-radius:24px;padding:0;box-shadow:0 25px 100px #00102666}
+dialog::backdrop{background:#020c22a8;backdrop-filter:blur(9px)}
+.dialog-inner{padding:clamp(20px,4vw,38px)}
+.dialog-top{justify-content:space-between;margin-bottom:12px}
+.dialog-top span{color:#425745;font-size:12px}
+.close{justify-content:center}
+.close{width:44px;height:44px;border:1px solid #04122a3d;border-radius:100%}
+.close:hover,.suggest:hover{background:var(--lime)}
+dialog h2{font:400 clamp(32px,4vw,44px)/1.06 DM,sans-serif;letter-spacing:-.06em;margin:0 0 20px;outline:0}
+dialog p{margin:0 0 20px;color:#394759;text-wrap:pretty}
+dialog .primary{border:1px solid #0001;font-size:16px;min-height:50px;height:auto;padding:12px 22px;margin-top:14px}
+dialog :focus-visible{outline-color:#204e7c;outline-offset:2px}
+.note,details,.menu-link,.offer{border-top:1px solid #03173429;padding:14px 0}
+.note p,details p{margin:6px 0 0;font-size:15px}
+summary{cursor:pointer;font-weight:700;min-height:36px;padding:6px 0}
+.menu-link,.offer{display:flex;justify-content:space-between;width:100%;align-items:center;gap:8px}
+.menu-link{margin-top:14px}
+.fields{display:flex;gap:12px;margin-bottom:18px}
+.fields label{font-size:13px;flex:1;color:#3b4b5e}
+select{display:block;width:100%;background:white;padding:11px 7px;border:1px solid #b7bfbd;border-radius:8px;font-size:16px;color:var(--night);margin-top:4px}
+.offer{padding:12px 10px}
+.offer.win,.result{background:#e1f6c9;border-radius:10px;border:0}
+.offer div:last-child{text-align:right}
+.offer small{display:block;font-size:13px;color:#455568}
+.result{margin:15px 0;padding:16px;color:var(--night)}
+.tick{display:flex;align-items:center;gap:9px}
+.tick input{accent-color:#163753;width:19px;height:19px}
+.fine{font-size:14px;margin-top:16px}
+.reset{text-decoration:underline}
+.suggest{border:1px solid #41536460;border-radius:20px;padding:8px 15px;text-align:left;margin:6px 6px 0 0;font-size:15px}
+#prompts{margin-top:18px}
+@media(max-width:500px){dialog{font-size:15px}.offer{font-size:14px;padding:11px 4px}.offer small{font-size:11.5px}.dialog-top span{font-size:10px}}
+
+/* Keep each three-line title inside the fixed scroll scene. */
+.caption h2.jet-title{font-size:clamp(52px,min(6.6vw,9.7vh),122px)}
+@media(orientation: portrait){.caption h2.jet-title{font-size:min(11.4vw,6.1svh);margin:1.2vh 0 1.8vh}}
+@media(orientation:landscape) and (max-height:550px){.caption h2.jet-title{font-size:8.1vh;margin:6px 0}}
+.demo-location{display:block;font-size:13px;color:#3b4b5e;margin-bottom:10px}
+.dialog-inner .tick{line-height:1.35}
+.tick input{flex-shrink:0}
+dialog .offer>div{min-width:0}
+dialog .primary{max-width:100%;white-space:normal}
+
+.caption h1.diesel-title{font-size:min(5.75vw,9.7vh,120px)}
+@media(orientation: portrait){.caption h1.diesel-title{font-size:min(9.4vw,6.1svh);margin:1.2vh 0 1.8vh}}
+@media(orientation:landscape) and (max-height:550px){.caption h1.diesel-title{font-size:8.1vh;margin:6px 0}}
+.dialog-inner .tick+.tick{margin-top:16px}
+
+.up {transform: rotate(180deg)}
+@media (max-width: 920px) and (prefers-reduced-motion: no-preference), (max-width: 380px) {
+  .actions .more:not(#playback) {display: none}
+}
+@media (min-width: 921px) and (max-width: 1150px) {
+  #playback .play-label {display: none}
+}

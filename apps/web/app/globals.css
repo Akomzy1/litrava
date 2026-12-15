@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "../../../brand/tokens.css";
+@import "../../../brand/fonts.css";
+
+body {
+  background: var(--le-paper);
+  color: var(--le-navy);
+  font-family: var(--le-body);
+  letter-spacing: -.015em;
+}
+:focus-visible { outline: 3px solid var(--le-focus); outline-offset: 4px }
+.wrap { width: min(1176px, 100% - 32px); margin: auto }
+.skip { position: fixed; top: -100px; background: white; padding: 12px; z-index: 10 }
+.skip:focus { top: 8px; left: 8px }
+header { background: var(--le-navy); position: sticky; top: 0; z-index: 5 }
+.masthead, .panel-top, .service, .status-row, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.masthead { height: 72px }
+.logo { width: clamp(140px,43vw,210px); height: auto }
+.simulation, .location, dt, dd, .service span, footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.simulation {
+  color: var(--le-lime);
+  background: #c1fe550f;
+  border: 1px solid #c1fe5550;
+  border-radius: 32px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  color: white;
+  background: var(--le-navy);
+  margin-block: 20px;
+}
+.hero img { object-fit: cover; object-position: 83% center; z-index: -2 }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,#04122afc 12%, #04122ae8 40%, transparent 78%);
+}
+.hero-copy { padding: 28px 22px 154px }
+.location { font: 12px var(--le-mono); text-transform: uppercase; letter-spacing: .06em }
+dt svg, .service span, .panel p, footer { color: var(--le-muted) }
+.panel p { font-size: 14px; margin-top: 6px }
+.location svg { color: var(--le-lime) }
+h1 { font-size: clamp(42px,13vw,80px); letter-spacing: -.055em; line-height: 1.1; margin: 13px 0 18px }
+em { font-family: var(--le-display); color: var(--le-lime) }
+.hero-copy p:not(.location) { max-width: 390px; color: #edf3fc; text-wrap: pretty }
+.panels { display: grid; gap: 16px }
+.panel { padding: 20px; border-radius: 20px; background: white; border: 1px solid #04122a1a }
+.panel-top { min-height: 44px; margin-bottom: 10px; gap: 8px; flex-wrap: wrap }
+h2 { font-size: clamp(21px, 5.6vw,28px); letter-spacing: -.04em; font-weight: 700 }
+.status-row, .service { min-height: 64px; gap: 8px; border-top: 1px solid #04122a1c }
+dd, .service span { font-size: 14px; gap: 5px }
+dd { color: var(--le-muted) }
+dd[data-state="Available"], dd[data-state="Ready"] { color: var(--le-success) }
+dd[data-state="Unavailable"], .panel p.error { color: var(--le-error) }
+.service { justify-content: flex-start; width: 100%; font-size: 15px; text-align: left; opacity: 1 }
+.service img { width: 42px; height: 36px; object-fit: cover; object-position: 87%; border-radius: 8px }
+.service span { margin-left: auto; font-size: 13px }
+footer { gap: 8px; flex-wrap: wrap; padding: 24px 0; font-size: 14px }
+footer a { min-height: 44px; color: var(--le-navy); font-weight: bold }
+footer a:hover { text-decoration: underline }
+
+@media (min-width: 650px) {
+  .wrap { width: min(1176px, 90%) }
+  .masthead { height: 84px }
+  .simulation { font-size: 15px; padding: 8px 16px }
+  .hero-copy { padding: 46px 5% }
+  .hero-copy p:not(.location) { font-size: 18px; max-width: min(45vw,425px) }
+  .hero::before { background: linear-gradient(90deg,#04122afc 4%, #04122acc 37%, transparent 78%) }
+  .hero img { object-position: 76% 54% }
+  .hero { margin-block: 32px 24px }
+  .panel { padding: 24px 28px }
+  .service { gap: 14px; font-size: 17px }
+  .service img { width: 62px; height: 42px }
+  .status-row, .service { min-height: 72px }
+  .service span, dd { font-size: 15px }
+}
+@media (min-width: 900px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+}
+
+.coverage { margin-bottom: 20px }
+.coverage form { margin-top: 18px }
+.criteria, .pin { display: grid; gap: 14px; align-items: end }
+.criteria { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+.criteria :where(label:first-child), .criteria button { grid-column: 1 / -1 }
+.coverage label, .coverage summary, .saved { font-size: 14px; font-weight: 600 }
+.coverage label { min-width: 0 }
+.coverage input:not([type="checkbox"]), .coverage select {
+  display: block; font-size: 16px; font-weight: 400; width: 100%; min-height: 46px;
+  padding: 8px; margin-top: 5px; border: 1px solid var(--le-line);
+  border-radius: 10px; background-color: white; color: var(--le-navy)
+}
+.coverage summary, .preferences label { cursor: pointer; min-height: 44px; padding-block: 12px }
+.preferences { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between }
+.preferences details { flex: 1 1 240px; margin-right: 12px }
+.preferences input[type="checkbox"] { accent-color: var(--le-navy); vertical-align: middle; height: 18px; width: 18px }
+.pin { grid-template-columns: 1fr 1fr; margin-top: 8px }
+.saved { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 16px }
+.saved button { overflow-wrap: anywhere; max-width: 100%; min-height: 44px; cursor: pointer }
+.saved button:last-child { text-decoration: underline }
+.comparison article { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--le-line) }
+.comparison h3, .comparison strong { font-weight: bold; font-size: 18px }
+@media (min-width: 850px) {
+  .criteria { grid-template-columns: minmax(175px,2fr) minmax(85px,1fr) 1.15fr 1.35fr auto }
+  .criteria label:first-child, .criteria button { grid-column: auto }
+  .comparison article div:last-child { text-align: right }
+}
+@media (max-width: 849px) {
+  .criteria label:nth-of-type(4) { grid-column: 1 / -1 }
+}
+
+.access-link {
+  display: inline-flex;
+  gap: 14px;
+  min-height: 48px;
+  align-items: center;
+  border-radius: 30px;
+  margin-top: 20px;
+  padding: 0 18px;
+  color: var(--le-navy);
+  font-weight: 700;
+  background: var(--le-lime);
+}
+.access-link:hover { background: white }

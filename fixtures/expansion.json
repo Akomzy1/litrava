@@ -1,0 +1,53 @@
+{
+  "pms": {
+    "opening_full_km": 45000,
+    "closing_full_km": 45450,
+    "subsequent_fills_l": [
+      20,
+      30
+    ],
+    "km_per_l": 9,
+    "vehicles": 20,
+    "monthly_each_kobo": 250000,
+    "monthly_total_kobo": 5000000
+  },
+  "jet_a1": {
+    "invoiced_l": 10000,
+    "initial_tickets_l": [
+      6000,
+      3800
+    ],
+    "extra_ticket_l": 100,
+    "price_kobo": 150000,
+    "initial_difference_kobo": 30000000,
+    "credit_note_kobo": 15000000,
+    "applied_kobo": 9000000,
+    "outstanding_credit_kobo": 6000000
+  },
+  "jet_a1_quotes": {
+    "litres": 10000,
+    "currency": "NGN",
+    "offers": [
+      {
+        "seller": "A",
+        "unit_kobo": 150000,
+        "service_kobo": 18000000,
+        "deferred_fee_kobo": 0
+      },
+      {
+        "seller": "B",
+        "unit_kobo": 151000,
+        "service_kobo": 3000000,
+        "deferred_fee_kobo": 8000000
+      }
+    ],
+    "upfront_kobo": [
+      1518000000,
+      1513000000
+    ],
+    "deferred_case_kobo": [
+      1518000000,
+      1521000000
+    ]
+  }
+}

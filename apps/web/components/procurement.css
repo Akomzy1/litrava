@@ -1,0 +1,105 @@
+.desk .procurement > details {
+  border: 0;
+}
+.desk .procurement > details > summary {
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  padding-block: 6px;
+}
+.desk .procurement summary span {
+  background: var(--le-lime);
+  border-radius: 20px;
+  display: inline-block;
+  font: 12px var(--le-mono);
+  padding: 6px 10px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.procurement .headline {
+  margin-block: 24px 10px;
+}
+.procurement [role="status"] {
+  font-size: 14px;
+  color: #465365;
+  margin-bottom: 12px;
+}
+.desk .procurement .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 18px;
+}
+.desk .procurement .plan {
+  gap: 18px;
+  max-width: none;
+}
+.desk .procurement [hidden] {
+  display: none;
+}
+.desk .procurement .fields,
+.procurement .quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  gap: 16px;
+  margin-block: 12px;
+}
+.procurement .fields label,
+.procurement .plan > * {
+  min-width: 0;
+}
+.procurement .slip {
+  background: var(--le-paper);
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 18px;
+  min-width: 0;
+  margin-block: 8px;
+}
+.procurement .slip.best {
+  background: #ecf9d5;
+  box-shadow: inset 0 4px var(--le-lime);
+}
+.procurement .slip .tick {
+  font-size: 18px;
+}
+.desk .procurement h3 {
+  margin-block: 12px 6px;
+  line-height: 1.25;
+}
+.desk .procurement .grand {
+  font: 600 clamp(28px, 3vw, 42px) / 1.35 var(--le-body);
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.desk .procurement p {
+  margin-block: 10px 16px;
+}
+.desk .procurement .caution {
+  display: block;
+  color: #802c14;
+  background: #fff1e5;
+  padding: 12px;
+  border-radius: 10px;
+}
+.procurement .deal {
+  margin-top: 24px;
+  border-top: 1px solid #bec6cb;
+  padding-top: 26px;
+}
+.procurement .sort {
+  max-width: 230px;
+}
+.desk .procurement button:disabled {
+  cursor: default;
+}
+@media (max-width: 560px) {
+  .desk .procurement .actions button {
+    width: 100%;
+  }
+  .desk .procurement .kicker {
+    font-size: 11px;
+  }
+  .desk .procurement .plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

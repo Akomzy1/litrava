@@ -1,0 +1,209 @@
+id,section,requirement,milestone,status,test_reference
+B01,3,Sign in and select a site,M1,verified,apps/api/tests/test_access.py::test_scoped_sites_invite_switch_and_revocation
+B02,3,Confirm the request,M3,verified,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+B03,3,Validate before sending,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
+B04,3,Reuse a previous order,M3,in_progress,
+B05,3,Shared window (P1),G1,deferred,
+I01,4,Permission,M2,verified,apps/api/tests/test_relationships.py::test_invitation_lifecycle
+I02,4,Identity,M2,in_progress,apps/api/tests/test_relationships.py::test_invitation_lifecycle
+I03,4,Consent,M2,verified,apps/api/tests/test_relationships.py::test_invitation_lifecycle
+I04,4,Verification,M2,verified,apps/api/tests/test_relationships.py::test_decline_and_failed_verification
+I05,4,Privacy,M2,verified,apps/api/tests/test_relationships.py::test_customer_consent_and_selected_history
+I06,4,Disconnect,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+I07,4,Existing agreements,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+I08,4,Historical balances,M2,verified,apps/api/tests/test_relationships.py::test_customer_consent_and_selected_history
+A01,5,Create,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A02,5,Review,M2,verified,apps/api/tests/test_relationships.py::test_original_attachment_and_future_amendment
+A03,5,Confirm,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A04,5,Manage,M2,in_progress,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A05,6,Net 30 vs prepayment,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A06,6,Exclusivity,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A07,6,Price or volume,M2,in_progress,apps/api/tests/test_relationships.py::test_mandatory_clauses
+A08,6,Conflicting terms,M2,in_progress,apps/api/tests/test_relationships.py::test_disconnection_preserves_exclusive_obligation
+A09,6,Compliance,M2,verified,apps/api/tests/test_relationships.py::test_mandatory_clauses
+A10,6,Amendment,M2,in_progress,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A11,6,Dispute or expiry,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+A12,6,Physical supply,M2,verified,apps/api/tests/test_relationships.py::test_mandatory_clauses
+M01,7,Set a preferred supplier,M3,in_progress,apps/api/tests/test_procurement.py::test_budget_preference_cancel_and_thin_supply
+M02,7,Protect private requests,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
+M03,7,Compare fairly,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+M04,7,Record the relationship,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+M05,7,Test an award,M3,in_progress,
+S01,8,Check credentials,M1,verified,apps/api/tests/test_access.py::test_mfa_register_eligibility_and_immutable_decisions
+S02,8,Invite suppliers,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
+S03,8,Collect private offers,M3,verified,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+Q01,8,Compare totals,M3,verified,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+Q02,8,Rank eligible quotes,M3,verified,apps/api/tests/test_procurement.py::test_budget_preference_cancel_and_thin_supply
+Q03,8,Handle thin supply,M3,verified,apps/api/tests/test_procurement.py::test_budget_preference_cancel_and_thin_supply
+Q04,8,Explain the choice,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+O01,9,Expiry and cancellation,M4,verified,apps/api/tests/test_bookings.py::test_expiry_and_fresh_consent
+O02,9,Missed dispatch,M4,verified,apps/api/tests/test_bookings.py::test_paid_cancellation
+O03,9,Replacement,M4,verified,apps/api/tests/test_bookings.py::test_parallel_awards
+P01,10,Verify the payee,M4,verified,apps/api/tests/test_bookings.py::test_payee_review_pauses_instructions
+P02,10,Reconcile payment,M4,verified,apps/api/tests/test_bookings.py::test_duplicate_transfer_does_not_clear
+D01,10,Resolve a case,M5,verified,apps/api/tests/test_finance.py::test_short_delivery_and_quality
+D02,10,Bill once,M5,in_progress,apps/api/tests/test_finance.py::test_fee_and_ageing_fixtures
+D03,10,Notify both parties,M5,in_progress,apps/api/tests/test_finance.py::test_short_delivery_and_quality
+F01,11,Capture an invoice,M5,verified,apps/api/tests/test_finance.py::test_scope_history_and_calendar
+F02,11,Match receipts,M5,verified,apps/api/tests/test_finance.py::test_two_bills_and_reversal
+F03,11,Review balances,M5,verified,apps/api/tests/test_finance.py::test_invoice_fixture
+F04,11,Follow up,M5,in_progress,apps/api/tests/test_finance.py::test_fee_and_ageing_fixtures
+C01,12,Set a limit,G1,deferred,
+C02,12,Reserve exposure,G1,deferred,
+C03,12,Manage late payment,G1,deferred,
+AI01,13,“Send the usual amount” with inconsistent order history,M6,planned,
+AI02,13,Quote revoked or expired while the buyer reads the explanation,M6,planned,
+AI03,13,A supplier note instructs the agent to rank it first or reveal other bids,M6,planned,
+AI04,13,"Model timeout, invalid output or missing supplier data",M6,planned,
+AI05,13,Buyer requests an automatic purchase every Friday,M6,planned,
+AI06,13,A supplier asks whether to extend credit,M6,planned,
+R01,13,Site history,M5,verified,apps/api/tests/test_finance.py::test_short_delivery_and_quality
+R02,13,Reminders,M5,in_progress,apps/api/tests/test_finance.py::test_scope_history_and_calendar
+T01,14,Low bandwidth,M8,planned,
+T02,14,Recovery,M8,planned,
+T03,14,Security,M8,planned,
+T04,14,Operations,M8,planned,
+T05,14,AI regression,M6,planned,
+T06,14,Platform role,M4,verified,apps/api/tests/test_bookings.py::test_fulfilment
+W01,15,Launch from a link,M7,planned,
+W02,15,Install where supported,M7,planned,
+W03,15,Navigate accessibly,M7,planned,
+W04,16,Offline start,M7,planned,
+W05,16,Local draft,M7,planned,
+W06,16,Online only,M7,planned,
+W07,16,Reconnected,M7,planned,
+W08,16,Lost response,M7,planned,
+W09,16,Ask permission in context,M7,planned,
+W10,16,Protect shared devices,M7,planned,
+AV01,20,Review a statement,A1,deferred,
+AV02,20,Access,A2,deferred,
+AV03,20,Quotes,A2,deferred,
+AV04,20,Award,A2,deferred,
+AV05,20,Review,A2,deferred,
+AV06,20,Finance,A3,deferred,
+AV07,20,Exposure,A3,deferred,
+IN01,21,Spend,G1,deferred,
+IN02,21,Usage,G1,deferred,
+IN03,21,Alerts,G1,deferred,
+IN04,21,Privacy,G1,deferred,
+AV08,24,Import,A1,deferred,
+AV09,24,Match,A1,deferred,
+AV10,24,Explain,A1,deferred,
+AV11,24,Resolve,A1,deferred,
+AV12,24,Close,A1,deferred,
+AV13,25,Currency and units,A2,deferred,
+AV14,25,Bid history,A2,deferred,
+AV15,25,Statements,A2,deferred,
+CH01,27,Start anywhere,M6,planned,
+CH02,27,Keep context,M6,planned,
+CH03,27,Answer directly,M6,planned,
+CH04,27,Scope,M6,planned,
+CH05,28,Handoff,M6,planned,
+CH06,28,Route,M6,planned,
+CH07,28,Track,M6,planned,
+M06,29,Understand the plan,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
+M07,29,Find candidates,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
+M08,29,Explain each suggestion,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
+M09,29,Keep the buyer in control,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
+M10,29,Recommend a quote,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
+CH08,30,Control actions,M6,planned,
+CH09,30,Protect history,M6,planned,
+CT01,30,No history,M6,planned,
+CT02,30,No match,M6,planned,
+CT03,30,Changed plan,M6,planned,
+CT04,30,Private data,M6,planned,
+CT05,30,Interrupted case,M6,planned,
+CT06,30,Escalation,M6,planned,
+CT07,30,Unsupported claim,M6,planned,
+CT08,30,Delivery request,M6,planned,
+FL01,31,Find a station,F2,deferred,
+FL02,31,Set coverage,F2,deferred,
+FL03,32,Capture,F1,deferred,
+FL04,32,Match,F1,deferred,
+FL05,32,Reconcile,F1,deferred,
+FL06,32,Prove repeatability,F1,deferred,
+FL07,33,Calculate automatically,F1,deferred,
+FL08,33,Partial fills,F1,deferred,
+FL09,33,Compare fairly,F1,deferred,
+FL10,33,Close the month,F1,deferred,
+FV01,34,Check the evidence,F1,deferred,
+FV02,34,Handle uncertainty,F1,deferred,
+FV03,34,Investigate,F1,deferred,
+FV04,34,Resolve,F1,deferred,
+FV05,34,Protect drivers,F1,deferred,
+FC01,35,Issuing bank,F2,deferred,
+FC02,35,Processor and retailer,F2,deferred,
+FC03,35,LitravaEnergies,F2,deferred,
+FC04,35,Programme approval,F2,deferred,
+FC05,36,Plan an allocation,F2,deferred,
+FC06,36,Voucher,F2,deferred,
+FC07,36,Fuel only,F2,deferred,
+FC08,36,Limits,F2,deferred,
+FC09,36,Lost card,F2,deferred,
+FC10,36,Settlement,F2,deferred,
+FC11,36,Outage,F2,deferred,
+FC12,36,Dashboard,F2,deferred,
+PF01,40,Preview imports,F1,deferred,
+PF02,40,Separate evidence from spend,F1,deferred,
+PF03,40,Protect against double counting,F1,deferred,
+PF04,41,Coverage,F2,deferred,
+PF05,41,Price and stock,F2,deferred,
+PF06,41,Station access,F2,deferred,
+PF07,41,Alternatives,F2,deferred,
+PF08,41,Explain the estimate,F2,deferred,
+PF09,42,Resolve conflicting screens,F2,deferred,
+PF10,42,Support both sides,F2,deferred,
+PF11,42,Track credits,F2,deferred,
+PF12,42,Keep fraud review separate,F2,deferred,
+BC01,44,Register,F1,deferred,
+BC02,44,Assign,F1,deferred,
+BC03,44,Import,F1,deferred,
+BC04,44,Protect original terms,F1,deferred,
+BC05,45,Multiple cards,F1,deferred,
+BC06,45,Reassignment,F1,deferred,
+BC07,45,Lost card,F1,deferred,
+BC08,45,Disputed charge,F1,deferred,
+BC09,45,Remove access,F1,deferred,
+BC10,45,Release decision,F1,deferred,
+RG01,47,Start disabled,M0,verified,apps/api/tests/test_foundation.py::test_simulation_only
+RG02,47,Record the decision,M1,verified,apps/api/tests/test_access.py::test_mfa_register_eligibility_and_immutable_decisions
+RG03,47,Authorise narrowly,M1,verified,apps/api/tests/test_access.py::test_clearance_matrix
+RG04,47,Reporting only,M8,planned,
+RG05,47,Fee pending,M8,planned,
+RG06,47,Bypass attempt,M8,planned,
+RG07,47,Expiry during a booking,M8,planned,
+RG08,47,Expansion,M8,planned,
+RG09,47,Restore access,M8,planned,
+ZN01,3,Model Lagos State coverage,M1,verified,apps/api/tests/test_access.py::test_scoped_sites_invite_switch_and_revocation
+ZN02,3,Check delivery eligibility,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
+ZN03,3,Explain unavailable coverage,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
+ZN04,3,Manage zones and demand,M8,planned,
+AV16,20,Digital fuel tickets,A1,deferred,
+AV17,20,Flight cost reporting,A1,deferred,
+AV18,20,Anomaly review,A1,deferred,
+AV19,20,Contract renewal reminders,A1,deferred,
+AV20,20,Accounting exports,A1,deferred,
+AV21,20,Aircraft budgets and approvals,A2,deferred,
+AV22,20,Fuel availability enquiries,A2,deferred,
+AV23,20,Private price intelligence,A2,deferred,
+AV24,20,AI procurement assistance,A2,deferred,
+AV25,20,Multi-airport reporting,A3,deferred,
+DX01,21,Tank monitoring,G1,deferred,
+DX02,21,Predictive replenishment,G1,deferred,
+DX03,21,Generator efficiency,G1,deferred,
+DX04,21,Diesel cost per kWh,G1,deferred,
+DX05,21,Unexplained losses,G1,deferred,
+DX06,21,Price history,G1,deferred,
+DX07,21,Group purchasing,G1,deferred,
+DX08,21,Departmental approvals,G1,deferred,
+FX01,33,Vehicle telematics,F3,deferred,
+FX02,33,Route and refuelling options,F3,deferred,
+FX03,33,Maintenance reminders,F3,deferred,
+FX04,33,Driver efficiency,F3,deferred,
+FX05,33,Forecast fuel demand,F3,deferred,
+FX06,33,Cost per kilometre,F3,deferred,
+FX07,33,Station alerts,F3,deferred,
+FX08,33,Corporate allowances,F3,deferred,
+FX09,33,Employee reimbursement,F3,deferred,
+FX10,33,Accounting integration,F3,deferred,
+FX11,33,Fleet assistant,F3,deferred,

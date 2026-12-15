@@ -1,0 +1,589 @@
+{
+  "notice": "Simulation only. Invented boundaries, points, assignments, supplier evidence, prices and travel times. No live service.",
+  "terms": [
+    {"market": "ng-la", "zone": "Lekki", "supplier": "quay", "exclusive": false},
+    {"market": "ng-la", "zone": "Ikeja", "supplier": "palm", "exclusive": true}
+  ],
+  "markets": [
+    {
+      "code": "ng-la",
+      "state": "Lagos",
+      "label": "Lagos State",
+      "phase": 1,
+      "preview": true
+    },
+    {
+      "code": "ng-fct-abj",
+      "state": "FCT",
+      "label": "Abuja",
+      "phase": 2,
+      "preview": false
+    },
+    {
+      "code": "ng-ri-ph",
+      "state": "Rivers",
+      "label": "Port Harcourt",
+      "phase": 2,
+      "preview": false
+    }
+  ],
+  "zones": [
+    {
+      "market": "ng-la",
+      "name": "Lekki",
+      "lga": "Eti-Osa",
+      "neighbourhood": "Lekki",
+      "point": [
+        3.47,
+        6.45
+      ],
+      "bounds": [
+        3.454,
+        6.438,
+        3.486,
+        6.462
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Victoria Island",
+      "lga": "Eti-Osa",
+      "neighbourhood": "Victoria Island",
+      "point": [
+        3.421,
+        6.428
+      ],
+      "bounds": [
+        3.405,
+        6.416,
+        3.437,
+        6.44
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ikoyi",
+      "lga": "Eti-Osa",
+      "neighbourhood": "Ikoyi",
+      "point": [
+        3.431,
+        6.46
+      ],
+      "bounds": [
+        3.415,
+        6.448,
+        3.447,
+        6.472
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Lagos Island",
+      "lga": "Lagos Island",
+      "neighbourhood": "Lagos Island",
+      "point": [
+        3.389,
+        6.456
+      ],
+      "bounds": [
+        3.373,
+        6.444,
+        3.405,
+        6.468
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ajah",
+      "lga": "Eti-Osa",
+      "neighbourhood": "Ajah",
+      "point": [
+        3.572,
+        6.47
+      ],
+      "bounds": [
+        3.556,
+        6.458,
+        3.588,
+        6.482
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ibeju-Lekki",
+      "lga": "Ibeju-Lekki",
+      "neighbourhood": "Ibeju-Lekki",
+      "point": [
+        3.86,
+        6.5
+      ],
+      "bounds": [
+        3.844,
+        6.488,
+        3.876,
+        6.512
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Epe",
+      "lga": "Epe",
+      "neighbourhood": "Epe",
+      "point": [
+        3.98,
+        6.58
+      ],
+      "bounds": [
+        3.964,
+        6.568,
+        3.996,
+        6.592
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ikeja",
+      "lga": "Ikeja",
+      "neighbourhood": "Ikeja",
+      "point": [
+        3.345,
+        6.6
+      ],
+      "bounds": [
+        3.329,
+        6.588,
+        3.361,
+        6.612
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Maryland",
+      "lga": "Ikeja",
+      "neighbourhood": "Maryland",
+      "point": [
+        3.369,
+        6.57
+      ],
+      "bounds": [
+        3.353,
+        6.558,
+        3.385,
+        6.582
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Yaba",
+      "lga": "Lagos Mainland",
+      "neighbourhood": "Yaba",
+      "point": [
+        3.38,
+        6.51
+      ],
+      "bounds": [
+        3.364,
+        6.498,
+        3.396,
+        6.522
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Surulere",
+      "lga": "Surulere",
+      "neighbourhood": "Surulere",
+      "point": [
+        3.35,
+        6.5
+      ],
+      "bounds": [
+        3.334,
+        6.488,
+        3.366,
+        6.512
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Apapa",
+      "lga": "Apapa",
+      "neighbourhood": "Apapa",
+      "point": [
+        3.36,
+        6.445
+      ],
+      "bounds": [
+        3.344,
+        6.433,
+        3.376,
+        6.457
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Amuwo-Odofin",
+      "lga": "Amuwo-Odofin",
+      "neighbourhood": "Amuwo-Odofin",
+      "point": [
+        3.28,
+        6.45
+      ],
+      "bounds": [
+        3.264,
+        6.438,
+        3.296,
+        6.462
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Festac",
+      "lga": "Amuwo-Odofin",
+      "neighbourhood": "Festac",
+      "point": [
+        3.29,
+        6.47
+      ],
+      "bounds": [
+        3.274,
+        6.458,
+        3.306,
+        6.482
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Oshodi",
+      "lga": "Oshodi-Isolo",
+      "neighbourhood": "Oshodi",
+      "point": [
+        3.348,
+        6.55
+      ],
+      "bounds": [
+        3.332,
+        6.538,
+        3.364,
+        6.562
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Isolo",
+      "lga": "Oshodi-Isolo",
+      "neighbourhood": "Isolo",
+      "point": [
+        3.32,
+        6.535
+      ],
+      "bounds": [
+        3.304,
+        6.523,
+        3.336,
+        6.547
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Alimosho",
+      "lga": "Alimosho",
+      "neighbourhood": "Alimosho",
+      "point": [
+        3.257,
+        6.61
+      ],
+      "bounds": [
+        3.241,
+        6.598,
+        3.273,
+        6.622
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Agege",
+      "lga": "Agege",
+      "neighbourhood": "Agege",
+      "point": [
+        3.32,
+        6.62
+      ],
+      "bounds": [
+        3.304,
+        6.608,
+        3.336,
+        6.632
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ogba",
+      "lga": "Ikeja",
+      "neighbourhood": "Ogba",
+      "point": [
+        3.34,
+        6.64
+      ],
+      "bounds": [
+        3.324,
+        6.628,
+        3.356,
+        6.652
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Ikorodu",
+      "lga": "Ikorodu",
+      "neighbourhood": "Ikorodu",
+      "point": [
+        3.51,
+        6.62
+      ],
+      "bounds": [
+        3.494,
+        6.608,
+        3.526,
+        6.632
+      ],
+      "preview": true
+    },
+    {
+      "market": "ng-la",
+      "name": "Badagry",
+      "lga": "Badagry",
+      "neighbourhood": "Badagry",
+      "point": [
+        2.89,
+        6.42
+      ],
+      "bounds": [
+        2.874,
+        6.408,
+        2.906,
+        6.432
+      ],
+      "preview": true
+    }
+  ],
+  "suppliers": [
+    {
+      "code": "quay",
+      "name": "Palm Quay Demo",
+      "origin": [
+        3.45,
+        6.445
+      ],
+      "capacity_l": 1200,
+      "unit_kobo": 125500,
+      "otif": 93,
+      "resolved": 30,
+      "verified": true,
+      "eligible": true,
+      "discoverable": true,
+      "payment": "prepaid",
+      "rules": [
+        {
+          "market": "ng-la",
+          "zone": "Lekki",
+          "min_l": 100,
+          "delivery_kobo": 1800000,
+          "eta_minutes": 120,
+          "radius_m": 7000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Victoria Island",
+          "min_l": 200,
+          "delivery_kobo": 950000,
+          "eta_minutes": 95,
+          "radius_m": 6000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Ikoyi",
+          "min_l": 100,
+          "delivery_kobo": 1000000,
+          "eta_minutes": 75,
+          "radius_m": 5000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Lagos Island",
+          "min_l": 200,
+          "delivery_kobo": 2300000,
+          "eta_minutes": 150,
+          "radius_m": 9000,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "code": "tide",
+      "name": "Tide House Demo",
+      "origin": [
+        3.462,
+        6.45
+      ],
+      "capacity_l": 800,
+      "unit_kobo": 127000,
+      "otif": 96,
+      "resolved": 25,
+      "verified": true,
+      "eligible": true,
+      "discoverable": true,
+      "payment": "prepaid",
+      "rules": [
+        {
+          "market": "ng-la",
+          "zone": "Lekki",
+          "min_l": 150,
+          "delivery_kobo": 400000,
+          "eta_minutes": 60,
+          "radius_m": 4200,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Ikoyi",
+          "min_l": 250,
+          "delivery_kobo": 890000,
+          "eta_minutes": 90,
+          "radius_m": 6000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Ajah",
+          "min_l": 500,
+          "delivery_kobo": 1650000,
+          "eta_minutes": 150,
+          "radius_m": 15000,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "code": "palm",
+      "name": "Palm Yard Demo",
+      "origin": [
+        3.35,
+        6.57
+      ],
+      "capacity_l": 1600,
+      "unit_kobo": 124000,
+      "otif": 91,
+      "resolved": 14,
+      "verified": true,
+      "eligible": true,
+      "discoverable": true,
+      "payment": "prepaid",
+      "rules": [
+        {
+          "market": "ng-la",
+          "zone": "Ikeja",
+          "min_l": 100,
+          "delivery_kobo": 750000,
+          "eta_minutes": 80,
+          "radius_m": 8000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Maryland",
+          "min_l": 100,
+          "delivery_kobo": 520000,
+          "eta_minutes": 60,
+          "radius_m": 5000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Yaba",
+          "min_l": 400,
+          "delivery_kobo": 1250000,
+          "eta_minutes": 105,
+          "radius_m": 10000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Surulere",
+          "min_l": 500,
+          "delivery_kobo": 1375000,
+          "eta_minutes": 110,
+          "radius_m": 10000,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "code": "arch",
+      "name": "Arch Road Demo",
+      "origin": [
+        3.368,
+        6.51
+      ],
+      "capacity_l": 950,
+      "unit_kobo": 125000,
+      "otif": 90,
+      "resolved": 12,
+      "verified": true,
+      "eligible": true,
+      "discoverable": true,
+      "payment": "prepaid",
+      "rules": [
+        {
+          "market": "ng-la",
+          "zone": "Yaba",
+          "min_l": 150,
+          "delivery_kobo": 500000,
+          "eta_minutes": 70,
+          "radius_m": 4000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Surulere",
+          "min_l": 200,
+          "delivery_kobo": 580000,
+          "eta_minutes": 65,
+          "radius_m": 6000,
+          "verified": true
+        },
+        {
+          "market": "ng-la",
+          "zone": "Lagos Island",
+          "min_l": 300,
+          "delivery_kobo": 1600000,
+          "eta_minutes": 110,
+          "radius_m": 8000,
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

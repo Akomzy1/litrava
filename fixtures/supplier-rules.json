@@ -1,0 +1,4 @@
+[
+  {"market":"ng-la","zone":"Lekki","min_l":200,"delivery_kobo":500000,"eta_minutes":85,"radius_m":4500},
+  {"market":"ng-la","zone":"Ikoyi","min_l":300,"delivery_kobo":850000,"eta_minutes":90,"radius_m":6000}
+]

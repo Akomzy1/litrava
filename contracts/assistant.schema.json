@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["answer","as_of","citations","missing","assumptions","next_action"],
+  "properties":{
+    "answer":{"type":"string","minLength":1,"maxLength":3000},
+    "as_of":{"type":"string","format":"date-time"},
+    "citations":{"type":"array","maxItems":12,"items":{"type":"object","additionalProperties":false,"required":["record_id","version"],"properties":{"record_id":{"type":"string","minLength":1},"version":{"type":"integer","minimum":1}}}},
+    "missing":{"type":"array","items":{"type":"string"}},
+    "assumptions":{"type":"array","items":{"type":"string"}},
+    "next_action":{"enum":["ask","open_form","review_draft","review_handoff","none"]},
+    "draft_id":{"type":"string","minLength":1}
+  },
+  "if":{"properties":{"next_action":{"enum":["review_draft","review_handoff"]}}},
+  "then":{"required":["draft_id"]}
+}

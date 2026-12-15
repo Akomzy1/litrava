@@ -1,0 +1,25 @@
+{
+  "name": "litrava-energies",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup:local": "python tools/setup_local.py",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start:web": "npm run start -w apps/web",
+    "lint": "biome lint apps/web/app apps/web/components apps/web/tests apps/web/lib/status.ts",
+    "typecheck": "tsc --noEmit -p apps/web",
+    "test:web": "tsx --tsconfig apps/web/tsconfig.json --test apps/web/tests/status.test.tsx",
+    "test:e2e": "playwright test --config apps/web/playwright.config.ts",
+    "schema": "node tools/schema.mjs",
+    "schema:check": "node tools/schema.mjs --check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.0",
+    "@playwright/test": "^1.56.0",
+    "openapi-typescript": "^7.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

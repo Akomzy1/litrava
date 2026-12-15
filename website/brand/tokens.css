@@ -1,0 +1,30 @@
+/* LitravaEnergies 1.0 • Load once in the application shell. */
+:root {
+  --le-navy: #04122A;
+  --le-lime: #C1FE55;
+  --le-paper: #F4F6EE;
+  --le-white: #FFFFFF;
+  --le-muted: #425368;
+  --le-line: #CDD5DF;
+  --le-focus: #204E7C;
+  --le-success: #146145;
+  --le-review: #855000;
+  --le-error: #A42532;
+  --le-body: "DM Sans", Arial, sans-serif;
+  --le-display: "Playfair Display", Georgia, serif;
+  --le-mono: "DM Mono", monospace;
+  --le-space-1: 4px;
+  --le-space-2: 8px;
+  --le-space-3: 12px;
+  --le-space-4: 16px;
+  --le-space-6: 24px;
+  --le-space-8: 32px;
+  --le-space-12: 48px;
+  --le-corner: 12px;
+  --le-dialog: 24px;
+  --le-target: 44px;
+  --le-transition: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --le-transition: 0ms; }
+}

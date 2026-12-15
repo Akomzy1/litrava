@@ -1,0 +1,117 @@
+.desk .finance > details {
+  border: 0;
+}
+.desk .finance > details > summary {
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  padding-block: 6px;
+}
+.desk .finance summary span,
+.finance .statusTag {
+  background: var(--le-lime);
+  display: inline-block;
+  border-radius: 20px;
+  font: 12px var(--le-mono);
+  padding: 6px 12px;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.desk .finance .headline {
+  margin: 16px 0 10px;
+}
+.desk .finance .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.finance .invoice {
+  padding: 18px 0;
+  border-top: 1px solid #bdc5ca;
+}
+.desk .finance h3 {
+  font-size: clamp(22px, 2.5vw, 34px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 14px 0 8px;
+}
+.desk .finance p {
+  margin: 12px 0;
+}
+.desk .finance form {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #bdc5ca;
+  border-radius: 16px;
+}
+.desk .finance label {
+  min-width: 0;
+  max-width: 400px;
+}
+.finance .figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+.finance .figures > div {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--le-paper);
+  color: #465365;
+  font-size: 14px;
+}
+.finance .figures strong {
+  display: block;
+  font: 600 clamp(21px, 2.2vw, 29px) / 1.18 var(--le-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--le-navy);
+  margin-top: 8px;
+}
+.finance .invoice .figures > div:nth-child(4) {
+  background: var(--le-navy);
+  color: white;
+}
+.finance .invoice .figures > div:nth-child(4) strong {
+  color: var(--le-lime);
+}
+.desk .finance .warning,
+.desk .finance .casePanel,
+.desk .finance .advice {
+  background: #fff1e5;
+  color: #7f301c;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.desk .finance .advice {
+  background: #e9f9d4;
+  color: var(--le-navy);
+}
+.finance pre {
+  font: 13px / 1.6 var(--le-mono);
+  white-space: pre-wrap;
+  background: var(--le-paper);
+  padding: 14px;
+  border-radius: 14px;
+}
+.finance ol {
+  padding-left: 24px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.desk .finance .kicker {
+  flex-wrap: wrap;
+}
+@media (max-width: 560px) {
+  .desk .finance .actions button {
+    width: 100%;
+  }
+  .desk .finance .figures > div {
+    padding: 14px;
+  }
+  .desk .finance summary span {
+    margin-left: 4px;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LitravaEnergies: Build website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/build_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "LitravaEnergies: Preview website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/preview_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Test website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/test_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

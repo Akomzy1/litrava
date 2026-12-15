@@ -1,0 +1,401 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LitravaEnergies: Verify project documents",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/verify_kit.py"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/verify_kit.py"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "LitravaEnergies: Verify brand",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/verify_brand.py"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/verify_brand.py"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "LitravaEnergies: Sync brand and rebuild preview",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/sync_brand.py"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "tools/sync_brand.py"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "LitravaEnergies: Build website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/build_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "LitravaEnergies: Preview website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/preview_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Test website",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/test_site.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "LitravaEnergies: Prepare simulation",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "tools/setup_local.py"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Start database",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "--env-file",
+        ".env",
+        "up",
+        "-d",
+        "--wait",
+        "db"
+      ],
+      "windows": {
+        "command": "docker"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Stop database",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "compose",
+        "--env-file",
+        ".env",
+        "stop",
+        "db"
+      ],
+      "windows": {
+        "command": "docker"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Migrate",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/api/.venv/bin/python",
+      "args": [
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/apps/api/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/apps/api"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Seed demo",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/api/.venv/bin/python",
+      "args": [
+        "-m",
+        "app.seed"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/apps/api/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/apps/api"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Start API",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/api/.venv/bin/python",
+      "args": [
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/apps/api/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/apps/api"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Test API",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/api/.venv/bin/python",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/apps/api/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/apps/api"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: Lint API",
+      "type": "process",
+      "command": "${workspaceFolder}/apps/api/.venv/bin/python",
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/apps/api/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/apps/api"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: dev:web",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev:web"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: start:web",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "start:web"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: build",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: lint",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: schema",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "schema"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: schema:check",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "schema:check"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: test:web",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:web"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: typecheck",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LitravaEnergies: test:e2e",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:e2e"
+      ],
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

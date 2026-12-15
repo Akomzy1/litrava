@@ -1,0 +1,152 @@
+{
+  "mode": "simulation",
+  "market": "Lagos State",
+  "product": "AGO",
+  "sites": {
+    "Lekki Phase 1": {
+      "enabled_in_demo": true,
+      "offers": [
+        {
+          "seller": "A",
+          "unit_kobo": 125500,
+          "delivery_kobo": 1800000,
+          "hour_wat": 14,
+          "min_l": 300,
+          "max_l": 1500
+        },
+        {
+          "seller": "B",
+          "unit_kobo": 127000,
+          "delivery_kobo": 400000,
+          "hour_wat": 13,
+          "min_l": 300,
+          "max_l": 1500
+        },
+        {
+          "seller": "C",
+          "unit_kobo": 124000,
+          "delivery_kobo": 500000,
+          "hour_wat": 17,
+          "min_l": 300,
+          "max_l": 1500
+        }
+      ]
+    },
+    "Ikeja": {
+      "enabled_in_demo": true,
+      "offers": [
+        {
+          "seller": "A",
+          "unit_kobo": 125500,
+          "delivery_kobo": 500000,
+          "hour_wat": 14,
+          "min_l": 500,
+          "max_l": 1500
+        },
+        {
+          "seller": "B",
+          "unit_kobo": 127000,
+          "delivery_kobo": 1200000,
+          "hour_wat": 13,
+          "min_l": 300,
+          "max_l": 1000
+        }
+      ]
+    },
+    "Yaba": {
+      "enabled_in_demo": true,
+      "offers": [
+        {
+          "seller": "B",
+          "unit_kobo": 127000,
+          "delivery_kobo": 600000,
+          "hour_wat": 14,
+          "min_l": 500,
+          "max_l": 1000
+        },
+        {
+          "seller": "B",
+          "unit_kobo": 127000,
+          "delivery_kobo": 600000,
+          "hour_wat": 14,
+          "min_l": 500,
+          "max_l": 1000
+        }
+      ]
+    },
+    "Epe": {
+      "enabled_in_demo": false,
+      "offers": []
+    },
+    "Badagry": {
+      "enabled_in_demo": true,
+      "offers": []
+    }
+  },
+  "cases": [
+    {
+      "site": "Lekki Phase 1",
+      "litres": 600,
+      "deadline": 15,
+      "best": "B",
+      "count": 2,
+      "total_kobo": 76600000
+    },
+    {
+      "site": "Lekki Phase 1",
+      "litres": 600,
+      "deadline": 12,
+      "best": null,
+      "count": 0,
+      "total_kobo": null
+    },
+    {
+      "site": "Ikeja",
+      "litres": 600,
+      "deadline": 15,
+      "best": "A",
+      "count": 2,
+      "total_kobo": 75800000
+    },
+    {
+      "site": "Ikeja",
+      "litres": 300,
+      "deadline": 15,
+      "best": "B",
+      "count": 1,
+      "total_kobo": 39300000
+    },
+    {
+      "site": "Yaba",
+      "litres": 600,
+      "deadline": 15,
+      "best": "B",
+      "count": 1,
+      "total_kobo": 76800000
+    },
+    {
+      "site": "Yaba",
+      "litres": 1500,
+      "deadline": 15,
+      "best": null,
+      "count": 0,
+      "total_kobo": null
+    },
+    {
+      "site": "Epe",
+      "litres": 600,
+      "deadline": 15,
+      "best": null,
+      "count": 0,
+      "total_kobo": null
+    },
+    {
+      "site": "Badagry",
+      "litres": 600,
+      "deadline": 15,
+      "best": null,
+      "count": 0,
+      "total_kobo": null
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+// Demonstrations only. No data collection, submit endpoints or external services.
+(() => {
+const panel=document.getElementById('panel'), content=document.getElementById('content');
+const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>';
+const money=n=>'₦'+n.toLocaleString('en-US');
+const action=(text,name)=>'<button class="primary" data-dialog="'+name+'">'+text+arrow+'</button>';
+const explain=(heading,body)=>'<div class="note"><strong>'+heading+'</strong><p>'+body+'</p></div>';
+const menu=(text,attr)=>'<button class="menu-link" '+attr+'>'+text+arrow+'</button>';
+const questions=[
+ ['Can I place a fuel order today?','No. This is an interactive preview of the proposed Lagos State pilot. All figures and suppliers here are fictional. No orders, messages or payments leave your device.'],
+ ['Who sells and delivers the diesel?','The independent supplier would quote, invoice and arrange delivery. The buyer pays that supplier directly. LitravaEnergies would own no stock, fleet or stations.'],
+ ['Can I keep my current supplier?','Yes. The plan supports private invitations and existing agreements. Comparing other suppliers would require your consent and compatible contract terms.'],
+ ['Can a buyer pay on credit?','New pilot orders would require prepayment. Existing credit terms could be recorded without changing them. Later credit options depend on separate supplier or finance partner approval.'],
+ ['How would quality issues be handled?','Keep the supplier invoice, meter ticket and delivery evidence together. A buyer can flag a discrepancy for review. A qualified independent provider would assess fuel quality.'],
+ ['Where would this be available?','Lagos State is the first market. Each site depends on eligible local suppliers, volume and timing. Abuja and Port Harcourt would follow separate reviews. Other commercially viable Nigerian cities are planned for Phase 3. No location is live.'],
+ ['Can I use a company fuel card?','The planned first fleet trial would import supported statements from existing issuers. LitravaEnergies would never ask for your PIN or full card number. New branded cards and vouchers would require separate partner approvals.'],
+ ['Does a card charge prove a refill?','A charge records a payment. The company would review receipts, vehicle capacity and independent evidence where available. A discrepancy needs investigation before any conclusion.'],
+ ['Would you offer Jet A-1 services?','The first study would check invoices and credits at one Lagos airport. Private procurement, multi-airport reporting and partner financing would each need separate approval. Authorised suppliers handle all physical operations.'],
+ ['What would it cost?','Pricing is still under review. Software subscriptions and a possible matching fee for suppliers are separate proposals. The demo has no charges.']
+];
+const pages={
+ menu:['Navigation','Explore',()=>[['The platform','about'],['For suppliers','suppliers'],['FAQs','faq'],['Explore Diesel','diesel'],['Explore Fleet','petrol'],['Explore Aviation','aviation']].map(([text,target])=>menu(text,'data-dialog="'+target+'"')).join('')],
+ about:['Platform preview','How it works',()=>'<p>LitravaEnergies is a proposed fuel procurement platform for Nigerian businesses and households. The proposed pilot covers prepaid diesel in eligible zones across Lagos State. Availability depends on the delivery site.</p>'+explain('01   ·   Choose who to invite','Keep your usual supplier or request private quotes from eligible alternatives where your contract allows.')+explain('02   ·   Compare the full cost','Review the price per litre, delivery charge and arrival time together. You decide which offer to accept.')+explain('03   ·   Keep a record','Pay the independent supplier directly. Match delivery evidence with the invoice and flag discrepancies for review.')+menu('Explore Diesel','data-dialog="diesel"')+menu('Explore Fleet','data-dialog="petrol"')+menu('Explore Aviation','data-dialog="aviation"')],
+ suppliers:['For independent suppliers','Keep control of your quotes.',()=>'<p>In the proposed pilot, you propose service areas, minimum quantities and delivery fees for each area. You set the price and delivery window, invoice your customer and arrange transport.</p>'+explain('Bring existing customers','Invite a buyer to keep records under agreed terms. Existing relationships would carry no per-litre matching charge.')+explain('Quote privately','Choose whether to appear in discovery. Other suppliers cannot see your bid. The buyer chooses on cost, timing and eligibility.')+explain('Reconcile your invoices','Confirm payments and track disputed amounts separately. The platform would never guarantee a buyer’s debt.')+action('See the buyer’s view','quotes')],
+ faq:['LitravaEnergies','Common questions',()=>questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')],
+ diesel:['Lagos State  /  Pilot preview','Diesel services',()=>
+  '<p>Plan a purchase for your home, business or estate. The proposed pilot starts with prepaid orders in eligible areas.</p>'+
+  explain('01   /   Find suppliers or invite your own','Ask for a shortlist by location, volume, timing and budget. Keep existing contracts and renewal dates. Compare private offers only where your terms allow.')+
+  menu('Compare sample quotes','data-dialog="quotes"')+
+  explain('02   /   Follow each order','Review approvals and supplier updates. Match delivered litres to meter tickets and invoices. Record quality concerns for independent review. Track balances and disputed charges.')+
+  menu('Check a delivery','data-dialog="delivery"')+
+  explain('03   /   Plan the next refill','Later tools could connect tank sensors, forecast refills, compare prices and estimate generator costs. Review unusual losses, set approval limits or coordinate group purchases with independent suppliers.')+
+  menu('Estimate generator costs','data-dialog="generator"')+
+  explain('For suppliers','Manage customers, private quotes, payment confirmations, receivables and performance. New credit would depend on approved partners.')+
+  menu('Supplier guide','data-dialog="suppliers"')+menu('Ask LitravaEnergies','data-dialog="ask"')],
+ delivery:['Diesel  /  Fictional delivery','Did the full order arrive?',()=>
+  '<p>An estate ordered 600 L. Compare the recorded volume with the order before accepting the invoice.</p><label class="demo-location">Received quantity<select id="received"><option value="570">570 L</option><option value="600">600 L</option></select></label><div class="result" id="variance" aria-live="polite"></div><p class="fine">Volume and quality are separate checks. A meter ticket cannot certify fuel quality. This preview sends no claims or payments.</p>'+menu('All diesel services','data-dialog="diesel"')],
+ generator:['Diesel  /  Future example','When should we reorder?',()=>
+  '<p>A generator used 120 L over 10 hours and produced 400 kWh. Fuel cost ₦1,300/L. The tank now holds 600 L, including a 120 L reserve.</p><label class="demo-location">Expected use per day<select id="daily"><option value="120">120 L</option><option value="160">160 L</option></select></label><label class="tick"><input type="checkbox" id="validTank" checked>Complete, reliable meter and tank readings</label><div class="result" id="estimate" aria-live="polite"></div><p class="fine">Fictional usage and one-day delivery lead time. The estimate excludes maintenance and other costs. No automatic order.</p>'+menu('All diesel services','data-dialog="diesel"')],
+ petrol:['Petrol · PMS  /  Planned','Fleet services',()=>
+  '<p>Designed for company vehicles and drivers. Independent stations sell and dispense petrol. All examples are fictional.</p>'+
+  explain('01   /   Keep your fuel cards','Import supported statements. Digitise receipts and odometer readings, then match each purchase to a driver and vehicle. Review cost per kilometre and monthly budgets.')+
+  menu('Check a fleet report','data-dialog="fleet"')+
+  explain('02   /   Review unusual charges','Compare the card debit with receipts, tank capacity and purchase history. Future integrations could add GPS, pump records and vehicle fuel readings.')+
+  menu('Investigate a card charge','data-dialog="evidence"')+
+  explain('03   /   Find a suitable station','Compare petrol prices, stock reports, card acceptance and the extra cost of a detour. Set fuel allowances and review reimbursement requests.')+
+  menu('Compare two stations','data-dialog="stations"')+
+  explain('Future integrations','Explore route planning, maintenance reminders, driver efficiency comparisons, fuel forecasts and accounting exports. Vouchers and bank-issued LitravaEnergies cards need separate approvals.')+
+  menu('Ask about fleet spending','data-dialog="ask"')],
+ evidence:['Petrol  /  Fictional evidence','Was fuel received?',()=>
+  '<p>A card shows ₦60,000 for 50 L. The receipt agrees and the assigned vehicle was at the station. The tank started at 12 L.</p><label class="demo-location">Independent tank evidence<select id="sensor"><option value="none">No reliable reading</option><option value="12">12 L after the visit</option><option value="62">62 L after the visit</option></select></label><div id="risk" class="result" aria-live="polite"></div><p class="fine">The example assumes a tank that can hold 62 L and validated readings after the reporting window. A human reviewer must hear both parties. No automatic penalties.</p>'+menu('All fleet services','data-dialog="petrol"')],
+ stations:['Petrol  /  Future example','Which stop costs less?',()=>
+  '<p>For 40 L of petrol, A charges ₦1,200/L with an 8 km detour. B charges ₦1,220/L with a 1 km detour. Both accept the sample card.</p><label class="tick"><input type="checkbox" id="detour" checked>Estimate extra driving at ₦150/km</label><label class="tick"><input type="checkbox" id="stock" checked>B has a current stock confirmation</label><div id="trip" class="result" aria-live="polite"></div><p class="fine">Illustrative prices and distances. These estimates do not change a route or reserve fuel.</p>'+menu('All fleet services','data-dialog="petrol"')],
+ quotes:['Diesel   /   Illustrative quotes','Compare delivered costs',()=>`
+ <p>Choose a sample Lagos State site, starting with a hotel in Lekki. All prices and coverage are fictional.</p>
+ <label class="demo-location">Delivery site<select id="zone"><option>Lekki Phase 1</option><option>Ikeja</option><option>Yaba</option><option>Epe</option><option>Badagry</option></select></label>
+ <div class="fields"><label>Diesel volume<select id="litres">${[300,500,600,1000,1500].map(v=>'<option '+(v===600?'selected':'')+' value="'+v+'">'+v+' litres</option>').join('')}</select></label>
+ <label>Arrival by · WAT<select id="deadline">${[12,13,14,15,17,18].map(v=>'<option '+(v===15?'selected':'')+' value="'+v+'">'+(v===12?12:v-12)+' pm</option>').join('')}</select></label></div>
+ <div id="offers" aria-live="polite"></div><button class="reset" id="reset">Reset example</button>`+menu('All diesel services','data-dialog="diesel"')],
+ fleet:['Petrol  /  Sample report','What did the fleet use?',()=>'<p>Proposed reporting for vehicles your business runs. This sample uses two full-tank readings and an existing card statement.</p>'+explain('Vehicle 07   ·   450 km travelled','Opening mileage 45,200 km. Closing mileage 45,650 km. The card shows purchases of 20 L and 30 L at ₦1,200/L between these readings.')+'<label class="tick"><input type="checkbox" id="full" checked>Both readings were taken at a full tank</label><div id="mileage" class="result" aria-live="polite"></div><p class="fine">A card charge alone cannot confirm fuel entered a vehicle. Any discrepancy needs human review.</p>'+menu('All fleet services','data-dialog="petrol"')],
+ aviation:['Jet A-1   /   Research','Aviation services',()=>'<p>Three proposed stages for flight operators and their suppliers. The examples use fictional figures. No bookings or credit applications are available.</p>'+explain('01   /   Flight costs and reconciliation','Start at one Lagos airport. Match tickets to contracts and invoices, flag unusual charges and follow credits. Explore flight reports, contract reminders and accounting exports.')+menu('Review a sample invoice','data-dialog="air"')+explain('02   /   Private fuel procurement','After approval, ask for supplier options, check reported availability, compare private offers and route spend for budget approval. Operators retain their agreements.')+menu('Compare sample offers','data-dialog="avquote"')+explain('03   /   Multi-airport accounts','Review spending and payments by airport and currency. Approved partners could later offer buyer credit and supplier invoice financing.')+'<p class="fine">Authorised suppliers handle fuel and aircraft refuelling. Each airport and service needs separate approval.</p>'+menu('Return to diesel','data-go="0"')],
+ avquote:['Jet A-1   /   Fictional offers','What changes the total?',()=>'<p>Compare 10,000 L at one airport. Both offers are in naira with zero tax in this example.</p><label class="tick"><input id="deferred" type="checkbox">Add ₦80,000 for deferred terms on B</label><div id="avtotals" aria-live="polite"></div><p class="fine">This example compares amounts only. Payment dates and eligibility need separate review. No offers have been requested.</p>'+menu('All aviation services','data-dialog="aviation"')],
+ air:['Jet A-1  /  Sample reconciliation','Does the invoice match?',()=>'<p>A charter operator receives an invoice for 10,000 L at ₦1,500 per litre. Two delivery tickets account for 9,800 L.</p><div class="result" id="gap" aria-live="polite"></div><button class="primary" id="ticket">Include a missing 100 L ticket</button><p class="fine">A flagged amount needs review. A credit note and an applied credit are separate records.</p><div id="credit-note"></div>'+menu('All aviation services','data-dialog="aviation"')],
+ ask:['Guided demo   /   No live AI','Ask LitravaEnergies',()=>'<p>Choose a sample question to preview the answers a buyer or supplier could receive.</p><div id="conversation" aria-live="polite"></div><div id="prompts"></div>']
+};
+function renderQuotes(){
+ const l=+document.getElementById('litres').value, deadline=+document.getElementById('deadline').value;
+ const zone=document.getElementById('zone').value;
+ const sample={
+  'Lekki Phase 1':[['A',1255,18000,14,300,1500],['B',1270,4000,13,300,1500],['C',1240,5000,17,300,1500]],
+  Ikeja:[['A',1255,5000,14,500,1500],['B',1270,12000,13,300,1000]],
+  Yaba:[['B',1270,6000,14,500,1000]],Epe:[],Badagry:[]
+ }[zone] || [];
+ const quotes=sample.filter(r=>l>=r[4] && l<=r[5]).map(([name,unit,fee,h])=>({name,unit,fee,h,total:l*unit+fee,late:h>deadline}));
+ if(!quotes.length){
+   const why=zone==='Epe'?'This sample zone is paused. Choose another site.':sample.length?'No supplier covers this volume. Try 600 litres.':'No eligible suppliers in this example. Choose another site.';
+   document.getElementById('offers').innerHTML='<p class="result">'+why+'</p>';return
+ }
+ const usual=quotes.find(q=>q.name==='A'), sorted=quotes.sort((a,b)=>a.late-b.late||a.total-b.total||a.h-b.h), best=sorted[0];
+ const outcome=best.late?'No offer meets the deadline. Try a later time.': 'Supplier '+best.name+' has the lowest on-time total.'+(usual&&!usual.late&&usual.total>best.total?' You save '+money(usual.total-best.total)+' against your usual supplier.':'');
+ document.getElementById('offers').innerHTML=sorted.map(q=>`<div class="offer ${q===best&&!q.late?'win':''}"><div><strong>Supplier ${q.name}${q.name==='A'?' · Usual':''}</strong><small>${money(q.unit)}/L + ${money(q.fee)} delivery</small></div><div><strong>${money(q.total)}</strong><small>${q.h-12} pm · ${q.late?'Too late':q===best?'Best fit':'On time'}</small></div></div>`).join('')+'<p class="result">'+outcome+'</p>';
+}
+const samples=[
+ ['Who can supply me?','Start with your area, litres, deadline and payment needs. In this example Supplier B can deliver 600 L in Lekki by 1 pm. No suppliers have been contacted.','Compare quotes','quotes'],
+ ['I received 570 L instead of 600 L.','That leaves 30 L to review. Keep the meter ticket and invoice together, then ask the supplier to check the difference. This preview cannot submit a case.','Read the FAQs','faq'],
+ ['Can I bring my own customers?','Yes. A supplier could invite existing buyers to keep their agreed terms and record deliveries without a per-litre matching fee.','Supplier guide','suppliers'],
+ ['Can you find Jet A-1 suppliers?','Private matching is a future option. The operator would specify an airport, volume, timing and payment terms. Only eligible suppliers allowed by its agreement could be considered. No enquiry has been sent.','Explore aviation','aviation'],
+ ['When should we reorder diesel?','A forecast needs complete readings and a delivery lead time. Explore how changing the daily use affects the reserve date. No order is placed.','Try the estimate','generator'],
+ ['Did Vehicle 07 receive the petrol?','A card charge alone cannot establish a refill. Review independent evidence and ask the driver and station for clarification.','Review evidence','evidence'],
+ ['Can I keep my fuel cards?','The planned fleet service would accept existing statements and match them with mileage records. It would not control your cards.','Open sample report','fleet']
+];
+function open(name){
+ const [group,title,body]=pages[name];
+ document.getElementById('category').textContent=group;document.getElementById('panel-title').textContent=title;
+ content.innerHTML=body(); if(!panel.open)panel.showModal();
+ panel.scrollTop=0;document.getElementById('panel-title').focus({preventScroll:true});
+ if(name==='delivery'){
+  const input=document.getElementById('received');
+  input.onchange=()=>{const gap=600-Number(input.value);document.getElementById('variance').textContent=gap?gap+' L short. Keep the ticket and invoice together and ask the supplier to review the difference.':'The recorded quantity matches the order. Review the invoice and quality evidence separately.'};input.onchange()
+ }
+ if(name==='generator'){
+  const daily=document.getElementById('daily'), valid=document.getElementById('validTank');
+  const update=()=>{const days=(600-120)/Number(daily.value);
+   document.getElementById('estimate').textContent=valid.checked?'12 L/hour · ₦390/kWh in fuel costs. At this rate the reserve is reached in '+days+' days. Review a refill in '+(days-1)+' days.':'Deliveries only. Check missing readings before estimating consumption, cost or refill dates.'};
+  daily.onchange=valid.onchange=update;update()
+ }
+ if(name==='evidence'){
+  const sensor=document.getElementById('sensor');
+  sensor.onchange=()=>{document.getElementById('risk').textContent=({none:'Insufficient evidence. The charge and location alone cannot verify a refill.',12:'50 L difference. ₦60,000 under review. No loss or misconduct has been established.',62:'The 50 L increase supports the recorded purchase. Retain the supporting evidence.'})[sensor.value]};sensor.onchange()
+ }
+ if(name==='stations'){
+  const detour=document.getElementById('detour'), stock=document.getElementById('stock');
+  const update=()=>{const cost=detour.checked?150:0,a=40*1200+8*cost,b=40*1220+cost;
+   document.getElementById('trip').textContent='A · '+money(a)+(stock.checked?' | B · '+money(b)+'. '+(detour.checked?'B costs an estimated ₦250 less including the detour.':'A costs ₦800 less at the pump. Driving costs excluded.'):' | B · Recheck required. Compare again once stock is confirmed.')};
+  detour.onchange=stock.onchange=update;update()
+ }
+ if(name==='quotes'){
+  for(const select of content.querySelectorAll('select'))select.onchange=renderQuotes;
+  document.getElementById('reset').onclick=()=>{document.getElementById('zone').value='Lekki Phase 1';document.getElementById('litres').value='600';document.getElementById('deadline').value='15';renderQuotes()};renderQuotes()
+ }
+ if(name==='avquote'){
+  const input=document.getElementById('deferred');
+  input.onchange=()=>{
+   const a=10000*1500+180000, b=10000*1510+30000+(input.checked?80000:0);
+   document.getElementById('avtotals').innerHTML=explain('A · '+money(a),'₦1,500/L plus ₦180,000 service charge. Upfront.')+explain('B · '+money(b),'₦1,510/L plus ₦30,000 service charge.'+(input.checked?' Deferred payment fee of ₦80,000.':' Upfront.'))+'<p class="result">'+(a<b?'A':'B')+' costs '+money(Math.abs(a-b))+' less.</p>'
+  };input.onchange()
+ }
+ if(name==='air'){
+  const btn=document.getElementById('ticket');let extra=false;
+  const update=()=>{let amount=extra?100:200;document.getElementById('gap').innerHTML='<strong>'+amount+' L to review · '+money(amount*1500)+'</strong><br>Invoice less '+(extra?'9,900':'9,800')+' L of supporting tickets.';btn.textContent=extra?'Remove the extra ticket':'Include a missing 100 L ticket';btn.setAttribute('aria-pressed',extra);document.getElementById('credit-note').innerHTML=extra?explain('Example follow-up','If the supplier issues a ₦150,000 credit note and applies ₦90,000, the outstanding credit is ₦60,000.'):''};
+  btn.onclick=()=>{extra=!extra;update()};update()
+ }
+ if(name==='fleet'){
+  const check=document.getElementById('full');check.onchange=()=>{document.getElementById('mileage').textContent=check.checked?'450 km ÷ 50 L = 9 km/L or 11.1 L per 100 km. ₦60,000 spent, equivalent to ₦133.33/km.':'50 L purchased. Add two verified full-tank readings to estimate consumption.'};check.onchange()
+ }
+ if(name==='ask'){
+  samples.forEach(([q,a,cta,d])=>{
+   const button=document.createElement('button');button.textContent=q;button.className='suggest';
+   button.onclick=()=>{document.getElementById('conversation').innerHTML=explain(q,a)+action(cta,d);panel.scrollTo(0,0)};
+   document.getElementById('prompts').append(button)
+  })
+ }
+}
+document.addEventListener('click',e=>{const name=e.target.closest('[data-dialog]')?.dataset.dialog;if(name) open(name)});
+panel.querySelector('.close').onclick=()=>panel.close();
+panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
+})();
