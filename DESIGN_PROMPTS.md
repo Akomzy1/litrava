@@ -1,6 +1,6 @@
 # LitravaEnergies design prompts
 
-**Double L edition · 15 December 2026**
+**Double L edition · 17 December 2026**
 
 Use these prompts in Codex with the project root open. Paste the shared brief with one task. Replace square-bracket fields before sending. For an image generator, use the scene prompt alone, then place the real logo and text in your layout. Keep the existing product plan and approvals intact.
 
@@ -11,7 +11,7 @@ Read AGENTS.md, BRAND.md, brand/README.md, docs/EXPERIENCE.md and the relevant P
 
 Use the founder-approved Double L from brand/logos. For dark headers use horizontal-lime.svg. For paper use horizontal-navy.svg. Preserve its paths, wordmark, proportions and clear space. Reuse brand/tokens.css and brand/fonts.css. Use deep navy #04122A, vivid lime #C1FE55, paper #F4F6EE, white, DM Sans, DM Mono and restrained Playfair Display italic. Never draw a replacement mark.
 
-LitravaEnergies connects independent parties. Suppliers quote, invoice and arrange delivery. The buyer pays the supplier. Keep the proposed Lagos State diesel pilot, where availability depends on the site, distinct from planned fleet reporting and aviation research. Use Nigerian English, litres, naira and WAT. Never invent customers, results, live availability, card issuance, funding, guarantees or approvals.
+LitravaEnergies connects independent parties. Suppliers quote, invoice and arrange delivery. The buyer pays the supplier. Keep the proposed Lagos State diesel pilot, where availability depends on the site, distinct from planned gas services, fleet reporting and aviation research. Use Nigerian English, litres, naira and WAT. Never invent customers, results, live availability, card issuance, funding, guarantees or approvals.
 
 Work mobile-first. Check 360, 390, 768 and 1440 px, text zoom, focus visibility, keyboard navigation, meaningful labels and reduced motion. Use 44 px primary targets. Deliver the requested edit, list files changed and report checks performed, including anything untested. Do not publish.
 ```
@@ -19,7 +19,7 @@ Work mobile-first. Check 360, 390, 768 and 1440 px, text zoom, focus visibility,
 ## 01 · Update the cinematic website
 
 ```text
-Work in website/ on [specific change]. Read design/REFERENCE.md there. Keep one reversible native scroll journey through the diesel terminal, fleet traffic and jet intake. Preserve the lime route and the three direct chapter controls. Keep the main action and availability label visible at every stop. On portrait screens, crop the action below the headline. With reduced motion, let users move directly between chapters without zoom or path movement. Verify the sample dialogs, return journey and menu. Rebuild the portable preview and check it offline.
+Work in website/ on [specific change]. Read design/REFERENCE.md there. Keep one reversible native scroll journey through the diesel terminal, LPG vessel, fleet traffic and jet intake. Preserve the lime route and the four direct chapter controls. Keep the main action and availability label visible at every stop. On portrait screens, crop the action below the headline. With reduced motion, let users move directly between chapters without zoom or path movement. Verify the sample dialogs, return journey and menu. Rebuild the portable preview and check it offline.
 ```
 
 ## 02 · Create a product design reference
@@ -74,7 +74,7 @@ Create a clearly labelled future concept for a customer-owned fleet. Show 450 km
 Read docs/AVIATION.md. Use “Aviation fuel. Intelligently managed.” Present the full roadmap, with the one-airport study first, private procurement later and multi-airport reporting and partner finance subject to approval. Show an illustrative private quote comparison where adding a deferred fee changes the lowest total. Keep live invitations, booking and finance off. Create an aviation research mockup for a Jet A-1 invoice of 10,000 L at ₦1,500/L and 9,800 L in tickets. Show the 200 L difference and ₦300,000 under review. Add a missing 100 L ticket and show the remaining ₦150,000. Distinguish review, accepted adjustment and applied credit. Keep the exercise separate from live ordering and airside operations.
 ```
 
-## 10 · Art direction for the three website scenes
+## 10 · Art direction for the four website scenes
 
 Generate each background separately. Keep grade, weather and time consistent. Place the logo and text later as real assets.
 
@@ -85,6 +85,7 @@ Create a 2.35:1 ultrawide editorial photograph of [scene]. Nigerian setting at b
 | Scene | Replace the scene field with |
 | --- | --- |
 | Diesel | An independent supplier’s unbranded silver diesel tanker on a curved access road beside large cylindrical storage tanks. Keep the cab on the right, with headlights visible and room around the truck |
+| Gas | An unbranded spherical LPG storage vessel on the right, curved steel stairs catching warm terminal lights, pipework below and deep navy space for the caption on the left |
 | Fleet | A low rear three-quarter view of an unbranded passenger car on a divided urban expressway, traffic ahead and a visible lane line beside it |
 | Aviation | A tightly framed, front-facing jet engine on a quiet apron at dusk, intake rim and fan visible, no airline livery |
 
@@ -111,3 +112,17 @@ Use docs/DIESEL.md. Design the Explore Diesel journey from supplier matching thr
 ```text
 Use docs/FLEET.md. Design Explore Fleet around an existing-card customer. Show card, receipt, assignment, odometer, vehicle capacity and independent telemetry as separate evidence. Let the reviewer distinguish missing readings, a 50 L discrepancy and a supported refill. Include a correction path. Compare the two 40 L station options, toggle detour cost and expire a stock report. Keep allowances, issuer cards and integrations clearly staged.
 ```
+
+## Private accounts and gas research
+
+Design the reciprocal invitations and four-source account review from docs/ENTERPRISE.md. Show protected rates, expiring sites, read-only states and the distinction between confirmed and disputed amounts. Keep one Double L and four cinematic scenes. Gas is the second chapter. Include six proposed services and a calculator for equivalent energy output. Keep Abuja access marked as research. Label all inputs as synthetic, retain ₦/km and ₦/kWh, show missing evidence and never present a customer map, supply promise, investment claim or live gas button.
+
+## Gas buyer and supplier preview
+
+Keep the four cinematic chapters and the approved Double L. In Explore Gas place four prominent actions before the six service descriptions. Show Find a Gas Supplier, Become a Gas Supplier, Manage My Gas Business and Compare Energy Costs. Follow docs/GAS_MARKETPLACE.md. Use navy examples, lime highlights and clear labels for fictional status, permission, exclusivity and missing evidence. Make notes optional and temporary. Keep actions keyboard accessible and recheck at 320 px.
+
+## Enterprise 2.0 · current opening
+
+Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.

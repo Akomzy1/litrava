@@ -53,6 +53,45 @@ def seed_access(conn, key):
             zone=zone,
         )
 
+    run(
+        """INSERT INTO site_controls(site,region,asset,centre,sealed)
+            SELECT s.id,coalesce(z.lga,z.market,'Unmapped'),'Tank '||left(s.id::text,6),'Facilities '||left(s.id::text,6),
+              o.kind<>'household' AND o.id<>:hotel
+            FROM sites s JOIN service_zones z ON s.zone_id=z.id JOIN organisations o ON o.id=s.organisation_id
+            ON CONFLICT DO NOTHING""",
+        hotel=key("hotel"),
+    )
+
+    # Issue the new partition once. Reseeding must never restore a removed grant.
+    laundry = key("hotel-laundry")
+    if run(
+        """INSERT INTO sites(id,organisation_id,zone_id,name,private_point,created_by)
+           SELECT :id,organisation_id,zone_id,'Laundry tank',private_point,'seed'
+           FROM sites WHERE id=:main ON CONFLICT DO NOTHING RETURNING id""",
+        id=laundry,
+        main=key("hotel-main"),
+    ).scalar():
+        run(
+            """INSERT INTO site_controls(site,region,asset,centre,sealed)
+               SELECT :id,region,'Tank B','Laundry',sealed FROM site_controls WHERE site=:main""",
+            id=laundry,
+            main=key("hotel-main"),
+        )
+        run(
+            "INSERT INTO asset_locations VALUES (:id,:org,:main)",
+            id=laundry,
+            org=key("hotel"),
+            main=key("hotel-main"),
+        )
+        run(
+            """INSERT INTO site_grants(organisation_id,member_id,site_id,role,created_by)
+               SELECT :org,:admin,:id,'requester',:admin FROM memberships
+               WHERE id=:admin AND revoked_at IS NULL AND NOT invited AND role='admin'""",
+            org=key("hotel"),
+            admin=key("hotel-member"),
+            id=laundry,
+        )
+
     for n, (alias, org, role, sites) in enumerate(
         [
             ("buyer", "buyer", "admin", ["buyer-site", "mainland"]),
@@ -71,11 +110,19 @@ def seed_access(conn, key):
                 "hotel",
                 "hotel",
                 "admin",
-                ["hotel-main", "hotel-annex", "hotel-epe", "hotel-gap", "hotel-overlap"],
+                [
+                    "hotel-main",
+                    "hotel-annex",
+                    "hotel-epe",
+                    "hotel-gap",
+                    "hotel-overlap",
+                    "hotel-laundry",
+                ],
             ),
             ("tide-finance", "tide", "finance", []),
             ("yard-finance", "yard", "finance", []),
             ("hotel-recipient", "hotel", "staff", ["hotel-main", "hotel-annex"]),
+            ("hotel-requester", "hotel", "staff", ["hotel-main", "hotel-annex"]),
         ],
         1,
     ):
@@ -115,6 +162,7 @@ def seed_access(conn, key):
                         "home": "household",
                         "hotel": "requester",
                         "hotel-recipient": "recipient",
+                        "hotel-requester": "requester",
                     }.get(alias, alias),
                     actor=key("buyer-member") if org == "buyer" else member,
                 )

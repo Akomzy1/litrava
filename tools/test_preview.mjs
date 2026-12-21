@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
-await mkdir('.local/qa142', { recursive: true });
+await mkdir('.local/qa191/regression', { recursive: true });
 const errors = [];
 const source = name => pathToFileURL(path.resolve('website', name+'.html')).href;
 
@@ -15,7 +15,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     page.setDefaultTimeout(90000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('requestfailed',req=>{if(!req.url().startsWith('data:')) errors.push(req.url().slice(0,100))});
-    const shot = async name => page.screenshot({path:'.local/qa142/'+name+'.jpg',quality:86});
+    const shot = async name => page.screenshot({path:'.local/qa191/regression/'+name+'.jpg',quality:86});
     const click = selector => page.locator(selector).first().click();
     const openMenu = name => click('.active [data-dialog="'+name+'"]');
     const choose = async name => {
@@ -25,6 +25,36 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     const wait = ms => page.waitForTimeout(ms);
     const close = () => page.keyboard.press('Escape');
     const contains = async (selector,str) => assert.ok((await page.innerText(selector)).includes(str),str);
+    async function checkRoadmap(width) {
+      const start = '#menu';
+      await click(start);
+      await choose('about');
+      async function states(input, output, labels) {
+        for (const [index, label] of labels.entries()) {
+          await page.selectOption('#'+input, {index});
+          await contains('#'+output,label);
+          assert.ok(await page.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth),input);
+        }
+      }
+      await choose('network');
+      await states('direction','pathInfo',['Invite my supplier','Invite my customer']);
+      await choose('audit');
+      await states('relief','caseInfo',['500 L','₦12,350,000','₦0 outstanding']);
+      await close();
+      await click(start);
+      await choose('gas');
+      await contains('#panel','No gas orders');
+      await choose('gasCase');
+      await states('gasReading','gasGap',['₦350,000','Quantities agree','More evidence needed']);
+      await choose('gas');
+      await choose('energy');
+      assert.ok(await page.locator('#panel-title').evaluate(el=>el===document.activeElement));
+      await shot('energy-'+width);
+      await choose('examples');
+      await states('analysisType','energyResult',['₦186.67','₦120 per km','More evidence needed']);
+      await close();
+      assert.ok(await page.locator(start).evaluate(el=>el===document.activeElement));
+    }
     async function move(percent) {
       await page.evaluate(p=>scrollTo({top:p*(document.documentElement.scrollHeight-innerHeight),behavior:'instant'}),percent);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -53,7 +83,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     for(const [width,height] of [[1440,900],[390,844],[360,640],[768,1024],[320,568],[568,320],[844,390],[1024,768],[720,450],[1280,720],[1366,768]]) {
       await page.setViewportSize({width,height});
       await wait(180);
-      const steps = width===1440||width===390 ? [0,.16,.29,.44,.6,.84,1] : [0,.45,1];
+      const steps = width===1440||width===390 ? [0,.15,.3,.44,.6,.72,.86,1] : [0,.35,.65,1];
       for(const progress of steps) {
         await move(progress);
         const name = width+'-'+Math.round(progress*100);
@@ -100,14 +130,17 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     await page.waitForSelector('main[data-chapter="2"]');
     await click('.chapters [data-go="0"]');
     await page.waitForSelector('main[data-chapter="0"]');
-    await click('[data-dialog="quotes"]');
+    await checkRoadmap(page.viewportSize().width);
+    await click('.caption.active [data-dialog="quotes"]');
     await contains('.win','766,000');
     await page.selectOption('#deadline','12');
     await contains('#offers','No offer');
     await close();
     await move(1);
+    await page.waitForSelector('main[data-chapter="3"]');
+    await move(.64);
     await page.waitForSelector('main[data-chapter="2"]');
-    await move(.48);
+    await move(.35);
     await page.waitForSelector('main[data-chapter="1"]');
     assert.equal(await page.getAttribute('main','data-chapter'),'1');
     await move(0);
@@ -115,7 +148,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     const plain = await browser.newPage({javaScriptEnabled:false});
     await plain.goto('http://127.0.0.1:4500/');
     assert.ok(await plain.locator('.fallback').isVisible());
-    assert.equal(await plain.locator('.fallback h2').count(),3);
+    assert.equal(await plain.locator('.fallback h2').count(),4);
     await plain.close();
     // A missing film must leave the independent supplier's still visible and the UI usable.
     const fallback = await browser.newPage({viewport:{width:390,height:844}});
@@ -189,7 +222,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
       await click('#validTank');
       await contains('#estimate','Check missing readings');
       await close();
-      await click('.chapters [data-go="1"]');
+      await click('.chapters [data-go="2"]');
       await openMenu('petrol');
       await choose('evidence');
       await contains('#risk','Insufficient evidence');
@@ -211,7 +244,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
       await click('#full');
       await contains('#mileage','Add two verified');
       await close();
-      await click('.chapters [data-go="2"]');
+      await click('.chapters [data-go="3"]');
       await openMenu('aviation');
       await choose('avquote');
       await contains('#avtotals','B costs ₦50,000 less');
@@ -228,15 +261,17 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
       await choose('aviation');
       await click('[data-go="0"].menu-link');
       await click('.ask');
-      await click('.suggest');
+      await page.locator('.suggest').filter({hasText:"Who can supply me?"}).click();
       await contains('#conversation','Supplier B');
       await close();
       for(const dialog of ['faq','suppliers','about']){
-        if(width<880) await click('#menu');
-        await click((width<880?'#panel ':'nav ')+'[data-dialog="'+dialog+'"]');
-        if(dialog==='faq') await click('summary');
+        await click('#menu');
+        if(dialog==='suppliers')await click('#suppliers-mobile summary');
+        await click('#panel [data-dialog="'+dialog+'"]');
+        if(dialog==='faq') await click('#panel summary');
         await close();
       }
+      await checkRoadmap(width);
       console.log('Offline demos verified',width);
     }
     await page.emulateMedia({reducedMotion:'no-preference'});
@@ -245,7 +280,7 @@ const source = name => pathToFileURL(path.resolve('website', name+'.html')).href
     assert.equal(await page.locator('video').evaluate(v=>v.videoWidth),960);
     await move(.18);
     await page.waitForFunction(()=>document.querySelector('video')?.currentTime>1);
-    await move(.05);
+    await move(.025);
     await page.waitForFunction(()=>document.querySelector('video')?.currentTime < 1);
     console.log('Offline terminal',await page.locator('video').evaluate(v=>[v.videoWidth,v.currentTime]));
     assert.deepEqual(errors,[]);

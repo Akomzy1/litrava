@@ -2,6 +2,10 @@
 
 Design for one-handed mobile use at 360 px and efficient desktop review. Follow [the brand guide](../BRAND.md) for the Double L, deep navy and vivid lime palette, readable naira amounts, strong focus indicators, clear text labels and 44 px primary targets. Pair severity with words and icons. Test zoom, keyboard navigation, screen reader names and contrast. Prefer plain Nigerian English, litres, WAT and unambiguous dates. No decorative dashboard numbers or claims of guaranteed quality.
 
+## Buyer onboarding
+
+Show both choices at the outset. Buyers can privately invite suppliers they trust or discover new suppliers through LitravaEnergies. Explain that comparing alternatives requires the buyer’s permission, compatible terms and eligible suppliers serving the delivery site. Keep a private invitation private.
+
 ## Location entry
 
 Use Lagos State as the initial market. Offer a searchable list plus an unlisted location path, a clearly labelled sample point and keyboard-accessible site switching. Explain why a site has no result. A service outage, an unrecognised location, a suspended zone and no eligible supplier need distinct next steps. Never replace a missing quote with estimates. The local preview uses ephemeral fictional sites. The M1 workspace checks assigned sites on every private request.
@@ -27,3 +31,17 @@ Use a persistent Simulation label on every screen, document and notification. Cl
 Serve over HTTPS when hosted, loopback for development. Supply manifest, stable ID, standalone display, scope, start URL, names LitravaEnergies, 192 and 512 px icons, install guidance after first value, no mandatory install. Cache only versioned static assets and a generic offline shell. Never cache authenticated HTML or API results, URLs with secrets, proof, requests or conversations.
 
 With device permission persist only litres and preferred time. Clear on logout, context switch and session invalidation. If safe association cannot be established, discard. Label Offline · Draft only. Reconnect refreshes session, site, terms, availability, prices and time before explicit submission. Never background-send queued mutations or chats. Refresh stale versions between actions. Use generic opt-in alerts with secure deep links, in-app history and simulated SMS/email fallback for critical changes. Test permission denial.
+
+## Project 1.7 · Scope and controls
+
+Show recipient, sites, expiry and decline on reciprocal invitations. Distinguish external history from purchase actions. Put unresolved amount, owner, missing evidence and next step first. For Abuja label all assumptions, comparable units, excluded costs and individual site uncertainty. No map or supplier list may reveal unconfirmed coverage.
+
+## Public service menus
+
+Desktop buttons and mobile disclosures share six groups. A badge identifies each upcoming item. Only working examples and the energy calculator can receive focus inside a group. Enter or Space toggles the current group. Up and Down cycle through its actions, and Left and Right move across desktop groups. Tab follows document order. Escape returns to the group control. A second Escape dismisses the mobile drawer. Allow scroll within tall lists and keep the drawer close button visible. Retain direct chapter shortcuts and local Ask Litrava and Get Started routes.
+
+## Gas navigation and participation
+
+The desktop Gas button opens its service list and brings the Gas chapter into view. Arrow Down focuses the calculator. Escape restores focus. On phones, expand Gas in the menu or choose chapter 02 to try Explore Gas. The three status rows are text. Use labelled active controls only inside the separate fictional walkthroughs. A role-specific local note clears on change, discard or exit. No personal fields, tracking, lead submission or persistent storage.
+
+Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.

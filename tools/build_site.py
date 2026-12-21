@@ -10,13 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "website"
 OUTPUT = ROOT / "dist" / "site"
 PUBLIC = (
-    "index.html", "404.html", "robots.txt", "style.css", "story.js", "demo.js",
+    "index.html", "404.html", "robots.txt", "style.css", "story.js", "estimate.js", "energy.js", "gas.js", "services.js", "demo.js",
     "vendor/scrollcraft.css", "vendor/scrollcraft.js", "vendor/LICENSE.txt",
     "brand/tokens.css", "brand/logo.svg", "brand/icon.svg",
     "assets/Bold.woff", "assets/Italic.woff", "assets/Mono.woff", "assets/Sans.woff",
     "assets/dm-mono-license.txt", "assets/dm-sans-license.txt",
     "assets/playfair-display-license.txt",
-    "assets/diesel.webp", "assets/fleet.webp", "assets/aviation.webp",
+    "assets/diesel.webp", "assets/gas.webp", "assets/fleet.webp", "assets/aviation.webp",
     "assets/diesel.mp4", "assets/diesel-mobile.mp4",
 )
 

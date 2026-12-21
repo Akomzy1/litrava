@@ -28,7 +28,7 @@ def test_idempotent_organisations_and_geometry(isolated):
     owner = database(isolated, owner=True)
     fixture = json.loads((ROOT / "fixtures/lagos.json").read_text(encoding="utf8"))
     assert seed(owner) == seed(owner) == {
-        "organisations": 8, "users": 16, "sites": 9, "memberships": 16, "zones": 1 + len(fixture["zones"]),
+        "organisations": 8, "users": 17, "sites": 10, "memberships": 17, "zones": 1 + len(fixture["zones"]),
         "demo_suppliers": len(fixture["suppliers"]),
         "rules": sum(len(s["rules"]) for s in fixture["suppliers"]),
     }
@@ -38,7 +38,7 @@ def test_idempotent_organisations_and_geometry(isolated):
             JOIN memberships m USING (organisation_id)
             JOIN service_zones z ON z.id=s.zone_id
             WHERE ST_Covers(z.boundary, s.private_point) AND NOT z.active
-        """)) == 10  # Includes the hotel director and the separate recipient.
+        """)) == 11  # Includes separate hotel requester, director and recipient.
         assert connection.scalar(text("""
             SELECT count(DISTINCT organisation_id) FROM memberships
         """)) == 8
@@ -107,10 +107,10 @@ async def test_simulation_only(isolated):
         "/api/v1/health": {"get"}, "/api/v1/ready": {"get"},
         "/api/v1/coverage": {"get", "post"},
         **{"/api/v1/"+path:{"get"} for path in (
-            "finance/{month}","files/{identifier}","reports/fee-trial","bookings","booking-alerts","procurement","requests/{identifier}/comparison","relationships","auth/inbox","me","sites","credentials/{credential_id}/evidence","suppliers/{supplier_id}",
+            "origin-reviews","ask","ask/{identifier}","finance/{month}","files/{identifier}","reports/fee-trial","reports/buyer/{version}/{feature}","bookings","booking-alerts","procurement","requests/{identifier}/comparison","reconciliation","relationships","auth/inbox","me","sites","credentials/{credential_id}/evidence","suppliers/{supplier_id}",
             "suppliers/{supplier_id}/eligibility/{zone_id}","policy/records","commands/{key}")},
         **{"/api/v1/"+path:{"post"} for path in (
-            "invoices","cases/{identifier}/events","payment-reports","receipts","allocations","exports","subscriptions","refills",
+            "origin-reviews/{identifier}","subscriptions/downgrade","subscriptions/enable","ask/{identifier}/messages","ask/{identifier}/support","help/{identifier}/events","invoices","cases/{identifier}/events","payment-reports","receipts","allocations","exports","requests/{identifier}/opening","reconciliation/events","reconciliation/export","subscriptions","refills",
             "requests/{identifier}/awards","bookings/{identifier}/confirm","bookings/{identifier}/cancel",
             "bookings/{identifier}/payment-reports","bookings/{identifier}/receipts","bookings/{identifier}/assignments",
             "bookings/{identifier}/milestones","deliveries/{identifier}/responses",

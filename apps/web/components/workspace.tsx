@@ -1,16 +1,19 @@
 "use client";
 
-import { ArrowRight, ArrowLeft, Inbox, MapPin, LogOut, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Inbox, LogOut, MapPin, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import lagoon from "../../../website/assets/lagos.webp";
 import type { components } from "../lib/api";
-import { Jobs } from "./jobs";
+import { Assistant } from "./assistant";
 import { Finance } from "./finance";
+import { Jobs } from "./jobs";
 import { Procurement } from "./procurement";
+import { Reconciliation } from "./reconciliation";
+import { type Action, Register } from "./register";
 import { Relationships } from "./relationships";
-import { Register, type Action } from "./register";
+import { InstallHelp, Reliability, purge } from "./reliability";
 
 type Schema = components["schemas"];
 type Account = Schema["Account"];
@@ -39,6 +42,7 @@ const numbers = [
   "Tide House finance",
   "Palm Yard finance",
   "Hotel recipient",
+  "Hotel requester",
 ];
 
 class Failure extends Error {
@@ -50,15 +54,68 @@ class Failure extends Error {
   }
 }
 
-async function query<T>(path: string, body?: object, headers?: Record<string, string>): Promise<T> {
+let scope = "";
+const uncertain = new Map<string,string>();
+function resetScope(next = "") {
+  if(scope && scope!==next) { purge(); uncertain.clear(); }
+  scope=next;
+}
+
+async function query<T>(path: string, body?: object, headers?: Record<string,string>):Promise<T> {
+  if(!navigator.onLine) throw new Failure("Offline. Nothing was submitted.",409);
+  const key=headers?.["Idempotency-Key"];
+  if(!body || !key) return request<T>(path,body,headers);
+  const original = scope;
+  const signature = JSON.stringify([scope,path,headers?.["If-Match"],body]);
+  const saved = uncertain.get(signature);
+  const id = saved ?? key;
+  const status = document.getElementById("command-status");
+  const lookup=async () => {
+    if(status) status.textContent="Checking status…";
+    try {
+      const receipt=await request<T>(`commands/${id}`);
+      uncertain.delete(signature);
+      return receipt;
+    } catch(e) {
+      if(e instanceof Failure && e.status===404) return;
+      throw new Failure("Check the connection and review this action again.",409);
+    } finally {if(status)status.textContent="";}
+  };
+  if(saved) {
+    const receipt=await lookup();
+    if(receipt)return receipt;
+    if(!window.confirm("No result yet. Retry this identical action with its original reference?"))
+      throw new Failure("Action still unconfirmed.",409);
+  }
+  if(!original || original!==scope) throw new Failure("Refresh your workspace.",409);
+  uncertain.set(signature,id);
+  try {
+    const result=await request<T>(path,body,{...headers,"Idempotency-Key":id,"X-Workspace-Scope":original});
+    uncertain.delete(signature);
+    return result;
+  } catch(e) {
+    if(e instanceof Failure && e.status<500){uncertain.delete(signature);throw e;}
+    const receipt=await lookup();
+    if(receipt)return receipt;
+    throw new Failure("Result unknown. Review and repeat the same action to check or retry.",409);
+  }
+}
+
+async function request<T>(path: string, body?: object, headers?: Record<string, string>): Promise<T> {
   const response = await fetch(`/api/v1/access/${path}`, {
     method: body ? "POST" : "GET",
     body: body ? JSON.stringify(body) : undefined,
-    headers: { "X-Litrava": "workspace", "Content-Type": "application/json", ...headers },
+    headers: {
+      "X-Litrava": "workspace",
+      "Content-Type": "application/json",
+      ...headers,
+    },
     cache: "no-store",
     signal: AbortSignal.timeout(16000),
   });
   const value = await response.json().catch(() => null);
+  if(response.status===401){purge(); resetScope();}
+  if(response.ok && !value && headers?.["Idempotency-Key"]) throw Error("Missing confirmation");
   if (!response.ok) throw new Failure(value?.detail ?? "Please refresh and try again.", response.status);
   return value;
 }
@@ -68,24 +125,58 @@ async function readWorkspace(): Promise<Data> {
   const profiles = await Promise.all(
     account.suppliers.map((s) => query<Schema["Profile"]>(`suppliers/${s.id}`)),
   );
-  const records =
-    account.kind === "operations" ? await query<Schema["Simulation"][]>("policy/records") : [];
+  const records = account.kind === "operations" ? await query<Schema["Simulation"][]>("policy/records") : [];
   const ledger = account.signer ? await query<Schema["Ledger"]>("relationships") : null;
   return { account, profiles, records, ledger };
 }
 
-export function Workspace() {
+export function Workspace(){
+  const [active,activate]=useState(false);
+  return <><InstallHelp active={active} hasPending={()=>uncertain.size>0}/><div role="status" id="command-status" className="pending-operation" /><Session activate={activate}/></>;
+}
+
+function Session({activate}:{activate:(active:boolean)=>void}) {
+  const [offline,disconnected]=useState(false);
+  const [checking,recheck]=useState(0);
+  useEffect(()=>{
+    const lost=()=>{epoch.current++;disconnected(true);};
+    const online=()=>{epoch.current++;recheck(n=>n+1);};
+    const changed=()=>{resetScope();purge();setData(undefined);setStage("loading");online();};
+    window.addEventListener("offline",lost);
+    window.addEventListener("online",online);
+    const channel = typeof BroadcastChannel!=="undefined" ? new BroadcastChannel("workspace-change"):null;
+    channel?.addEventListener("message",changed);
+    return ()=>{window.removeEventListener("offline",lost);window.removeEventListener("online",online);channel?.close();};
+  },[]);
+  function changeTabs(){
+    if(typeof BroadcastChannel!=="undefined"){
+      const channel=new BroadcastChannel("workspace-change");
+      channel.postMessage("refresh");channel.close();
+    }
+  }
   const [stage, setStage] = useState<Stage>("loading");
   const [data, setData] = useState<Data>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [inbox, setInbox] = useState("");
+  const [workspace, chooseWorkspace] = useState("");
   const [mobile, setMobile] = useState("");
   const [code, setCode] = useState("");
   const epoch = useRef(0);
   const context = useRef("");
   const focus = useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{
+    activate(stage==="signed_in" && !offline && !busy);
+  },[activate,stage,offline,busy]);
+  // The sign-in and code steps have no authenticated refresh loop.
+  useEffect(()=>{
+    if(!offline || stage==="signed_in" || stage==="loading") return;
+    const resume=()=>{if(navigator.onLine) disconnected(false);};
+    resume();
+    window.addEventListener("online",resume);
+    return ()=>window.removeEventListener("online",resume);
+  },[offline,stage]);
 
   useEffect(() => {
     if (stage !== "loading") focus.current?.focus();
@@ -95,10 +186,13 @@ export function Workspace() {
     if (stage === "loading" || stage === "signed_in") {
       async function refresh() {
         if (document.hidden || busy) return;
+        if (!navigator.onLine) {disconnected(true);return;}
         const current = ++epoch.current;
         try {
           const fresh = await readWorkspace();
           if (current !== epoch.current) return;
+          resetScope(fresh.account.draft_scope);
+          disconnected(false);
           const scope = [fresh.account.company, fresh.account.role, fresh.account.site_id].join("/");
           if (context.current && context.current !== scope) {
             setNote("");
@@ -109,6 +203,8 @@ export function Workspace() {
           setStage("signed_in");
         } catch (e) {
           if (current !== epoch.current) return;
+          if(!navigator.onLine || !(e instanceof Failure) || e.status>=500){disconnected(true);return;}
+          resetScope(); purge(); disconnected(false);
           setData(undefined);
           setNote("");
           setStage("signed_out");
@@ -117,7 +213,7 @@ export function Workspace() {
           }
         }
       }
-      if (stage === "loading") void refresh();
+      if (stage === "loading" || checking) void refresh();
       const timer = setInterval(refresh, 15000);
       window.addEventListener("focus", refresh);
       window.addEventListener("pageshow", refresh);
@@ -128,7 +224,7 @@ export function Workspace() {
         window.removeEventListener("pageshow", refresh);
       };
     }
-  }, [stage, busy]);
+  }, [stage, busy, checking]);
 
   async function run(work: () => Promise<void>) {
     if (busy) return;
@@ -155,11 +251,14 @@ export function Workspace() {
     void run(async () => {
       const next =
         stage === "signed_out"
-          ? await query<Schema["Step"]>("auth/challenges", { mobile })
+          ? await query<Schema["Step"]>("auth/challenges", workspace ? { mobile, workspace } : { mobile })
           : await query<Schema["Step"]>("auth/verify", { code });
       setCode("");
       setInbox("");
-      if (next.stage === "signed_in") setData(await readWorkspace());
+      if (next.stage === "signed_in") {
+        const fresh=await readWorkspace();
+        purge(); changeTabs(); resetScope(fresh.account.draft_scope); setData(fresh);
+      }
       setStage(next.stage);
     });
   }
@@ -167,18 +266,21 @@ export function Workspace() {
   function logout() {
     void run(async () => {
       await query("logout", {});
+      purge(); resetScope(); changeTabs();
       setData(undefined);
       setStage("signed_out");
       setInbox("");
       setCode("");
-      setMobile("");
+      setMobile(""); chooseWorkspace("");
     });
   }
 
   const act: Action = (path, body, version, message) =>
     void run(async () => {
       if (body && path.endsWith("/export")) {
-        const approved = await query<Schema["Link"]>(path, body, { "If-Match": String(version) });
+        const approved = await query<Schema["Link"]>(path, body, {
+          "If-Match": String(version),
+        });
         const file = new Blob(
           [
             JSON.stringify(
@@ -207,12 +309,14 @@ export function Workspace() {
       } else if (body && version !== undefined) {
         const key = crypto.randomUUID();
         try {
-          await query(path, body, { "Idempotency-Key": key, "If-Match": String(version) });
+          await query(path, body, {
+            "Idempotency-Key": key,
+            "If-Match": String(version),
+          });
         } catch (e) {
           if (e instanceof Failure && e.status < 500) throw e;
           const result = await query<Schema["Receipt"]>(`commands/${key}`).catch(() => null);
-          if (!result)
-            throw new Failure("Could not confirm the change. Refresh to check the record.", 503);
+          if (!result) throw new Failure("Could not confirm the change. Refresh to check the record.", 503);
         }
       } else if (path.endsWith("/evidence")) {
         const file = await query<{
@@ -227,7 +331,10 @@ export function Workspace() {
           .filter(Boolean)
           .join(" · ");
       } else await query(path);
-      setData(await readWorkspace());
+      const fresh=await readWorkspace();
+      if(fresh.account.draft_scope!==scope)changeTabs();
+      resetScope(fresh.account.draft_scope);
+      setData(fresh);
       setNote(message);
     });
 
@@ -236,6 +343,7 @@ export function Workspace() {
       {error ? <p role="alert">{error}</p> : busy ? "Checking…" : note}
     </div>
   );
+  if(offline&&!data)return <section><h1>Offline</h1><p>Connect to check your session. Your first visit needs internet access.</p><button type="button" onClick={()=>recheck(n=>n+1)}>Retry</button></section>;
   if (stage === "loading") return <p role="status">Checking your session…</p>;
   if (!data) {
     const start = stage === "signed_out";
@@ -277,6 +385,7 @@ export function Workspace() {
               }}
             >
               {start ? (
+                <>
                 <label>
                   Demo mobile number
                   <input
@@ -290,6 +399,17 @@ export function Workspace() {
                     onChange={(e) => setMobile(e.target.value)}
                   />
                 </label>
+                <details>
+                  <summary>More than one workspace?</summary>
+                  <label>Choose an existing membership
+                    <select value={workspace} onChange={e=>chooseWorkspace(e.target.value)}>
+                      <option value="">Single membership</option>
+                      <option value="buyer">Buying</option>
+                      <option value="supplier">Supplying</option>
+                    </select>
+                  </label>
+                </details>
+                </>
               ) : (
                 <>
                   <button
@@ -357,6 +477,8 @@ export function Workspace() {
   const active = account.sites.find((s) => s.id === account.site_id);
   return (
     <>
+      <Reliability key={account.draft_scope} account={account} offline={offline}/>
+      {offline ? <button type="button" onClick={()=>recheck(n=>n+1)}>Check connection</button> : <Fragment key={account.draft_scope}>
       <div className="headline">
         <div>
           <span className="kicker">
@@ -371,7 +493,16 @@ export function Workspace() {
           Sign out
         </button>
       </div>
-      <p>Simulation only. Live ordering, dispatch and payments are disabled.</p>
+      <p>
+        Simulation only. Suppliers and basic buyers join free at launch. No live ordering or payments.
+        {account.kind === "buyer" &&
+          " Invite a supplier you trust or discover new suppliers through LitravaEnergies where your terms allow."}
+      </p>
+      <Assistant
+        key={`ask/${account.company}/${account.role}/${account.site_id}`}
+        account={account}
+        query={query}
+      />
       {status}
       <fieldset disabled={busy}>
         {active && (
@@ -389,7 +520,12 @@ export function Workspace() {
                   }
                 >
                   {site.name}
-                  <span>{site.neighbourhood}</span>
+                  <span>
+                    {site.neighbourhood} · {site.region}
+                  </span>
+                  <span>
+                    {site.asset} · {site.centre}
+                  </span>
                 </button>
               ))}
             </section>
@@ -400,6 +536,7 @@ export function Workspace() {
               </span>
               <h2>{active.name}</h2>
               <p>
+                {active.id !== active.location_id && <>{active.location} · </>}
                 {active.neighbourhood} · {active.lga} · {active.state} State
               </p>
               <p>Site role · {active.role}</p>
@@ -409,20 +546,17 @@ export function Workspace() {
         )}
         {((active && ["approver", "requester", "household"].includes(active.role)) ||
           (account.kind === "supplier" && account.role === "dispatcher")) && (
-          <Procurement
-            key={`quotes/${account.company}/${account.site_id}`}
-            account={account}
-            query={query}
-          />
+          <Procurement key={`quotes/${account.company}/${account.site_id}`} account={account} query={query} />
         )}
         <Jobs key={`jobs/${account.company}/${account.site_id}`} account={account} query={query} />
         {(["finance", "admin", "reviewer", "household"].includes(account.role) ||
           active?.role === "approver") && (
-          <Finance
-            key={`finance/${account.company}/${account.site_id}`}
-            account={account}
-            query={query}
-          />
+          <Finance key={`finance/${account.company}/${account.site_id}`} account={account} query={query} />
+        )}
+        {(["finance", "admin", "household"].includes(account.role) ||
+          active?.role === "approver" ||
+          active?.role === "recipient") && (
+          <Reconciliation key={`review/${account.company}/${account.site_id}`} query={query} />
         )}
         {data.ledger && (
           <Relationships key={account.company} account={account} ledger={data.ledger} act={act} />
@@ -430,9 +564,7 @@ export function Workspace() {
         {account.team.length > 0 && (
           <section className="paper">
             <h2>Team access</h2>
-            <p>
-              Invite a fictional colleague or change their sites. Changes end their current sessions.
-            </p>
+            <p>Invite a fictional colleague or change their sites. Changes end their current sessions.</p>
             {account.team.map((person) => (
               <details key={person.id + person.version}>
                 <summary>
@@ -440,8 +572,9 @@ export function Workspace() {
                 </summary>
                 <p>
                   {person.mobile} ·{" "}
-                  {person.sites.map((s) => `${s.neighbourhood} / ${s.role}`).join(", ") ||
-                    "No sites assigned"}
+                  {person.sites
+                    .map((s) => `${s.location} / ${s.asset} / ${s.centre} / ${s.role}`)
+                    .join(", ") || "No sites assigned"}
                 </p>
                 <form
                   onSubmit={(e) => {
@@ -449,7 +582,10 @@ export function Workspace() {
                     const fields = new FormData(e.currentTarget);
                     act(
                       `members/${person.id}/access`,
-                      { role: fields.get("role"), site_ids: fields.getAll("sites") },
+                      {
+                        role: fields.get("role"),
+                        site_ids: fields.getAll("sites"),
+                      },
                       person.version,
                       "Team access saved. Sign in with the assigned number.",
                     );
@@ -471,7 +607,7 @@ export function Workspace() {
                         value={s.id}
                         defaultChecked={person.sites.some((g) => g.id === s.id)}
                       />
-                      {s.name}
+                      {s.name} · {s.asset} · {s.centre}
                     </label>
                   ))}
                   <button type="submit">
@@ -504,6 +640,7 @@ export function Workspace() {
         <ArrowLeft size={17} aria-hidden />
         Public coverage preview
       </Link>
+      </Fragment>}
     </>
   );
 }

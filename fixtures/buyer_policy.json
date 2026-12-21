@@ -1,0 +1,16 @@
+{
+  "context":"local_simulation_only",
+  "priceContext":"Synthetic test units only. No offer prices.",
+  "currency":"NGN",
+  "supplierFeeKobo":0,
+  "supplierBillableEvents":[],
+  "defaultBuyer":"basic",
+  "allowLiveBilling":false,
+  "publicPrices":false,
+  "buyerPlans":{
+    "basic":{"interviewKobo":0,"capabilities":[]},
+    "business":{"interviewKobo":100,"sites":3,"users":10,"capabilities":["supplier_management","multi_site","standard_approvals","invoice_match","basic_flags","limited_ai","reports","file_exchange"]},
+    "enterprise":{"interviewKobo":200,"sites":15,"users":50,"inherits":"business","capabilities":["advanced_approvals","advanced_flags","internal_audit","advanced_ai","board_pack","erp_subject_to_scope"]},
+    "enterprise_plus":{"interviewFloorKobo":300,"limits":"contract_required","inherits":"enterprise","capabilities":["custom_rules","contracted_ai","custom_integrations","account_manager"]}
+  }
+}

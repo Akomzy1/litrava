@@ -172,7 +172,14 @@ async def test_scope_history_and_calendar(client):
             row["version"],
         )
         await write(s, "invoices", data, status=409)
+        await write(s, "invoices", dict(data, history=prior["id"]), status=409)
+        await write(
+            b, f"history/{prior['id']}/respond", dict(confirmed=True, response="confirmed"), 2
+        )
         await write(s, "invoices", dict(data, history=prior["id"]), status=201)
+        await event(b, await current(b), "verify")
+        assert "report" not in (await current(b))["actions"]
+        assert not (await current(b))["notices"]
         r = await current(b)
         link = "files/" + r["files"][0]
         assert (await b.get(link)).json()["checksum"]
@@ -195,10 +202,10 @@ async def test_scope_history_and_calendar(client):
         assert (await desk(b))["refill_litres"] == 700
         await write(b, "refills", dict(reminder, next_date=None), 2)
         assert not (await desk(b))["refill_date"]
-        trial = dict(plan="Business", kobo=120000, month=month, confirmed=True)
+        trial = dict(plan="Business", month=month, confirmed=True)
         await write(b, "subscriptions", trial, status=201)
         await write(b, "subscriptions", trial, status=409)
-        assert (await desk(b))["subscriptions_kobo"] == 120000 and not (await desk(b))["fees_kobo"]
+        assert (await desk(b))["plan_name"] == "business" and not (await desk(b))["fees_kobo"]
 
 
 async def test_two_bills_and_reversal(client):
@@ -218,7 +225,32 @@ async def test_two_bills_and_reversal(client):
         rev = dict(match, invoice=r["id"], kobo=50000000, reverses=next(iter(r["applications"])))
         await write(s, "allocations", rev, r["version"])
         await write(s, "allocations", rev, r["version"] + 1, 409)
+        from test_controls import account, selection
+
+        assert (await desk(s))["receipts"][0]["remaining"] == 0
+
+        async def decide(actor, action, ref, status=200):
+            view = await account(actor)
+            line = next(item for item in view["rows"] if item["id"] == r["id"])
+            token = next(
+                x.split("proposal ")[1].rstrip(".") for x in line["detail"] if "proposal REV-" in x
+            )
+            body = selection(view)
+            body.update(invoice=r["id"], action=action, target=token, reference=ref)
+            h = headers(view["version"])
+            await write(actor, "reconciliation/events", body, status=status, h=h)
+            if status == 200:
+                await write(actor, "reconciliation/events", body, h=h)
+
+        await decide(s, "approve", "SELF-REVIEW", 403)
+        await decide(b, "decline", "DECLINE-1")
+        assert (await desk(s))["receipts"][0]["remaining"] == 0
+        refreshed = next(item for item in (await desk(s))["items"] if item["id"] == r["id"])
+        await write(s, "allocations", rev, refreshed["version"])
+        await decide(b, "approve", "ACCEPT-2")
         assert (await desk(s))["receipts"][0]["remaining"] == 50000000
+        refreshed = next(item for item in (await desk(s))["items"] if item["id"] == r["id"])
+        await write(s, "allocations", rev, refreshed["version"], 409)
 
 
 async def test_short_delivery_and_quality(client):
@@ -257,7 +289,8 @@ async def test_short_delivery_and_quality(client):
         assert row["balance"]["refund"] == 3810000 and not row["fee_kobo"]
         assert (await desk(b))["monthly"]["settled_kobo"] == 72790000
         await event(b, row, "quality", kobo=100000, source="DEMO-BATCH", evidence="DEMO-PHOTO")
-        assert (await jobs(b))[0]["fee_frozen"]
+        assert not (await jobs(b))[0]["fee_frozen"]
+        assert not client.connection.scalar(__import__("sqlalchemy").text("SELECT count(*) FROM match_entries"))
         await event(
             ops, await current(ops), "propose", 409, remedy="no adjustment", evidence="DEMO-PHOTO"
         )

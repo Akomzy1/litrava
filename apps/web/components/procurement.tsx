@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, RefreshCw, Check, MapPin } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { ArrowRight, Check, MapPin, RefreshCw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { components } from "../lib/api";
+import { AskLink } from "./assistant";
 import "./procurement.css";
 
 type S = components["schemas"];
@@ -34,12 +35,12 @@ const kobo = (v: string) => {
   return Number(base) * 100 + Number(frac.padEnd(2, "0"));
 };
 
-function initial(site: string, home: boolean, litres = 600): Plan {
+function initial(site: string, home: boolean, litres = 600, preferred = false): Plan {
   const day = local(Date.now() + 86400000).slice(0, 10);
   return {
     site,
     litres,
-    mode: "marketplace",
+    mode: preferred ? "private" : "marketplace",
     access: "standard",
     recipient: home ? "Household owner" : "Facilities desk",
     frequency: "once",
@@ -165,7 +166,10 @@ function Editor({
           standard: "Standard access",
           compact: "Compact vehicle only",
         })}
-        {select("payment", "Required payment terms", { prepaid: "Prepaid", credit: "Credit required" })}
+        {select("payment", "Required payment terms", {
+          prepaid: "Prepaid",
+          credit: "Credit required",
+        })}
         <label>
           Delivered budget · ₦ (optional)
           <input
@@ -300,7 +304,8 @@ function Review({
             </p>
             <p>
               {c.preferred_match ? "Fits your preference. " : ""}
-              {c.fixed_kobo ? `${money(c.fixed_kobo)}/L fixed. ` : "Price and "}arrival · Awaiting quote
+              {c.fixed_kobo ? `${money(c.fixed_kobo)}/L fixed. ` : "Price and "}
+              arrival · Awaiting quote
             </p>
             {c.existing && (
               <button
@@ -534,7 +539,7 @@ function Reply({
         <>
           <p>
             Delivery charge · {money(r.delivery_kobo ?? 0)}. Confirm stock and include every tax in your
-            prices. Matching fees are disabled.
+                prices. Suppliers participate free at launch.
           </p>
           <form
             className="plan"
@@ -594,10 +599,11 @@ function Reply({
               </label>
               <label>
                 Quote expires · WAT
+                <small>Allow time for review after the reply deadline.</small>
                 <input
                   type="datetime-local"
                   name="expires"
-                  defaultValue={local(r.offer?.expires ?? r.replies_by)}
+                  defaultValue={local(r.offer?.expires ?? r.earliest)}
                   required
                 />
               </label>
@@ -654,7 +660,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
   const site = account.sites.find((s) => s.id === account.site_id);
   const home = account.kind === "household";
   useEffect(() => {
-    const draft = (event: Event) => {
+    const draft = async (event: Event) => {
       if (
         !(event instanceof CustomEvent) ||
         !panel.current ||
@@ -664,8 +670,27 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
         return;
       const litres = event.detail?.litres;
       if (!Number.isInteger(litres) || litres < 1 || litres > 1000000) return;
+      let latest: Desk;
+      try {
+        latest = await query<Desk>("procurement");
+      } catch {
+        warn("Refresh requests to check your suppliers.");
+        return;
+      }
+      if (!panel.current || latest.site !== account.site_id) return;
+      display(latest);
       panel.current.open = true;
-      edit({ plan: initial(account.site_id, home, litres) });
+      edit({
+        plan:
+          event.detail.plan?.site === account.site_id
+            ? event.detail.plan
+            : { ...initial(account.site_id, home, litres, latest.private_default),
+                ...(event.detail.preferred ? {
+                  deadline: date(event.detail.preferred),
+                  earliest: new Date(Date.parse(date(event.detail.preferred))-3600000).toISOString(),
+                  replies_by: new Date(Date.parse(date(event.detail.preferred))-7200000).toISOString(),
+                } : {}) },
+      });
       view(undefined);
       say("");
       warn("");
@@ -673,7 +698,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
     };
     window.addEventListener("refill-draft", draft);
     return () => window.removeEventListener("refill-draft", draft);
-  }, [account.site_id, home]);
+  }, [account.site_id, home, query]);
   function top() {
     requestAnimationFrame(() => panel.current?.scrollIntoView({ block: "start" }));
   }
@@ -713,7 +738,10 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
   const write: Write = async (path, body, version) => {
     const key = crypto.randomUUID();
     try {
-      await query(path, body, { "Idempotency-Key": key, "If-Match": String(version) });
+      await query(path, body, {
+        "Idempotency-Key": key,
+        "If-Match": String(version),
+      });
     } catch (e) {
       if (e instanceof Error && "status" in e && Number(e.status) < 500) throw e;
       await query(`commands/${key}`).catch(() => {
@@ -749,7 +777,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
     });
   }
   return (
-    <section className="paper procurement">
+    <section className="paper procurement" data-unsaved={!!(preview || editing)}>
       <details
         ref={panel}
         onToggle={(e) => {
@@ -786,7 +814,10 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
               <WindowLine plan={preview.item.plan} />
               <Cost o={preview.result.offer} />
               <p>
-                {preview.result.origin} · matching fee {money(preview.result.matching_fee_kobo)}. One
+                {preview.result.centre} · {preview.result.asset} · NGN · Request v{preview.item.version}
+              </p>
+              <p>
+                {preview.result.origin} · no supplier commission. One
                 delivery only. No funds move. Every new delivery needs a fresh quote and approval.
               </p>
               <p>
@@ -838,7 +869,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
                   <button type="submit">Approve simulated booking</button>
                 </form>
               ) : (
-                <p>An assigned approver must approve this quote.</p>
+                <p>An independent site approver must approve this quote.</p>
               )}
               <Reminder item={preview.item} />
               <button type="button" onClick={refresh}>
@@ -886,6 +917,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
               />
             ) : (
               <Editor
+                key={JSON.stringify(editing.plan)}
                 site={site?.name ?? ""}
                 start={editing.plan}
                 exit={() => open()}
@@ -906,7 +938,14 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
             <>
               {desk.can_request && (
                 <div className="actions">
-                  <button type="button" onClick={() => open({ plan: initial(desk.site ?? "", home) })}>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      open({
+                        plan: initial(desk.site ?? "", home, 600, desk.private_default),
+                      })
+                    }
+                  >
                     New diesel request <ArrowRight size={18} />
                   </button>
                   {desk.preferred && (
@@ -932,6 +971,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
               {!desk.requests.length && <p>No requests for this site yet.</p>}
               {desk.requests.map((item) => (
                 <article key={item.id} className="deal">
+                  {item.comparison && <AskLink record={`quotes/${item.id}`} text="Compare my quotes" />}
                   <span className="kicker">
                     {item.comparison
                       ? Date.now() >= Date.parse(item.plan.replies_by)
@@ -944,21 +984,61 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
                   </span>
                   <h3>{item.plan.litres} L of diesel</h3>
                   <WindowLine plan={item.plan} />
-                  <Compare
-                    item={item}
-                    canReview={desk.can_review}
-                    review={(offer) =>
-                      run(async () => {
-                        const result = await query<S["Approval"]>(`requests/${item.id}/preview`, {
-                          offer: offer.id,
-                          revision: offer.revision,
-                          request_version: item.version,
-                        });
-                        view({ result, item });
-                        return "";
-                      })
-                    }
-                  />
+                  {item.comparison?.sealed ? (
+                    <div className="plan">
+                      <h4>Sealed quotations</h4>
+                      <p>
+                        Only an independent site approver can open bids after{" "}
+                        {stamp(item.plan.replies_by)} WAT.
+                      </p>
+                      {desk.can_review && (
+                        <form
+                          className="plan"
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const exception = new FormData(e.currentTarget).get("reason");
+                            run(async () => {
+                              await write(
+                                `requests/${item.id}/opening`,
+                                {
+                                  independent: true,
+                                  confirmed: true,
+                                  exception,
+                                },
+                                item.version,
+                              );
+                              return "Quotation opening recorded.";
+                            });
+                          }}
+                        >
+                          <label>
+                            Reason for opening with fewer than two bids
+                            <input name="reason" maxLength={120} />
+                          </label>
+                          <label className="tick">
+                            <input type="checkbox" required />I have no conflict of interest.
+                          </label>
+                          <button type="submit">Open sealed bids</button>
+                        </form>
+                      )}
+                    </div>
+                  ) : (
+                    <Compare
+                      item={item}
+                      canReview={desk.can_review}
+                      review={(offer) =>
+                        run(async () => {
+                          const result = await query<S["Approval"]>(`requests/${item.id}/preview`, {
+                            offer: offer.id,
+                            revision: offer.revision,
+                            request_version: item.version,
+                          });
+                          view({ result, item });
+                          return "";
+                        })
+                      }
+                    />
+                  )}
                   {desk.can_request && (
                     <div className="actions">
                       <button
@@ -975,7 +1055,11 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
                       <button
                         className="light"
                         type="button"
-                        onClick={() => open({ plan: initial(item.plan.site, home, item.plan.litres) })}
+                        onClick={() =>
+                          open({
+                            plan: initial(item.plan.site, home, item.plan.litres, desk.private_default),
+                          })
+                        }
                       >
                         Copy volume
                       </button>
@@ -1008,6 +1092,7 @@ export function Procurement({ account, query }: { account: S["Account"]; query: 
             desk && (
               <>
                 {!desk.inbox.length && <p>No private invitations yet.</p>}
+                <AskLink text="Why can’t I bid?" />
                 {desk.inbox.map((r) => (
                   <Reply
                     key={r.round_id + r.version}

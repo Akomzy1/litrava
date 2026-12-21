@@ -138,6 +138,55 @@ try{
  for await(const bytes of csv)contents+=bytes;
  assert.ok(contents.includes("100000000,10000000,60000000,30000000,0,30000000,confirmed"));
  assert.doesNotMatch(contents,/DEMO-|Harbour/);
+ for(const [p,proof] of [[b,"BUYER-1"],[s,"FINANCE-1"]]){
+   await p.bringToFront();
+   const section=p.locator(".statement-review");
+   await section.locator("summary").first().click();
+   const confirmation=section.locator("form:visible").first();
+   await confirmation.locator("[name=reference]").fill(proof);
+   await confirmation.getByRole("checkbox").check();
+   await confirmation.getByRole("button",{name:"Confirm statement"}).click();
+   await visible(section.getByText(/Evidence recorded/));
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+ }
+ await visible(s.locator(".statement-review").getByText(/Both confirmed/));
+ const pack=s.waitForEvent("download");
+ await button(s,"Download evidence pack").click();
+ let raw="";
+ for await(const bytes of await (await pack).createReadStream())raw+=bytes;
+ const log=JSON.parse(raw);
+ assert.equal(JSON.parse(log.decisions).length,2);
+ assert.equal(JSON.parse(log.statement).totals.outstanding,30000000);
+ console.log("Bilateral statement matched and scoped evidence downloaded.");
+ if(process.argv.includes("--controls")){
+   await b.bringToFront();
+   await step(b,"Simulate a subscription",{});
+   await step(b,"Return to free participation");
+   await visible(panel(b).getByText(/Free participation/));
+   await s.bringToFront();
+   await step(s,"Propose allocation reversal");
+   await click(s,"Receipts");
+   await visible(panel(s).getByText(/₦0 unallocated/));
+   await b.bringToFront();
+   const section=b.locator(".statement-review");
+   const refreshed=b.waitForResponse(r=>r.url().endsWith("/access/reconciliation"));
+   await button(b,"Refresh statements").click();
+   assert.equal((await refreshed).status(),200);
+   await visible(section.locator("fieldset:enabled"));
+   await section.locator('details summary').filter({hasText:'DEMO-199'}).click();
+   const proposal=section.getByText(/proposal REV-/);
+   const value=(await proposal.innerText()).match(/REV-[A-F0-9]+/)[0];
+   const approval=section.locator('article > details[open] form');
+   await field(approval,"action").selectOption("approve");
+   await field(approval,"target").fill(value);
+   await field(approval,"reference").fill("BUYER-R1");
+   await approval.getByRole("checkbox").check();
+   await approval.getByRole("button",{name:"Accept adjustment"}).click();
+   await visible(section.getByText(/Evidence recorded/));
+   await desk(s);
+   await visible(panel(s).getByText(/₦600,000 unallocated/));
+   console.log("Free participation retained statement rights. Only the buyer approval released the allocation.");
+ }
  assert.deepEqual(errors,[]);
  console.log("Passed. Confirmed original, receipt, allocation, dispute, bilateral credit note, operations scorecard and redacted CSV.");
 }finally{await browser.close()}

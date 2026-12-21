@@ -21,7 +21,7 @@ Read BRAND.md, DESIGN_PROMPTS.md and docs/EXPERIENCE.md for visual changes. Use 
 - LitravaEnergies connects independent parties. No platform fuel inventory, resale, fleet, drivers, haulage, subcontracting, dispatch authority or guarantees. Buyers pay suppliers directly. Only suppliers sell, invoice for fuel, assign drivers and report dispatch. No money custody, credit issuance, real payment or card control.
 - Local simulation only. No live mode switch, cloud deployment, external messaging, model calls or live provider integrations in the default sequence. Never contact a regulator, merchant or customer. All demos use synthetic records and isolated local adapters. Distinguish a simulated action from a real one everywhere.
 - A server policy decision is required for every action and data read, including chat, exports, event channels, staff tools and jobs. Derive identity from authenticated sessions, verify current membership/site/record scope, and check supplier status, agreement and feature permission. Never expose competing quotes to suppliers. Never infer permission from client input.
-- Integer kobo, integer litres for the initial diesel trial, UTC storage and Africa/Lagos display. Recompute on the server. Keep order, payment, dispute and platform fee state separate. Require version checks, idempotency, audit history and a transaction for every material write.
+- Integer kobo, integer litres for the initial diesel trial, UTC storage and Africa/Lagos display. Recompute on the server. Keep order, payment, dispute and buyer subscription state separate. Require version checks, idempotency, audit history and a transaction for every material write.
 - Ask LitravaEnergies can read approved fields and draft. The user reviews and confirms in a separate view. No model authority to submit, approve, pay, select a seller, alter terms or resolve a case. Maintain equivalent forms.
 - Store no secrets, full payment card data, sensitive logs or real personal information here. Respect the offline allowlist. No destructive actions on shared environments.
 
@@ -30,3 +30,17 @@ Read BRAND.md, DESIGN_PROMPTS.md and docs/EXPERIENCE.md for visual changes. Use 
 - Follow docs/ARCHITECTURE.md. Keep business rules in API domain modules. Never duplicate pricing or permission logic in UI or a prompt. Use typed interfaces, migrations, locked dependencies and deterministic test clocks.
 - Before application work, run the Python kit and brand checks. For a website build, follow SITE in BUILD_PROMPTS.md and inspect existing website tooling. Keep the static build separate from M0. After M0 inspect README and run the actual checks. At minimum run tests for changed paths, types and lint. Exercise UI work on mobile and desktop, capture errors and verify denied actions. Run the full suite when feasible. Do not mark tests passed that were skipped.
 - Update STATUS.md with actual run commands, test results, limitations and the next task. Set requirements.csv entries to verified only with a passing test reference. Do not silently rewrite the PRD to fit an implementation. Record material choices in docs/DECISIONS.md. Summarise changes for a non-technical founder and include what to click. Commit or push only on request.
+
+## Trading and research boundaries
+
+Read docs/ENTERPRISE.md and the PN, AU and EN rows at their assigned milestones. Apply site-limited private defaults in both invitation directions. Keep acquisition origin and invoice evidence independently auditable. Outside records never trigger orders. Keep gas and Abuja in research unless an individual sandbox is explicitly selected. Study consent cannot enable introductions. No personal research data or production writes. Never infer site access from a pipeline announcement.
+
+## v1.9.1 website scope
+
+Keep the Gas list shared across viewport sizes. Only the calculator is enabled. Explore Gas holds the fictional examples and clearable local note. Review GAS_WEBSITE_PROMPT.md, GAS_BUYER_SUPPLIER_PROMPT.md, GAS_DROPDOWN_PROMPT.md and docs/GAS_MARKETPLACE.md. Preserve the local diesel footage, vendor runtime, public file allowlist and authentication boundaries. Keep GAS0–4 deferred. Run node tools/verify_gas_site.cjs and the browser checks in website/README.md after rebuilding the portable file.
+
+## Enterprise 2.0 · PRD v0.22
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.

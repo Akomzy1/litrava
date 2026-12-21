@@ -206,14 +206,17 @@ async def test_customer_consent_and_selected_history(client):
         await write(b, path, response, 1)
         await write(b, path, response, 2, 409)
         assert not (await board(b))["items"]
+        assert (await link(s))["supplier_review"]
+        await write(b, f"links/{r['id']}/recheck", YES, 2, 403)
+        await write(s, f"links/{r['id']}/recheck", YES, 2)
         selected = [i["id"] for i in (await board(s))["items"]][:2]
         path = f"links/{r['id']}/share"
-        await write(s, path, dict(**YES, items=selected), 2)
+        await write(s, path, dict(**YES, items=selected), 3)
         items = (await board(b))["items"]
         assert len(items) == 2 and all(not i["response"] for i in items)
         assert (await board(outside))["items"] == []
-        await write(b, f"links/{r['id']}/disconnect", YES, 3)
-        await write(s, path, dict(**YES, items=selected), 4, 409)
+        await write(b, f"links/{r['id']}/disconnect", YES, 4)
+        await write(s, path, dict(**YES, items=selected), 5, 409)
         for item, choice in zip(items, ["confirmed", "disputed"], strict=True):
             url = f"history/{item['id']}/respond"
             await write(outside, url, dict(**YES, response=choice), 2, 404)

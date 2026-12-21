@@ -57,3 +57,7 @@ Monitor per-zone eligible supplier counts, capacity, unmet demand and gaps by re
 ## Private M3 matching
 
 The [M3 workspace](M3.md) uses separate simulated zone switches, discovery profiles and revision-specific service windows. An owner-defined PostGIS view tests a saved pin against independent service boundaries and radii. It projects lane identifiers and straight-line distances without giving the API role private coordinates. A suspended home zone blocks all fallback. Within an enabled market, equivalent fees collapse and conflicting valid fees withhold the supplier for clarification. The server rechecks eligibility on invitation, bid, comparison and preview. The public examples remain independent of private requests.
+
+## Project 1.7 · Scope and controls
+
+Track research geography independently from eligible supply sites. Abuja, Kaduna and Kano remain outside active coverage. No inherited access from a route, pipeline, neighbouring site or a gas report. Record provider, scope, start, evidence date and expiry.

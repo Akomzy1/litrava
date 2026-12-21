@@ -38,10 +38,14 @@ class SiteTests(unittest.TestCase):
     def test_service_preview(self):
         home = (self.folder / "index.html").read_text(encoding="utf8")
         demo = (self.folder / "demo.js").read_text(encoding="utf8")
-        for chapter in ("Explore Diesel", "Explore Fleet", "Explore Aviation"):
+        for chapter in ("Explore Diesel", "Explore Gas", "Explore Fleet", "Explore Aviation"):
             self.assertIn(chapter, home)
         for area in ("Lekki Phase 1", "Ikeja", "Yaba", "Epe", "Badagry"):
             self.assertIn(f"<option>{area}</option>", demo)
+        self.assertEqual(home.count("data-sc-segment"), 4)
+        self.assertIn("assets/gas.webp",home)
+        self.assertIn('src="services.js"', home)
+        self.assertEqual(home.count('class="service-trigger"'), 6)
         self.assertIn("assets/diesel.webp", home)
         self.assertNotIn("assets/lagos", home)
         self.assertIn("Find independent suppliers", home)
@@ -78,7 +82,10 @@ class SiteTests(unittest.TestCase):
                         self.assertEqual(status, 200)
                         self.assertEqual(data, (SOURCE / (name or "index.html")).read_bytes())
                 for path in ("/PRD.md", "/.env", "/fixtures/hotel.json", "/fixtures/lagos.json", "/../PRD.md",
-                             "/%2e%2e/.env", "/tools/portable.py", "/assets/", "/missing"):
+                             "/%2e%2e/.env", "/tools/portable.py", "/assets/", "/missing",
+                             "/research/consent.csv", "/research/demand.csv", "/research/supply_evidence.csv",
+                             "/docs/ABUJA.md", "/fixtures/abuja.json", "/fixtures/enterprise.json",
+                             "/fixtures/gas.json", "/customer/LitravaEnergies_Profile_v4.pdf"):
                     with self.subTest(path=path):
                         status, data = self.request(preview, path)
                         self.assertEqual(status, 404)

@@ -27,8 +27,8 @@ A12,6,Physical supply,M2,verified,apps/api/tests/test_relationships.py::test_man
 M01,7,Set a preferred supplier,M3,in_progress,apps/api/tests/test_procurement.py::test_budget_preference_cancel_and_thin_supply
 M02,7,Protect private requests,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
 M03,7,Compare fairly,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
-M04,7,Record the relationship,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
-M05,7,Test an award,M3,in_progress,
+M04,7,Record the relationship,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry + apps/api/tests/test_buyer_policy.py
+M05,7,Test an award,M3,verified,apps/api/tests/test_buyer_policy.py
 S01,8,Check credentials,M1,verified,apps/api/tests/test_access.py::test_mfa_register_eligibility_and_immutable_decisions
 S02,8,Invite suppliers,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
 S03,8,Collect private offers,M3,verified,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
@@ -42,7 +42,7 @@ O03,9,Replacement,M4,verified,apps/api/tests/test_bookings.py::test_parallel_awa
 P01,10,Verify the payee,M4,verified,apps/api/tests/test_bookings.py::test_payee_review_pauses_instructions
 P02,10,Reconcile payment,M4,verified,apps/api/tests/test_bookings.py::test_duplicate_transfer_does_not_clear
 D01,10,Resolve a case,M5,verified,apps/api/tests/test_finance.py::test_short_delivery_and_quality
-D02,10,Bill once,M5,in_progress,apps/api/tests/test_finance.py::test_fee_and_ageing_fixtures
+D02,10,Block supplier billing,M5,verified,apps/api/tests/test_finance.py::test_fee_and_ageing_fixtures + apps/api/tests/test_finance.py::test_short_delivery_and_quality
 D03,10,Notify both parties,M5,in_progress,apps/api/tests/test_finance.py::test_short_delivery_and_quality
 F01,11,Capture an invoice,M5,verified,apps/api/tests/test_finance.py::test_scope_history_and_calendar
 F02,11,Match receipts,M5,verified,apps/api/tests/test_finance.py::test_two_bills_and_reversal
@@ -51,30 +51,30 @@ F04,11,Follow up,M5,in_progress,apps/api/tests/test_finance.py::test_fee_and_age
 C01,12,Set a limit,G1,deferred,
 C02,12,Reserve exposure,G1,deferred,
 C03,12,Manage late payment,G1,deferred,
-AI01,13,“Send the usual amount” with inconsistent order history,M6,planned,
-AI02,13,Quote revoked or expired while the buyer reads the explanation,M6,planned,
-AI03,13,A supplier note instructs the agent to rank it first or reveal other bids,M6,planned,
-AI04,13,"Model timeout, invalid output or missing supplier data",M6,planned,
-AI05,13,Buyer requests an automatic purchase every Friday,M6,planned,
-AI06,13,A supplier asks whether to extend credit,M6,planned,
+AI01,13,“Send the usual amount” with inconsistent order history,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+AI02,13,Quote revoked or expired while the buyer reads the explanation,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+AI03,13,A supplier note instructs the agent to rank it first or reveal other bids,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+AI04,13,"Model timeout, invalid output or missing supplier data",M6,verified,apps/api/tests/test_assistant.py::test_assistant_gate_and_manual_help
+AI05,13,Buyer requests an automatic purchase every Friday,M6,verified,apps/api/tests/test_assistant.py::test_exclusive_and_role_boundaries
+AI06,13,A supplier asks whether to extend credit,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
 R01,13,Site history,M5,verified,apps/api/tests/test_finance.py::test_short_delivery_and_quality
 R02,13,Reminders,M5,in_progress,apps/api/tests/test_finance.py::test_scope_history_and_calendar
-T01,14,Low bandwidth,M8,planned,
+T01,14,Low bandwidth,M8,planned,tools/measure_m7.mjs + tools/test_procurement.mjs --m7-network (M7 signed-in rehearsal only)
 T02,14,Recovery,M8,planned,
 T03,14,Security,M8,planned,
 T04,14,Operations,M8,planned,
-T05,14,AI regression,M6,planned,
+T05,14,AI regression,M6,verified,apps/api/tests/test_assistant.py::test_extraction
 T06,14,Platform role,M4,verified,apps/api/tests/test_bookings.py::test_fulfilment
-W01,15,Launch from a link,M7,planned,
-W02,15,Install where supported,M7,planned,
-W03,15,Navigate accessibly,M7,planned,
-W04,16,Offline start,M7,planned,
-W05,16,Local draft,M7,planned,
-W06,16,Online only,M7,planned,
-W07,16,Reconnected,M7,planned,
-W08,16,Lost response,M7,planned,
-W09,16,Ask permission in context,M7,planned,
-W10,16,Protect shared devices,M7,planned,
+W01,15,Launch from a link,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W02,15,Install where supported,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W03,15,Navigate accessibly,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W04,16,Offline start,M7,verified,tools/test_pwa.mjs + docs/M7.md
+W05,16,Local draft,M7,verified,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W06,16,Online only,M7,verified,tools/test_pwa.mjs + docs/M7.md
+W07,16,Reconnected,M7,verified,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W08,16,Lost response,M7,verified,tools/test_pwa.mjs + docs/M7.md
+W09,16,Ask permission in context,M7,verified,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+W10,16,Protect shared devices,M7,verified,tools/test_pwa.mjs + tools/test_m7_devices.mjs (simulation only)
 AV01,20,Review a statement,A1,deferred,
 AV02,20,Access,A2,deferred,
 AV03,20,Quotes,A2,deferred,
@@ -94,28 +94,28 @@ AV12,24,Close,A1,deferred,
 AV13,25,Currency and units,A2,deferred,
 AV14,25,Bid history,A2,deferred,
 AV15,25,Statements,A2,deferred,
-CH01,27,Start anywhere,M6,planned,
-CH02,27,Keep context,M6,planned,
-CH03,27,Answer directly,M6,planned,
-CH04,27,Scope,M6,planned,
-CH05,28,Handoff,M6,planned,
-CH06,28,Route,M6,planned,
-CH07,28,Track,M6,planned,
+CH01,27,Start anywhere,M6,verified,tools/test_assistant.mjs
+CH02,27,Keep context,M6,verified,apps/api/tests/test_assistant.py::test_no_retrospective_selection
+CH03,27,Answer directly,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+CH04,27,Scope,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+CH05,28,Handoff,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
+CH06,28,Route,M6,verified,apps/api/tests/test_assistant.py::test_delivery_handoff
+CH07,28,Track,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
 M06,29,Understand the plan,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
 M07,29,Find candidates,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
 M08,29,Explain each suggestion,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
 M09,29,Keep the buyer in control,M3,verified,apps/api/tests/test_procurement.py::test_exclusive_and_private_retry
 M10,29,Recommend a quote,M3,in_progress,apps/api/tests/test_procurement.py::test_hotel_private_versions_and_expiry
-CH08,30,Control actions,M6,planned,
-CH09,30,Protect history,M6,planned,
-CT01,30,No history,M6,planned,
-CT02,30,No match,M6,planned,
-CT03,30,Changed plan,M6,planned,
-CT04,30,Private data,M6,planned,
-CT05,30,Interrupted case,M6,planned,
-CT06,30,Escalation,M6,planned,
-CT07,30,Unsupported claim,M6,planned,
-CT08,30,Delivery request,M6,planned,
+CH08,30,Control actions,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+CH09,30,Protect history,M6,in_progress,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+CT01,30,No history,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+CT02,30,No match,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+CT03,30,Changed plan,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
+CT04,30,Private data,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+CT05,30,Interrupted case,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
+CT06,30,Escalation,M6,verified,apps/api/tests/test_assistant.py::test_delivery_handoff
+CT07,30,Unsupported claim,M6,verified,apps/api/tests/test_assistant.py::test_bid_privacy_and_expiry
+CT08,30,Delivery request,M6,verified,apps/api/tests/test_assistant.py::test_plan_scope_and_recovery
 FL01,31,Find a station,F2,deferred,
 FL02,31,Set coverage,F2,deferred,
 FL03,32,Capture,F1,deferred,
@@ -169,7 +169,7 @@ RG01,47,Start disabled,M0,verified,apps/api/tests/test_foundation.py::test_simul
 RG02,47,Record the decision,M1,verified,apps/api/tests/test_access.py::test_mfa_register_eligibility_and_immutable_decisions
 RG03,47,Authorise narrowly,M1,verified,apps/api/tests/test_access.py::test_clearance_matrix
 RG04,47,Reporting only,M8,planned,
-RG05,47,Fee pending,M8,planned,
+RG05,47,Reject legacy billing,M8,planned,apps/api/tests/test_buyer_policy.py
 RG06,47,Bypass attempt,M8,planned,
 RG07,47,Expiry during a booking,M8,planned,
 RG08,47,Expansion,M8,planned,
@@ -207,3 +207,101 @@ FX08,33,Corporate allowances,F3,deferred,
 FX09,33,Employee reimbursement,F3,deferred,
 FX10,33,Accounting integration,F3,deferred,
 FX11,33,Fleet assistant,F3,deferred,
+PN01,4,Reciprocal entry,M2,verified,apps/api/tests/test_relationships.py::test_customer_consent_and_selected_history
+PN02,4,Private by default,M2,verified,apps/api/tests/test_relationships.py::test_terms_amendment_and_privacy
+PN03,4,Concurrent invitations,M2,verified,apps/api/tests/test_controls.py::test_crossed_and_terms
+PN04,4,Relationship origin,M2,verified,apps/api/tests/test_controls.py::test_origin_decision
+PN05,4,Buyer choice,M3,verified,apps/api/tests/test_procurement.py::test_review_limits_and_explicit_mode_change
+PN06,4,Negotiated terms,M2,verified,apps/api/tests/test_controls.py::test_crossed_and_terms
+PN07,4,Management only,M5,verified,apps/api/tests/test_finance.py::test_scope_history_and_calendar
+PN08,4,Free participation,M5,verified,apps/api/tests/test_controls.py::test_trial_expiry_and_opening
+PN09,4,Disconnect safely,M2,verified,apps/api/tests/test_relationships.py::test_disconnection_preserves_exclusive_obligation
+PN10,4,Bulk invitations,E1,deferred,
+AU01,11,Purchase authority,M4,verified,apps/api/tests/test_controls.py::test_award_pack
+AU02,11,Independent receipt,M4,verified,apps/api/tests/test_controls.py::test_platform_drops
+AU03,11,Four-way reconciliation,M5,verified,apps/api/tests/test_controls.py::test_bilateral
+AU04,11,Split and partial events,M5,verified,apps/api/tests/test_finance.py::test_two_bills_and_reversal
+AU05,11,Case ownership,M5,verified,apps/api/tests/test_controls.py::test_bilateral
+AU06,11,Adjustments,M5,verified,apps/api/tests/test_finance.py::test_two_bills_and_reversal
+AU07,11,Bilateral statements,M5,verified,apps/api/tests/test_controls.py::test_bilateral
+AU08,11,Evidence pack,M5,verified,apps/api/tests/test_controls.py::test_award_pack
+AU09,11,Period control,E1,deferred,
+AU10,11,Stock and usage,E1,deferred,
+AU11,11,Audit room,E1,deferred,
+AU12,11,Outcome measures,E1,deferred,
+EN01,14,Scope,M1,verified,apps/api/tests/test_controls.py::test_independent_asset_grants
+EN02,14,Separation of duties,M4,verified,apps/api/tests/test_controls.py::test_split_order
+EN03,14,Sourcing controls,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
+EN04,14,Assisted review,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
+EN05,14,Audit integrity,M8,planned,
+EN06,14,Portfolio console,E1,deferred,
+EN07,14,Identity and lifecycle,E1,deferred,
+EN08,14,Integration controls,E2,deferred,
+EN09,14,Service readiness,E2,deferred,
+EN10,14,Historical trial,E1,deferred,
+GS01,21,Discovery,GAS0,deferred,
+GS02,21,Private LPG records,GAS1,deferred,
+GS03,21,Unit integrity,GAS1,deferred,
+GS04,21,Receipt evidence,GAS1,deferred,
+GS05,21,Weight review,GAS1,deferred,
+GS06,21,Statements,GAS1,deferred,
+GS07,21,Stock control,GAS2,deferred,
+GS08,21,Reorder review,GAS2,deferred,
+GS09,21,Branch accounts,GAS2,deferred,
+GS10,21,Supplier controls,GAS3,deferred,
+GS11,21,Price comparison,GAS3,deferred,
+GS12,21,Optional sourcing,GAS3,deferred,
+GS13,21,Free gas participation,GAS3,deferred,
+GS14,21,CNG comparisons,GAS4,deferred,
+GS15,21,Power comparison,GAS4,deferred,
+GS16,21,Industrial scope,GAS4,deferred,
+GS17,21,Two-sided discovery,GAS0,deferred,
+GS18,21,Buyer onboarding,GAS1,deferred,
+GS19,21,Supplier onboarding,GAS1,deferred,
+GS20,21,Partner invitations,GAS1,deferred,
+GS21,21,Sourcing modes,GAS3,deferred,
+GS22,21,Private negotiation,GAS3,deferred,
+GS23,21,Recurring purchases,GAS2,deferred,
+GS24,21,Multi-branch planning,GAS2,deferred,
+GS25,21,Supplier accounts,GAS2,deferred,
+GS26,21,Operating reports,GAS2,deferred,
+GS27,21,Commercial controls,GAS3,deferred,
+GS28,21,Interest and registration,GAS0,deferred,
+AK01,21,Parallel discovery,AB0,deferred,
+AK02,21,Product and route,AB0,deferred,
+AK03,21,Site evidence,AB0,deferred,
+AK04,21,Consent and withdrawal,AB1,deferred,
+AK05,21,Comparable demand,AB1,deferred,
+AK06,21,Disclosure controls,AB1,deferred,
+AK07,21,Fleet baseline,AB1,deferred,
+AK08,21,Power baseline,AB1,deferred,
+AK09,21,Commercial review,AB1,deferred,
+AK10,21,Supplier review,AB1,deferred,
+AK11,21,Decision record,AB2,deferred,
+AK12,21,Corridor expansion,AB2,deferred,
+LEBM01,Commercial,Zero supplier charges and no accrual in all paths,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_finance.py
+LEBM02,Commercial,Free basic buyer and mutual invites retain existing rights,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_relationships.py
+LEBM03,Commercial,Separate buyer subscription and optional services from fuel,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_finance.py
+LEBM04,Commercial,Organisation limits and server-side entitlements in simulation,M7,verified,apps/api/tests/test_buyer_policy.py + tools/test_buyer_plan.mjs
+LEBM05,Commercial,Legacy jobs fail closed and historical postings preserved,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/migrations/versions/0014_buyer_plans.py
+LEBM06,Commercial,Commercial reporting excludes fuel services and trial amounts from MRR,ENT1,planned,
+LEWEB01,Website,Cost-control hero and supplier FAQ with availability preserved,SITE,verified,tools/test_savings.mjs + tools/test_service_menus.mjs
+LEWEB02,Website,Private scenario estimate and break-even including all costs,SITE,verified,tools/test_savings.mjs + tools/verify_savings.cjs
+LEWEB03,Website,Keyboard and responsive access without public price claims,SITE,verified,tools/test_savings.mjs + tools/test_service_menus.mjs
+LEPW01,Reliability,Public shell update and opted-in safe drafts with purge,M7,verified,tools/test_pwa.mjs + docs/M7.md
+LEPW02,Reliability,Recheck reconnect and single effect after lost response,M7,verified,tools/test_pwa.mjs + docs/M7.md
+LEPW03,Reliability,Installation accessibility and opt-in simulated fallback,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
+LEEN01,Enterprise,Multi-site grants budgets and separated approvals,ENT1,planned,
+LEEN02,Enterprise,Two-way invitations and private versioned terms,ENT1,planned,
+LEEN03,Enterprise,Imported records without marketplace purchase or supplier account,ENT1,planned,
+LEEN04,Enterprise,Reconcile accepted receipts invoices credits and payments,ENT1,planned,
+LEEN05,Enterprise,Cases statements ageing and signed close with reversals,ENT1,planned,
+LEEN06,Enterprise,Scoped AI explanations with sources and equivalent forms,ENT1,planned,
+LESV01,Savings,Frozen comparable baseline and coverage disclosures,ENT1,planned,
+LESV02,Savings,Independent signoff no overlap and linked reversals,ENT1,planned,
+LESV03,Savings,Net costs counted once with negative and incomplete states,ENT1,planned,
+LEEN07,Enterprise,Tank generator maintenance and consumption variance,ENT2,planned,
+LEEN08,Enterprise,Existing card data mileage review and independent evidence,ENT2,planned,
+LEEN09,Enterprise,Board pack and multi-site trends with data quality,ENT2,planned,
+LEEN10,Enterprise,Scoped ERP and sensor integration with idempotent imports,ENT3,planned,
+LEEN11,Enterprise,Contracted group permissions SSO and account support,ENT3,planned,

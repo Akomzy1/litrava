@@ -3,7 +3,7 @@
 | Decision | Status | Why and when to revisit |
 | --- | --- | --- |
 | Prepaid diesel in Lagos State, mobile PWA, independent sellers and existing trading relationships | Founder geography revision v0.16 | Apply local verification and release gates to every expansion |
-| Prepaid to independent supplier, separate fee review, no live service | Founder baseline | Reassess with evidence under PRD §§46–48 |
+| Prepaid to independent supplier, buyer-funded software, no live service | Founder baseline | Reassess with evidence under PRD §§46–48 |
 | Next.js, TypeScript, Tailwind, shadcn/ui, FastAPI, PostGIS | PRD §15 proposal adopted for planning | Confirm compatibility in M0. Record any necessary changes |
 | npm workspaces, Python venv, SQLAlchemy/Alembic, pytest and Playwright, local Compose | Suggested implementation | Optimise for a single repository and reproducible local tests |
 | Integer litres in first diesel scenario, integer kobo and UTC | Demo default | Confirm merchant precision, rounding and tax disclosures before live design |
@@ -102,4 +102,44 @@ The invoice month uses the issue date in Africa/Lagos. Balances and age buckets 
 
 An invoice report, supplier clearance and allocation are separate events. Keep the M4 prepayment path separate from historical receipts. Restrict splitting to the same buyer, site and supplier. Corrections append linked reversals. Require both parties to accept one proposal before operations posts an adjustment. Preserve canonical simulated evidence and a digest. Do not accept uploads or treat a reference as a real lab result.
 
-Current awards have no approved disclosed rate. Keep these ledger entries at zero even after closure. Display hypothetical fee calculations separately. Subscription trials never renew. Use signed-in local notices on refresh and disable automated recovery, supplier credit applications and external messaging.
+Awards never create platform charges. Keep historical matching records read-only and buyer trials separate. No renewal, automated recovery, supplier credit application or external message.
+
+## 16 December 2026 · M6 and the v1.7 documents
+
+The supplied v1.7 archive adds EN04 to M6. Import that single requirement and the enterprise reference, retaining the working checkout and earlier test evidence. The Abuja prompts, 90-day plan and industry review keep Lagos prepaid diesel as the first pilot. Treat LPG as a future study and Abuja natural gas, CNG and power as separate research. No study inputs, private contact data, pipeline claims or commercial estimates enter this application.
+
+The assistant uses an allowlisted local interpreter and typed record projections. No model provider key or external call. Separate per-member, organisation, role revision and site threads store normalised intents. Recompute answers from currently permitted records and label the check time. Show changes in a new draft and require the standard form to recheck scope, totals and terms. Default missing preferences to an explicitly displayed draft window and market mode. Never silently substitute prepaid terms for credit.
+
+Support is a separate reviewed local form. Queue delivery to the booked supplier, billing to supplier finance where appropriate and quality to the review desk for independent assessment. Deduplicate per conversation and linked record for this member. Give staff the approved summary, linked identifier and selected synthetic references only. The simulated 09:00–17:00 WAT weekday hours and update targets are rehearsal assumptions. No real staffing, notifications or automatic refunds. The emergency route uses [Lagos State emergency lines](https://www.lagosstate.gov.ng/services/disasters_emergencies).
+
+## 16 December 2026 · Project 1.7
+
+Retain the two-way private account model, management-only imports, enterprise controls and planned Gas and Audit divisions. The new direction advances Abuja research, not launch eligibility. Maintain separate pipeline, delivered CNG, station and LPG records. Require a documented day-90 decision and independent review of any provider-facing use. No NNPC partnership, connected site, buyer commitment or confirmed cost advantage is claimed.
+
+## 17 December 2026 · Project 1.8
+
+Give Gas the second chapter of the public website design. Its prominence reflects planned services. Prepaid diesel in eligible Lagos State locations remains the proposed first pilot. Bulk LPG is a subsequent study. Keep Abuja natural gas discovery separate. A local cost illustration and temporary note let visitors explore without creating a lead or transaction. Revisit registration only after a separate decision on consent, retention and operations.
+
+## 17 December 2026 · Project 1.9
+
+Give existing and new partners equal visibility in Gas. Private Network is the default. Require a deliberate buyer decision for Marketplace or Hybrid, and supplier consent for discovery. Distinguish a draft enquiry from onboarding. Price software independently of any approved introduction. Keep the v0.20 files as historical snapshots. PRD v0.21 and GS17–28 document the expanded deferred work. No change to launch sequencing or live permissions.
+
+The working tree takes precedence over starter defaults for local configuration, the animated website, geographic policy and prior test evidence. The [reconciliation](UPGRADE_1_7.md) lists the new scope by milestone. Keep the original research templates private. Only the synthetic examples in the static site belong in the public build.
+
+## 16 December 2026 · Diesel controls before M7
+
+Preserve existing approvals and private records. A new request uses separate corporate requester and approver identities. Revalidate grants and site controls before action. Lock monthly commitments per organisation. Sealed rounds need an independent declaration at opening. Management history remains separate from payment reconciliation. Both sides confirm the same site and supplier statement digest, with decisions outside the digest. See [assumptions and limits](DIESEL_CONTROLS.md).
+
+## 17 December 2026 · Reference kit 1.9.1
+
+Integrated versions 1.8 through 1.9.1 into the standalone marketing site and reused its dialog, fonts, native scroll, diesel footage and Double L assets. Keep the shared Gas disclosure separate from chapter navigation. Expose only a local calculator in the disclosure. Preserve input assumptions, show exceptions, withhold unknowns and use the same metered output. The generated offline file contains its own scripts and assets. No new application service or dependency.
+
+## 17 December 2026 · SITE v1.9.2
+
+Use one public catalogue and the existing dialog renderer. Render unavailable services as plain list text. Give only the thirteen fictional examples and the standalone cost calculator a navigation target. A supplier can rehearse a buyer invitation without entering a contact or sending a message. Both businesses would independently confirm sites, existing terms and the records they may share. No access policy, milestone, fee, account or application contract changes.
+
+## 21 December 2026 · Founder decision
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+Original v1.x handoffs are historical. The 26 delta IDs had no collisions. Use fixtures/buyer_policy.json for the catalogue and retain fixtures/policy.json for denial cases. Supersede any previous claim that an introduction is chargeable. Scope enabled seats to distinct internal people and physical sites to avoid double counting tanks. Buyer plan access is additional to core M0–6 rights.

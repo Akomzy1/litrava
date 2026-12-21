@@ -40,7 +40,7 @@ def authorised(conn, a, site):
         return False
     return run(
         conn,
-        """SELECT EXISTS(SELECT 1 FROM site_grants g WHERE g.site_id=:site AND g.member_id=:member
+        """SELECT EXISTS(SELECT 1 FROM permitted_grants g WHERE g.site_id=:site AND g.member_id=:member
        AND g.organisation_id=:org AND (g.role IN ('approver','household') OR
        (g.role='requester' AND EXISTS(SELECT 1 FROM site_approvers WHERE site=:site AND member=:member))))""",
         site=site,
@@ -106,14 +106,21 @@ def update(conn, job, member, event, data, now):
     booking_event(conn, job, member, event, now)
 
 
-def sweep(conn, now):
+def sweep(conn, now, a):
     # Local timer processing on workspace reads, never an outbound notification.
     rows = run(
         conn,
-        """SELECT * FROM bookings WHERE (status='awaiting_supplier' AND confirm_by<=:now)
-       OR status IN ('booked','awaiting_receipt') OR payment='reported' ORDER BY id
-       FOR UPDATE SKIP LOCKED""",
+        """SELECT b.* FROM bookings b JOIN procurement_requests p ON p.id=b.request_id
+       WHERE ((b.status='awaiting_supplier' AND b.confirm_by<=:now)
+       OR b.status IN ('booked','awaiting_receipt') OR b.payment='reported')
+       AND (:review OR b.supplier=:org OR (p.buyer=:org AND p.site=:site AND EXISTS (
+          SELECT 1 FROM permitted_grants g WHERE g.member_id=:member AND g.site_id=p.site)))
+       ORDER BY b.id FOR UPDATE OF b SKIP LOCKED""",
         now=now,
+        review=a["kind"] == "operations" and a["role"] == "reviewer",
+        org=a["org"],
+        site=a["site_id"],
+        member=a["member"],
     ).mappings()
     for row in rows:
         if row["status"] == "awaiting_supplier":
@@ -140,7 +147,7 @@ def review_snapshot(conn, r, offer):
     ).one()
     recipient = run(
         conn,
-        """SELECT m.id,u.display_name FROM site_grants g JOIN memberships m ON g.member_id=m.id
+        """SELECT m.id,u.display_name FROM permitted_grants g JOIN memberships m ON g.member_id=m.id
        JOIN users u ON u.id=m.user_id WHERE g.site_id=:site AND m.organisation_id=:org
        AND m.revoked_at IS NULL AND NOT m.invited AND g.role IN ('recipient','household','requester')
        ORDER BY CASE g.role WHEN 'recipient' THEN 1 WHEN 'household' THEN 2 ELSE 3 END,m.id LIMIT 1""",
@@ -161,7 +168,11 @@ def review_snapshot(conn, r, offer):
         previous=str(previous["id"]) if previous else None,
         previous_total=previous["snapshot"]["offer"]["total_kobo"] if previous else None,
         matching_fee_kobo=0,
-        rule="AGO-M4-1",
+        rule="AGO-v1.7",
+        currency="NGN",
+        po=str(r["id"]),
+        maker=str(r["created_by"]),
+        controls={k: v for k, v in p.policy(conn, r["site"]).items() if k != "site"},
     )
 
 
@@ -172,13 +183,15 @@ def fingerprint(snapshot):
 def create_review(conn, a, r, offer):
     data = review_snapshot(conn, r, offer)
     result = p.Approval(
+        asset=data["controls"]["asset"],
+        centre=data["controls"]["centre"],
         offer=offer,
         origin="existing" if offer.existing else "marketplace",
         agreement=data["agreement"],
         recipient=data["recipient_name"],
         previous_kobo=data["previous_total"],
     )
-    if authorised(conn, a, r["site"]):
+    if authorised(conn, a, r["site"]) and p.independent(conn, a, r):
         result.review_token = secrets.token_hex(32)
         result.valid_until = min(offer.expires, p.clock() + REVIEW_TIME)
         run(
@@ -194,8 +207,29 @@ def create_review(conn, a, r, offer):
     return result
 
 
+def reserve(conn, r, data, now):
+    # Commit the booking and its budget reservation under the same organisation lock.
+    period = now.astimezone(p.WAT).strftime("%Y-%m")
+    run(conn, "SELECT pg_advisory_xact_lock(hashtextextended(:key,3))", key=str(r["buyer"]))
+    committed = run(
+        conn,
+        """SELECT coalesce(sum((b.snapshot->'offer'->>'total_kobo')::bigint),0)
+       FROM bookings b JOIN procurement_requests p ON p.id=b.request_id WHERE p.buyer=:buyer
+       AND b.status NOT IN ('expired','cancelled')
+       AND to_char(b.approved_at AT TIME ZONE 'Africa/Lagos','YYYY-MM')=:period""",
+        buyer=r["buyer"],
+        period=period,
+    ).scalar()
+    cost = data["offer"]["total_kobo"]
+    rules = data["controls"]
+    require_ok(
+        cost <= rules["ceiling_kobo"] and committed + cost <= rules["monthly_kobo"],
+        "Order or shared monthly limit exceeded. Splitting the purchase cannot raise the limit.",
+    )
+
+
 def approve(conn, a, r, body, secret):
-    if not authorised(conn, a, r["site"]):
+    if not authorised(conn, a, r["site"]) or not p.independent(conn, a, r):
         fail("An assigned approver is required.", 403)
     token = digest(body.review_token)
     review = (
@@ -247,6 +281,13 @@ def approve(conn, a, r, body, secret):
         body.replacement == bool(data["previous"]) and not blocked(conn, r["id"]),
         "A replacement requires fresh consent and a closed prior booking.",
     )
+    reserve(conn, r, data, now)
+    from app.relationships import record_origin
+
+    record_origin(
+        conn, r["buyer"], selected.supplier, "existing" if selected.existing else "marketplace"
+    )
+    data["approver"] = str(a["member"])
     job = dict(id=uuid4(), version=1)
     run(
         conn,
@@ -309,7 +350,7 @@ def role(conn, a, j):
             return "approver"
         grant = run(
             conn,
-            "SELECT role FROM site_grants WHERE site_id=:site AND member_id=:member",
+            "SELECT role FROM permitted_grants WHERE site_id=:site AND member_id=:member",
             site=j["site"],
             member=a["member"],
         ).scalar()
@@ -320,7 +361,29 @@ def role(conn, a, j):
     return None
 
 
+class Drop(BaseModel):
+    ticket: str
+    reported_l: int
+    accepted_l: int
+    rejected_l: int
+    evidence: str
+    recorded: datetime
+
+
+def drop_history(conn, job):
+    return [
+        Drop(**row["data"]["drop"], recorded=row["occurred_at"])
+        for row in run(
+            conn,
+            """SELECT data,occurred_at FROM booking_events
+                WHERE job=:job AND data ? 'drop' ORDER BY version""",
+            job=job,
+        ).mappings()
+    ]
+
+
 class Job(BaseModel):
+    drops: list[Drop]
     id: UUID
     request_id: UUID
     version: int
@@ -409,6 +472,7 @@ def project(conn, a, j, who, now):
                 "reported_l",
                 "ticket",
                 "ticket_at",
+                "partial_l",
                 "accepted_l",
                 "issue",
                 "accepted_at",
@@ -432,6 +496,7 @@ def project(conn, a, j, who, now):
             )
         }
     return Job(
+        drops=drop_history(conn, j["id"]) if who != "finance" else [],
         id=j["id"],
         request_id=j["request_id"],
         version=j["version"],
@@ -456,7 +521,7 @@ def project(conn, a, j, who, now):
         alerts=alerts,
         details=d,
         short_l=s["plan"]["litres"] - d["accepted_l"] if "accepted_l" in d else None,
-        fee_frozen=j["status"] == "disputed",
+        fee_frozen=False,
     )
 
 
@@ -583,16 +648,39 @@ def transition(conn, a, j, who, body, now, secret):
             )
         event = "Supplier departed" if key == "depart" else "Arrival updated"
     elif key == "ticket":
+        require_ok(
+            not any(row.ticket == body.ticket for row in drop_history(conn, identity)),
+            "This supplier ticket was already counted.",
+        )
         d.update(ticket=body.ticket, reported_l=body.reported_l, ticket_at=now.isoformat())
         j["status"] = "awaiting_receipt"
         event = "Meter ticket recorded"
         notify(conn, identity, "Confirm delivery", now, "recipient")
     elif key == "responses":
-        difference = order["plan"]["litres"] - body.accepted_l
-        disputed = difference != 0 or body.accepted_l != d["reported_l"] or body.issue != "none"
+        prior = drop_history(conn, identity)
+        total = sum(row.accepted_l for row in prior) + body.accepted_l
+        difference = order["plan"]["litres"] - total
+        require_ok(difference >= 0, "Accepted litres cannot exceed the order.")
+        mismatch = body.accepted_l != d["reported_l"] or body.rejected_l or body.issue != "none"
         require_ok(
-            body.accepted_l <= order["plan"]["litres"], "Accepted litres cannot exceed the order."
+            body.evidence or (body.final and not prior and not mismatch and not difference),
+            "Enter unique evidence for split deliveries and differences.",
         )
+        require_ok(
+            not any(row.evidence == body.evidence for row in prior),
+            "This receipt evidence was already counted.",
+        )
+        if not body.final:
+            require_ok(
+                not mismatch and body.accepted_l and difference,
+                "Continue only a clean partial drop. Record any discrepancy for review.",
+            )
+            d["partial_l"] = total
+            j["status"] = "in_transit"
+            notify(conn, identity, "Further supplier ticket required", now, "supplier")
+            return "Partial delivery counted"
+        disputed = difference != 0 or mismatch
+        d.pop("partial_l", None)
         issue = body.issue
         if disputed:
             require_ok(body.evidence, "Attach a fictional evidence reference for the discrepancy.")
@@ -624,7 +712,7 @@ def transition(conn, a, j, who, body, now, secret):
             event = "Delivery accepted"
             notify(conn, identity, event, now, "recipient")
         d.update(
-            accepted_l=body.accepted_l,
+            accepted_l=total,
             accepted_at=now.isoformat(),
             issue=issue,
             evidence=body.evidence,
@@ -654,7 +742,7 @@ def bookings(api, engine, secret):
         with engine.begin() as conn:
             a = actor(conn, request)
             now = p.clock()
-            sweep(conn, now)
+            sweep(conn, now, a)
             rows = run(
                 conn,
                 BASE
@@ -671,8 +759,20 @@ def bookings(api, engine, secret):
             a = actor(conn, request)
             if a["kind"] != "operations" or a["role"] != "reviewer":
                 fail()
-            sweep(conn, p.clock())
-            return list(
+            sweep(conn, p.clock(), a)
+            # Only the dispute reference belongs in the human review queue.
+            referrals = (
+                run(
+                    conn,
+                    """SELECT DISTINCT upper(left(r.id::text,8)) ||
+                ' · Review introduction evidence · free participation · ' || upper(left(o.referral::text,8))
+                FROM pair_origins o JOIN relationships r USING (buyer,supplier)
+                WHERE o.disputed AND r.accepted_at IS NOT NULL ORDER BY 1""",
+                )
+                .scalars()
+                .all()
+            )
+            return list(referrals) + list(
                 run(
                     conn,
                     """SELECT upper(left(a.job::text,8)) || ' · ' || a.event ||
@@ -707,6 +807,15 @@ def bookings(api, engine, secret):
                     )
                 event = transition(conn, a, j, who, body, now, secret)
                 payload = body.model_dump(exclude={"payee"})
+                if isinstance(body, Acceptance):
+                    d = j["details"]
+                    payload["drop"] = dict(
+                        ticket=d["ticket"],
+                        reported_l=d["reported_l"],
+                        accepted_l=body.accepted_l,
+                        rejected_l=body.rejected_l,
+                        evidence=body.evidence or d["receipt"],
+                    )
                 update(conn, j, a["member"], event, payload, now)
 
             return command(

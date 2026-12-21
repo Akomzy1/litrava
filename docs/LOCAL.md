@@ -15,7 +15,7 @@ cd apps/api
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-For [M1 sign-in](M1.md), [M2 private agreements](M2.md), [M3 diesel requests](M3.md), [M4 delivery records](M4.md) and [M5 finance](M5.md), rebuild the application with `npm.cmd run build` in the root after stopping any older web process. The migration and seed can be repeated.
+For [M1 sign-in](M1.md), [M2 private agreements](M2.md), [M3 diesel requests](M3.md), [M4 delivery records](M4.md), [M5 finance](M5.md) [M6 assistant](M6.md) and [M7 reliability](M7.md), rebuild the application with `npm.cmd run build` in the root after stopping any older web process. The migration and seed can be repeated.
 
 In two more root terminals use `npm.cmd run start:web` after a production build and `python tools/preview_site.py`. Stop all three with Ctrl+C, then run `python tools/windows_db.py stop` from the root. For the database outage drill substitute these Windows start and stop commands for the Compose equivalents. Set **$env:DB_PORT='55433'** in each new PowerShell terminal running native database commands, API tests, migrations or seeds. Use a fresh terminal without this override for Compose. The VS Code database tasks target Compose.
 
@@ -123,5 +123,11 @@ For the outage drill, stop only this project's database with the stop command ab
 
 - If the engine is still starting, wait for `docker version` to show a server. Avoid resetting Docker or removing storage.
 - If a port is busy, identify the process before stopping anything. The app and proxy use fixed ports 3000 and 8000. The site uses 4500. For a database conflict, choose a free loopback port in DB_PORT in .env, recreate the Compose service with the start command and restart the API. Keep the same volume.
-- A missing or short secret, a non-simulation mode or an external provider stops API startup. Check local settings against .env.example. Do not publish diagnostics containing credentials. If credentials for an existing volume are lost, restore the original private .env before restarting.
+- A missing or short secret, a non-simulation mode or an external provider stops API startup. Check local settings against .env.example (local.defaults in the ZIP). Do not publish diagnostics containing credentials. If credentials for an existing volume are lost, restore the original private .env before restarting.
 - For 503 with PostgreSQL running, confirm health in Compose and run the explicit migration. For a 502 check the direct API URL and restart the API. The browser automatically checks again every 15 seconds while visible.
+
+## Project 1.7 diesel controls
+
+Run the existing migration and seed commands through `0013_diesel_review` before rebuilding. The demo includes 17 identities. Open the [control walkthrough](DIESEL_CONTROLS.md) for the independent hotel requester, sealed Yaba quotes, receipt counts and statement downloads.
+
+For v2.0 use migration 0014_buyer_plans and [the M7 checks](M7.md). Rebuild the web application to update the service worker.

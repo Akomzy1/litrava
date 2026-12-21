@@ -1,6 +1,13 @@
 import type { NextRequest } from "next/server";
 
 const allowed = [
+  /^origin-reviews(\/[a-f0-9-]+)?$/,
+  /^subscriptions\/(downgrade|enable)$/,
+  /^reports\/buyer\/\d+\/[a-z_]+$/,
+  /^reconciliation(\/events|\/export)?$/,
+  /^ask$/,
+  /^ask\/[a-f0-9-]+(\/(messages|support))?$/,
+  /^help\/[a-f0-9-]+\/events$/,
   /^finance\/[0-9]{4}-[0-9]{2}$/,
   /^files\/[a-f0-9-]+$/,
   /^cases\/[a-f0-9-]+\/events$/,
@@ -9,7 +16,7 @@ const allowed = [
   /^bookings\/[a-f0-9-]+\/(confirm|cancel|payment-reports|receipts|assignments|milestones)$/,
   /^deliveries\/[a-f0-9-]+\/responses$/,
   /^(procurement|preferences|shortlists|requests)$/,
-  /^requests\/[a-f0-9-]+\/(rounds|comparison|preview|cancel|awards)$/,
+  /^requests\/[a-f0-9-]+\/(rounds|opening|comparison|preview|cancel|awards)$/,
   /^rounds\/[a-f0-9-]+\/(quotes|decline)$/,
   /^(relationships|invitations|history)$/,
   /^invitations\/[a-f0-9-]+\/(respond|resend|revoke)$/,
@@ -44,7 +51,7 @@ async function forward(req: NextRequest, context: { params: Promise<{ route: str
     if (body.length > 2048) return new Response(null, { status: 413 });
   }
   const headers = new Headers({ "Content-Type": "application/json", "X-Litrava": "workspace" });
-  for (const name of ["if-match", "idempotency-key", "origin"]) {
+  for (const name of ["if-match", "idempotency-key", "origin", "x-workspace-scope"]) {
     const value = req.headers.get(name);
     if (value) headers.set(name, value);
   }

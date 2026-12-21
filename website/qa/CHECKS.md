@@ -1,4 +1,23 @@
-# Review notes · 13 December 2026
+# Website review · v1.9.2
+
+With the rebuilt preview running, run `node tools/verify_service_menus.cjs` and `node tools/test_service_menus.mjs` at the project root. Follow the [service menu brief](../../SERVICE_MENUS_PROMPT.md). Compare the six sections with the [service matrix](../../docs/SERVICES.md#service-navigation-in-v192). Confirm keyboard and touch access, mutually exclusive lists, focus return and the sticky close control in landscape.
+
+- Fleet → Investigate a Card Charge. Select the 12 L reading and check the ₦60,000 explanation.
+- Aviation → Reconcile a Jet A-1 Invoice. Include the extra ticket and confirm the 100 L gap.
+- Gas → Compare Energy Costs. A tariff of ₦1,125/SCM gives equal monthly operating costs.
+- For suppliers → Preview a Buyer Invitation. Confirm the two-party explanation and try the two directions without sending a message.
+
+## Website review · v1.9.1
+
+See [the upgrade report](../../docs/UPGRADE_1_9_1.md) for the 17 December results, exceptions and captures. Repeat with the local preview on port 4500 and Chrome installed. Run `node tools/verify_gas_site.cjs`, `node tools/test_gas_site.mjs` and `node tools/test_preview.mjs` from the repository root.
+
+1. Scroll Diesel → Gas → Fleet → Aviation and back. With reduced motion enabled, use each chapter button. Check the heading, active section and visible focus.
+2. Open Gas by pointer and keyboard. On narrow screens expand Gas inside the main menu. Verify three informational rows, one calculator, outside dismissal, Escape and return focus.
+3. Compare default assumptions, then enter 1,125 and 1,200 as tariffs, clear output, try a negative value and reset. Verify monthly and annual direction and units.
+4. Use Explore Gas to try a private quote, then Hybrid with permission. Vary evidence, exclusivity and confirmation. Test supplier eligibility and opt-in separately. Inspect five branches, the Ikeja forecast, missing evidence and the one-use invoice credit.
+5. In each role prepare a note. Copy manually or via the clipboard button, then change area, discard or close. Confirm no draft remains and no submission occurs. Open Compare Energy Costs from Ask Litrava.
+
+## Earlier review notes · 13 December 2026
 
 The following checks refer to the earlier interactive prototype in WebKitGTK with simulated viewport sizes. The updated brand export has separate checks in the root STATUS.md. Repeat visual testing when changing the layout. No physical iPhone, Android device or Chromium build has been certified. The reduced-motion review forces the media preference in a temporary copy. This is a prototype review, not a formal accessibility audit.
 
@@ -63,3 +82,17 @@ Run the current checks in tools/test_preview.mjs against a freshly rebuilt site.
 The [desktop](desktop.jpg) and [mobile](mobile.jpg) sheets show the updated Diesel → Fleets → Aviation journey. The latest run of `node tools/test_preview.mjs` wrote individual captures under .local/qa142. The 11 desktop, tablet, phone and landscape layouts passed in Chrome. The new crop check measured the visible width of the cab and tank in portrait. A separate test blocked the mobile MP4 and confirmed the poster decoded and sample quotes remained usable.
 
 The 1600 px desktop film advanced with scroll. The 960 px offline film advanced and reversed on mobile. The reduced-motion preview loaded no video element and kept direct chapter controls, sample dialogs and keyboard focus. All three product exercises passed offline at 1366, 390 and 320 px. No unexpected browser errors or failed requests were reported. Physical phone and screen-reader checks remain open.
+
+## Private and gas examples
+
+Test both invitation directions, disputed and corrected invoices, matched and unknown LPG weights, matched generation and mileage comparisons and unavailable output. Check the panel at narrow and desktop widths. Preserve focus, private scope, fictional labels and no live gas CTA.
+
+## 16 December 2026 · Project 1.7 preview
+
+Ran node tools/test_preview.mjs against the loopback preview and the standalone file with networking disabled for the offline tests. Chrome passed 11 viewport checks from 320 × 568 to 1440 × 900, including landscape, direct and reverse navigation, reduced motion and the missing-film fallback. The diesel, fleet and aviation examples passed offline at widths 1366, 390 and 320.
+
+The additional checks exercised both invitation directions, invoice dispute, payment and credit states, LPG quantity differences, missing weights and generator, fleet and missing-meter comparisons. The dialogs fit the viewport and returned keyboard focus. Reviewed local screenshots in .local/qa142 including energy-320.jpg, energy-1366.jpg, 390-0.jpg and reduced.jpg. Chrome emulation only. Physical devices, screen readers and other engines were not tested in this pass.
+
+## Enterprise v2.0 · 21 December 2026
+
+Chrome local simulation passed the savings suite at seven sizes, the six service menus at nine sizes, the Gas suite at seven and the cinematic preview at eleven plus three offline checks. Include keyboard, reverse scroll, reduced motion, narrow layout, invalid money, negative results, reset, clear and local-only input checks. Review [phone](../../docs/website-review/v20-390-home.png), [desktop](../../docs/website-review/v20-1440-home.png), [phone estimate](../../docs/website-review/v20-390-estimate.png) and [desktop estimate](../../docs/website-review/v20-1440-estimate.png). These are browser viewports. Device acceptance is separate.

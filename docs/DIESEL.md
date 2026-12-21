@@ -37,3 +37,7 @@ Suppress calculations that lack reliable inputs. For a tank already at reserve, 
 **Procurement controls.** For group buying, let a supplier propose a shared delivery window. Keep every buyer’s order, contract, price, payment and receipt separate. Reconfirm any change. For departmental approvals reserve commitments once and route exceptions to the right reviewer. Compare historical prices only on equivalent terms with authorised data.
 
 **Questions to test.** “Which branches have complete readings this month?” “When will the Ikeja site reach reserve?” “Why did our fuel cost per kWh change?” Show inputs and missing evidence. Do not extrapolate an unmeasured site from another site.
+
+## Project 1.7 · Scope and controls
+
+Reconcile purchase, site, billing and settlement independently. Use [enterprise examples](ENTERPRISE.md). A customer evaluating gas keeps its diesel history. Research never changes contract, credit or sourcing rights.

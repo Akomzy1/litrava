@@ -20,6 +20,11 @@
             "title": "Evidence",
             "type": "string"
           },
+          "final": {
+            "default": true,
+            "title": "Final",
+            "type": "boolean"
+          },
           "issue": {
             "enum": [
               "none",
@@ -29,6 +34,13 @@
             ],
             "title": "Issue",
             "type": "string"
+          },
+          "rejected_l": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Rejected L",
+            "type": "integer"
           }
         },
         "required": [
@@ -44,6 +56,10 @@
         "properties": {
           "company": {
             "title": "Company",
+            "type": "string"
+          },
+          "draft_scope": {
+            "title": "Draft Scope",
             "type": "string"
           },
           "kind": {
@@ -97,6 +113,7 @@
           }
         },
         "required": [
+          "draft_scope",
           "company",
           "kind",
           "role",
@@ -108,6 +125,63 @@
           "signer"
         ],
         "title": "Account",
+        "type": "object"
+      },
+      "AccountReview": {
+        "properties": {
+          "decisions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Decisions",
+            "type": "array"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewLine"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Totals",
+            "type": "object"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "snapshot",
+          "role",
+          "rows",
+          "totals",
+          "status",
+          "decisions"
+        ],
+        "title": "AccountReview",
         "type": "object"
       },
       "Allocate": {
@@ -147,7 +221,7 @@
         "title": "Allocate",
         "type": "object"
       },
-      "Answer": {
+      "Answer-Input": {
         "additionalProperties": false,
         "properties": {
           "confirmed": {
@@ -171,6 +245,112 @@
         "title": "Answer",
         "type": "object"
       },
+      "Answer-Output": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "assumptions": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "citations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Cite"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Plan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires"
+          },
+          "missing": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "next_action": {
+            "default": "help",
+            "title": "Next Action",
+            "type": "string"
+          },
+          "options": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "queue": {
+            "default": "Support",
+            "title": "Queue",
+            "type": "string"
+          },
+          "record": {
+            "default": "",
+            "title": "Record",
+            "type": "string"
+          },
+          "snapshot": {
+            "default": "",
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "topic": {
+            "default": "general",
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "as_of"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
       "Approval": {
         "properties": {
           "agreement": {
@@ -183,6 +363,14 @@
               }
             ],
             "title": "Agreement"
+          },
+          "asset": {
+            "title": "Asset",
+            "type": "string"
+          },
+          "centre": {
+            "title": "Centre",
+            "type": "string"
           },
           "live": {
             "default": false,
@@ -241,6 +429,8 @@
           }
         },
         "required": [
+          "centre",
+          "asset",
           "agreement",
           "recipient",
           "previous_kobo",
@@ -304,6 +494,34 @@
           "reason"
         ],
         "title": "Area",
+        "type": "object"
+      },
+      "Ask": {
+        "additionalProperties": false,
+        "properties": {
+          "record": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record"
+          },
+          "text": {
+            "maxLength": 480,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Ask",
         "type": "object"
       },
       "Assignment": {
@@ -604,6 +822,17 @@
             "title": "Paid On Time",
             "type": "boolean"
           },
+          "partial_l": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partial L"
+          },
           "payment": {
             "anyOf": [
               {
@@ -719,6 +948,7 @@
           "payment",
           "ordered_l",
           "accepted_l",
+          "partial_l",
           "ticket",
           "balance",
           "paid_on_time",
@@ -950,6 +1180,29 @@
         "title": "Check",
         "type": "object"
       },
+      "Cite": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "record_id",
+          "version",
+          "label"
+        ],
+        "title": "Cite",
+        "type": "object"
+      },
       "Clear": {
         "additionalProperties": false,
         "properties": {
@@ -1030,6 +1283,21 @@
             "pattern": "^000000000[0-9]{2}$",
             "title": "Mobile",
             "type": "string"
+          },
+          "workspace": {
+            "anyOf": [
+              {
+                "enum": [
+                  "buyer",
+                  "supplier"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace"
           }
         },
         "required": [
@@ -1193,12 +1461,22 @@
             ],
             "title": "Preferred"
           },
+          "private_default": {
+            "default": false,
+            "title": "Private Default",
+            "type": "boolean"
+          },
           "requests": {
             "items": {
               "$ref": "#/components/schemas/Purchase"
             },
             "title": "Requests",
             "type": "array"
+          },
+          "sealed": {
+            "default": false,
+            "title": "Sealed",
+            "type": "boolean"
           },
           "site": {
             "anyOf": [
@@ -1223,6 +1501,33 @@
           "can_review"
         ],
         "title": "Desk",
+        "type": "object"
+      },
+      "Dialog": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "title": "Turns",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "turns"
+        ],
+        "title": "Dialog",
         "type": "object"
       },
       "Dispatch": {
@@ -1398,6 +1703,141 @@
           "review_soon"
         ],
         "title": "Document",
+        "type": "object"
+      },
+      "Drop": {
+        "properties": {
+          "accepted_l": {
+            "title": "Accepted L",
+            "type": "integer"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "recorded": {
+            "format": "date-time",
+            "title": "Recorded",
+            "type": "string"
+          },
+          "rejected_l": {
+            "title": "Rejected L",
+            "type": "integer"
+          },
+          "reported_l": {
+            "title": "Reported L",
+            "type": "integer"
+          },
+          "ticket": {
+            "title": "Ticket",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket",
+          "reported_l",
+          "accepted_l",
+          "rejected_l",
+          "evidence",
+          "recorded"
+        ],
+        "title": "Drop",
+        "type": "object"
+      },
+      "Entry": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "drop",
+              "line",
+              "confirm",
+              "difference",
+              "reverse",
+              "refund",
+              "approve",
+              "decline"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "amount": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "freight": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Freight",
+            "type": "integer"
+          },
+          "invoice": {
+            "title": "Invoice",
+            "type": "string"
+          },
+          "litres": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Litres",
+            "type": "integer"
+          },
+          "rate": {
+            "default": 0,
+            "maximum": 100000000.0,
+            "minimum": 0.0,
+            "title": "Rate",
+            "type": "integer"
+          },
+          "reference": {
+            "pattern": "^[A-Z][A-Z0-9-]{2,39}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "rejected": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Rejected",
+            "type": "integer"
+          },
+          "snapshot": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "target": {
+            "default": "",
+            "pattern": "^[A-Z0-9-]{0,40}$",
+            "title": "Target",
+            "type": "string"
+          },
+          "tax": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Tax",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "invoice",
+          "snapshot",
+          "confirmed",
+          "action",
+          "reference"
+        ],
+        "title": "Entry",
         "type": "object"
       },
       "Evidence": {
@@ -1632,6 +2072,38 @@
         "title": "ImportBill",
         "type": "object"
       },
+      "Inbox": {
+        "properties": {
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "title": "Recent",
+            "type": "array"
+          },
+          "records": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Records",
+            "type": "object"
+          },
+          "tickets": {
+            "items": {
+              "$ref": "#/components/schemas/Ticket-Output"
+            },
+            "title": "Tickets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "recent",
+          "tickets",
+          "records"
+        ],
+        "title": "Inbox",
+        "type": "object"
+      },
       "Input": {
         "additionalProperties": false,
         "properties": {},
@@ -1784,6 +2256,13 @@
             "title": "Details",
             "type": "object"
           },
+          "drops": {
+            "items": {
+              "$ref": "#/components/schemas/Drop"
+            },
+            "title": "Drops",
+            "type": "array"
+          },
           "fee_frozen": {
             "title": "Fee Frozen",
             "type": "boolean"
@@ -1897,6 +2376,7 @@
           }
         },
         "required": [
+          "drops",
           "id",
           "request_id",
           "version",
@@ -1975,6 +2455,13 @@
             "title": "Buyer",
             "type": "string"
           },
+          "directions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Directions",
+            "type": "array"
+          },
           "documents": {
             "items": {
               "$ref": "#/components/schemas/Document"
@@ -2014,6 +2501,10 @@
             "title": "Sites",
             "type": "array"
           },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
           "state": {
             "title": "State",
             "type": "string"
@@ -2022,12 +2513,19 @@
             "title": "Supplier",
             "type": "string"
           },
+          "supplier_review": {
+            "title": "Supplier Review",
+            "type": "boolean"
+          },
           "version": {
             "title": "Version",
             "type": "integer"
           }
         },
         "required": [
+          "source",
+          "directions",
+          "supplier_review",
           "id",
           "version",
           "buyer",
@@ -2150,6 +2648,33 @@
         "title": "Offer",
         "type": "object"
       },
+      "Opening": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "exception": {
+            "default": "",
+            "maxLength": 120,
+            "pattern": "^[A-Za-z0-9 ._-]*$",
+            "title": "Exception",
+            "type": "string"
+          },
+          "independent": {
+            "title": "Independent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed",
+          "independent"
+        ],
+        "title": "Opening",
+        "type": "object"
+      },
       "Option": {
         "properties": {
           "area": {
@@ -2213,6 +2738,83 @@
           "resolved"
         ],
         "title": "Option",
+        "type": "object"
+      },
+      "OriginCase": {
+        "properties": {
+          "directions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Directions",
+            "type": "array"
+          },
+          "first_source": {
+            "title": "First Source",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "recorded": {
+            "format": "date-time",
+            "title": "Recorded",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "first_source",
+          "version",
+          "recorded",
+          "directions"
+        ],
+        "title": "OriginCase",
+        "type": "object"
+      },
+      "OriginReview": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "decision": {
+            "enum": [
+              "marketplace",
+              "existing"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "evidence": {
+            "pattern": "^DEMO-[A-Z0-9]{4,20}$",
+            "title": "Evidence",
+            "type": "string"
+          },
+          "rationale": {
+            "enum": [
+              "first introduction verified",
+              "prior agreement verified"
+            ],
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "evidence",
+          "rationale",
+          "confirmed"
+        ],
+        "title": "OriginReview",
         "type": "object"
       },
       "Plan": {
@@ -2342,6 +2944,48 @@
           "benchmark"
         ],
         "title": "Plan",
+        "type": "object"
+      },
+      "PlanChange": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "member": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Member"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "site": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Site"
+          }
+        },
+        "required": [
+          "month",
+          "confirmed"
+        ],
+        "title": "PlanChange",
         "type": "object"
       },
       "Preference": {
@@ -2597,6 +3241,11 @@
             ],
             "title": "Saving Kobo"
           },
+          "sealed": {
+            "default": false,
+            "title": "Sealed",
+            "type": "boolean"
+          },
           "thin": {
             "title": "Thin",
             "type": "boolean"
@@ -2713,6 +3362,39 @@
           "litres"
         ],
         "title": "Reminder",
+        "type": "object"
+      },
+      "Reply": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "review",
+              "reply",
+              "follow",
+              "resolve",
+              "reopen"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "message": {
+            "default": "",
+            "maxLength": 220,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "confirmed"
+        ],
+        "title": "Reply",
         "type": "object"
       },
       "ReportTransfer": {
@@ -2915,6 +3597,40 @@
         "title": "ReviewAction",
         "type": "object"
       },
+      "ReviewLine": {
+        "properties": {
+          "detail": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Detail",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "detail",
+          "options"
+        ],
+        "title": "ReviewLine",
+        "type": "object"
+      },
       "Search": {
         "additionalProperties": false,
         "properties": {
@@ -2997,7 +3713,7 @@
         "title": "Search",
         "type": "object"
       },
-      "Share": {
+      "Selection": {
         "additionalProperties": false,
         "properties": {
           "confirmed": {
@@ -3005,21 +3721,22 @@
             "title": "Confirmed",
             "type": "boolean"
           },
-          "items": {
-            "items": {
-              "type": "string"
-            },
-            "maxItems": 12,
-            "minItems": 1,
-            "title": "Items",
-            "type": "array"
+          "invoice": {
+            "title": "Invoice",
+            "type": "string"
+          },
+          "snapshot": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Snapshot",
+            "type": "string"
           }
         },
         "required": [
-          "confirmed",
-          "items"
+          "invoice",
+          "snapshot",
+          "confirmed"
         ],
-        "title": "Share",
+        "title": "Selection",
         "type": "object"
       },
       "Shortlist": {
@@ -3250,6 +3967,14 @@
       },
       "Site": {
         "properties": {
+          "asset": {
+            "title": "Asset",
+            "type": "string"
+          },
+          "centre": {
+            "title": "Centre",
+            "type": "string"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -3259,12 +3984,25 @@
             "title": "Lga",
             "type": "string"
           },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "location_id": {
+            "format": "uuid",
+            "title": "Location Id",
+            "type": "string"
+          },
           "name": {
             "title": "Name",
             "type": "string"
           },
           "neighbourhood": {
             "title": "Neighbourhood",
+            "type": "string"
+          },
+          "region": {
+            "title": "Region",
             "type": "string"
           },
           "role": {
@@ -3277,6 +4015,11 @@
           }
         },
         "required": [
+          "location_id",
+          "location",
+          "region",
+          "asset",
+          "centre",
           "id",
           "name",
           "role",
@@ -3402,6 +4145,18 @@
             "title": "Monthly",
             "type": "object"
           },
+          "plan_name": {
+            "title": "Plan Name",
+            "type": "string"
+          },
+          "plan_usage": {
+            "title": "Plan Usage",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
           "receipts": {
             "items": {
               "$ref": "#/components/schemas/Cash"
@@ -3443,6 +4198,10 @@
           "subscriptions_kobo": {
             "title": "Subscriptions Kobo",
             "type": "integer"
+          },
+          "trial_ended": {
+            "title": "Trial Ended",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3457,6 +4216,10 @@
           "refill_date",
           "refill_litres",
           "reminder_version",
+          "plan_name",
+          "plan_version",
+          "plan_usage",
+          "trial_ended",
           "subscriptions_kobo",
           "fees_kobo",
           "can_draft"
@@ -3531,12 +4294,6 @@
             "title": "Confirmed",
             "type": "boolean"
           },
-          "kobo": {
-            "exclusiveMinimum": 0.0,
-            "maximum": 100000000.0,
-            "title": "Kobo",
-            "type": "integer"
-          },
           "month": {
             "title": "Month",
             "type": "string"
@@ -3544,7 +4301,8 @@
           "plan": {
             "enum": [
               "Business",
-              "Contracts"
+              "Enterprise",
+              "Enterprise Plus"
             ],
             "title": "Plan",
             "type": "string"
@@ -3553,10 +4311,34 @@
         "required": [
           "plan",
           "month",
-          "kobo",
           "confirmed"
         ],
         "title": "Subscription",
+        "type": "object"
+      },
+      "Summary": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated": {
+            "format": "date-time",
+            "title": "Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "updated"
+        ],
+        "title": "Summary",
         "type": "object"
       },
       "Supplier": {
@@ -3608,6 +4390,13 @@
             "title": "Delivery Kobo",
             "type": "integer"
           },
+          "deposit_kobo": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Deposit Kobo",
+            "type": "integer"
+          },
           "dispute": {
             "enum": [
               "direct review",
@@ -3615,6 +4404,13 @@
             ],
             "title": "Dispute",
             "type": "string"
+          },
+          "due_days": {
+            "default": 0,
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Due Days",
+            "type": "integer"
           },
           "end": {
             "title": "End",
@@ -3631,6 +4427,13 @@
           "exclusive": {
             "title": "Exclusive",
             "type": "boolean"
+          },
+          "formula": {
+            "default": "",
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9 +*/.()%_-]*$",
+            "title": "Formula",
+            "type": "string"
           },
           "indefinite": {
             "title": "Indefinite",
@@ -3656,11 +4459,23 @@
           "payment": {
             "enum": [
               "prepaid",
+              "net15",
               "net30",
+              "net45",
+              "net60",
+              "net90",
+              "custom",
               "either"
             ],
             "title": "Payment",
             "type": "string"
+          },
+          "penalty_kobo": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Penalty Kobo",
+            "type": "integer"
           },
           "performance": {
             "enum": [
@@ -3679,6 +4494,13 @@
             ],
             "title": "Pricing",
             "type": "string"
+          },
+          "rebate_kobo": {
+            "default": 0,
+            "maximum": 100000000000.0,
+            "minimum": 0.0,
+            "title": "Rebate Kobo",
+            "type": "integer"
           },
           "remedy": {
             "enum": [
@@ -3736,7 +4558,7 @@
         "title": "Terms",
         "type": "object"
       },
-      "Ticket": {
+      "Ticket-Input": {
         "additionalProperties": false,
         "properties": {
           "action": {
@@ -3760,6 +4582,84 @@
           "action",
           "ticket",
           "reported_l"
+        ],
+        "title": "Ticket",
+        "type": "object"
+      },
+      "Ticket-Output": {
+        "properties": {
+          "history": {
+            "items": {
+              "type": "string"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "next_update": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Update"
+          },
+          "number": {
+            "title": "Number",
+            "type": "string"
+          },
+          "queue": {
+            "title": "Queue",
+            "type": "string"
+          },
+          "record": {
+            "title": "Record",
+            "type": "string"
+          },
+          "staff": {
+            "title": "Staff",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "thread": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thread"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "thread",
+          "number",
+          "record",
+          "queue",
+          "status",
+          "version",
+          "history",
+          "next_update",
+          "staff"
         ],
         "title": "Ticket",
         "type": "object"
@@ -3820,6 +4720,29 @@
           "litres"
         ],
         "title": "Trial",
+        "type": "object"
+      },
+      "Turn": {
+        "properties": {
+          "asked": {
+            "format": "date-time",
+            "title": "Asked",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Answer-Output"
+          }
+        },
+        "required": [
+          "question",
+          "asked",
+          "result"
+        ],
+        "title": "Turn",
         "type": "object"
       },
       "ValidationError": {
@@ -3904,6 +4827,78 @@
           "state"
         ],
         "title": "Zone",
+        "type": "object"
+      },
+      "app__assistant__Share": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "snapshot": {
+            "maxLength": 100,
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 250,
+            "minLength": 5,
+            "title": "Summary",
+            "type": "string"
+          },
+          "topic": {
+            "enum": [
+              "general",
+              "delivery",
+              "billing",
+              "quality"
+            ],
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "summary",
+          "confirmed",
+          "snapshot"
+        ],
+        "title": "Share",
+        "type": "object"
+      },
+      "app__relationships__Share": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "confirmed",
+          "items"
+        ],
+        "title": "Share",
         "type": "object"
       }
     }
@@ -4109,6 +5104,176 @@
           }
         },
         "summary": "Allocate",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/ask": {
+      "get": {
+        "operationId": "inbox_api_v1_ask_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Inbox"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Inbox",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/ask/{identifier}": {
+      "get": {
+        "operationId": "read_api_v1_ask__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dialog"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/ask/{identifier}/messages": {
+      "post": {
+        "operationId": "message_api_v1_ask__identifier__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Message",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/ask/{identifier}/support": {
+      "post": {
+        "operationId": "submit_api_v1_ask__identifier__support_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__assistant__Share"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit",
         "tags": [
           "workspace"
         ]
@@ -4450,7 +5615,7 @@
                     "$ref": "#/components/schemas/Departure"
                   },
                   {
-                    "$ref": "#/components/schemas/Ticket"
+                    "$ref": "#/components/schemas/Ticket-Input"
                   }
                 ],
                 "title": "Body"
@@ -5044,6 +6209,59 @@
         "summary": "Health"
       }
     },
+    "/api/v1/help/{identifier}/events": {
+      "post": {
+        "operationId": "reply_api_v1_help__identifier__events_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reply"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reply",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
     "/api/v1/history": {
       "post": {
         "operationId": "save_api_v1_history_post",
@@ -5104,7 +6322,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Answer"
+                "$ref": "#/components/schemas/Answer-Input"
               }
             }
           },
@@ -5420,7 +6638,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Share"
+                "$ref": "#/components/schemas/app__relationships__Share"
               }
             }
           },
@@ -5610,6 +6828,84 @@
           }
         },
         "summary": "Assign",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/origin-reviews": {
+      "get": {
+        "operationId": "referrals_api_v1_origin_reviews_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OriginCase"
+                  },
+                  "title": "Response Referrals Api V1 Origin Reviews Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Referrals",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/origin-reviews/{identifier}": {
+      "post": {
+        "operationId": "decide_origin_api_v1_origin_reviews__identifier__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OriginReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Origin",
         "tags": [
           "workspace"
         ]
@@ -5812,6 +7108,117 @@
         ]
       }
     },
+    "/api/v1/reconciliation": {
+      "get": {
+        "operationId": "accounts_api_v1_reconciliation_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AccountReview"
+                  },
+                  "title": "Response Accounts Api V1 Reconciliation Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Accounts",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/reconciliation/events": {
+      "post": {
+        "operationId": "add_entry_api_v1_reconciliation_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Entry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Entry",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/reconciliation/export": {
+      "post": {
+        "operationId": "evidence_pack_api_v1_reconciliation_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Evidence Pack Api V1 Reconciliation Export Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Evidence Pack",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
     "/api/v1/refills": {
       "post": {
         "operationId": "refills_api_v1_refills_post",
@@ -5869,6 +7276,61 @@
           }
         },
         "summary": "Private Records",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/reports/buyer/{version}/{feature}": {
+      "get": {
+        "operationId": "review_api_v1_reports_buyer__version___feature__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "title": "Version",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "feature",
+            "required": true,
+            "schema": {
+              "title": "Feature",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Review Api V1 Reports Buyer  Version   Feature  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review",
         "tags": [
           "workspace"
         ]
@@ -6084,6 +7546,59 @@
           }
         },
         "summary": "Comparison",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/requests/{identifier}/opening": {
+      "post": {
+        "operationId": "opening_api_v1_requests__identifier__opening_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Opening"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Opening",
         "tags": [
           "workspace"
         ]
@@ -6456,6 +7971,88 @@
           }
         },
         "summary": "Subscribe",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/subscriptions/downgrade": {
+      "post": {
+        "operationId": "change_plan_api_v1_subscriptions_downgrade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Plan",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/subscriptions/enable": {
+      "post": {
+        "operationId": "change_plan_api_v1_subscriptions_enable_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Change Plan",
         "tags": [
           "workspace"
         ]

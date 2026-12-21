@@ -1,8 +1,10 @@
 # Engineering handoff
 
-**Current stage** - Project v1.4.2 and PRD v0.17.1. SITE and M0 now include the Lagos State coverage simulation. See the [geography change list](docs/GEOGRAPHY_CHANGES.md) and [coverage guide](docs/COVERAGE.md). See [Windows startup and checks](docs/LOCAL.md).
+**Current stage** - Enterprise v2.0 and PRD v0.22. See [M7 acceptance evidence](#m7-acceptance-update--21-december-2026) and [review instructions](docs/M7.md). See [service navigation and tests](#17-december-2026--v192-service-navigation). See [website upgrade and validation](docs/UPGRADE_1_9_1.md) and [previous reconciliation](docs/UPGRADE_1_7.md). SITE and M0 now include the Lagos State coverage simulation. See the [geography change list](docs/GEOGRAPHY_CHANGES.md) and [coverage guide](docs/COVERAGE.md). See [Windows startup and checks](docs/LOCAL.md).
 
-**Next application task** - M6 Ask LitravaEnergies, pending separate instruction. See [M5](docs/M5.md). See [M4](docs/M4.md). See the [M3 hotel rehearsal](docs/M3.md). See the [M2 rehearsal](docs/M2.md). M1 walkthrough and fictional accounts are in [Access rehearsal](docs/M1.md).
+**Next application task** - The [pre-M7 diesel checks](docs/DIESEL_CONTROLS.md) passed in simulation. Complete the physical device and accessibility review for M7 before opening M8. See [M6](docs/M6.md). See [M5](docs/M5.md). See [M4](docs/M4.md). See the [M3 hotel rehearsal](docs/M3.md). See the [M2 rehearsal](docs/M2.md). M1 walkthrough and fictional accounts are in [Access rehearsal](docs/M1.md).
+
+Milestone results below describe the scope at the time of each rehearsal. The 20 additional v1.7 rows assigned to M1–M5 have been reviewed. All 20 now have local simulation evidence. See the 17 December closeout below. The [tracker](requirements.csv) records individual results.
 
 | Work | State | Evidence |
 | --- | --- | --- |
@@ -13,8 +15,11 @@
 | M3 | Implemented locally | Private quotes through approval preview. See the M3 handoff below. |
 | M4 | Implemented locally | Simulated bookings, payment acknowledgements, delivery and discrepancy capture. |
 | M5 | Implemented locally | Simulated invoices, evidence, reconciliation, cases and reporting. See the M5 handoff below. |
-| M6-M9 | Planned | No work started |
-| A1, A2, A3, F1, F2, F3, G1 | Deferred | Require a separate product decision |
+| M6 | Implemented locally | Ask LitravaEnergies, scoped evidence, unsent drafts and simulated support. See [the rehearsal](docs/M6.md). |
+| M7 | Implemented locally, device acceptance open | Chrome, Edge, WebKit, offline revocation, safe updates and 200 measured screen refreshes. See [remaining checks](docs/M7.md#real-device-sign-off). |
+| M8–M9 | Planned | Operations and founder acceptance remain gated |
+| ENT1–ENT3 | Deferred | See [Enterprise roadmap](BUILD_PLAN.md) |
+| A1, A2, A3, F1, F2, F3, G1, E1–2, GAS0–4, AB0–2 | Deferred | Require a separate product decision |
 | Live operations in all territories | Disabled | No documented clearance |
 
 ## Append after each work session
@@ -226,3 +231,197 @@ D01, F01–03 and R01 have API evidence. D02 remains bounded by zero-fee awards 
 - Stopped the rehearsal and restored the regular API. The initial connection check timed out and readiness returned 503. Retried the read-only rollback check with a 30-second connection allowance. Both databases had 14 lanes and zero requests, offers, bookings, transfer references, delivery cases, bills, invoice transfers, allocations, review files and subscription trials. The application timeout is unchanged. The website, workspace and readiness probe returned HTTP 200. Slow initial database connections can still require a refresh.
 - python -X utf8 tools/verify_kit.py and python -X utf8 tools/verify_brand.py passed. No deployment, live transaction, real document processing or commit. Stop and restart using [the native Windows instructions](docs/LOCAL.md).
 - On the restored regular stack, node tools/check_stack.mjs connected passed at both widths and npm.cmd run test:e2e passed all 10 Chrome regressions in one run. Rehearsal notes are in [M5](docs/M5.md). M6 requires separate instruction.
+
+## 16 December 2026 · M6 Ask LitravaEnergies
+
+The walkthrough is in [M6](docs/M6.md). Use [the Windows setup](docs/LOCAL.md) and [the workspace](http://127.0.0.1:3000/workspace). Request a local code for 00000000004, use Open local inbox and verify. At Cedar Home choose Ask LitravaEnergies. Try “Who can deliver 600 L every Friday?” and supply the missing terms. Change the volume, inspect the unsent draft, return to history and try a support handoff.
+
+### Scope and evidence
+
+- Reviewed the existing M0–M5 stack, the additional v1.7 pack, Abuja prompts, 90-day plan and industry review. Adopted EN04 and docs/ENTERPRISE.md for this milestone. No change to launch scope. See [decisions](docs/DECISIONS.md).
+- The API uses apps/api/app/assistant.py, app/domain/assistant.py, app/workspace.py and migrations/versions/0011_assistant.py. Reuses the signed-in actor, site grants, discovery shortlist, quote comparison, bookings, finance statements and versioned command receipts. The local adapter supplies typed intents. Server code retrieves and formats the permitted evidence. Support is a separate explicit action.
+- Next.js uses apps/web/components/assistant.tsx and assistant.css, workspace, procurement, jobs, finance and relationships components, the access proxy and generated types in apps/web/lib/api.d.ts and contracts/openapi.json. The original Double L artwork and brand assets are unchanged.
+- AI01–06, T05, CH01–08, CT01–08 and EN04 have local simulation evidence in requirements.csv, apps/api/tests/test_assistant.py and tools/test_assistant.mjs. CH09 remains in progress for an approved production retention and deletion policy. Local history stores normalised summaries and reconstructs answers under current grants. The demo stores reviewed support notes and references. Keep all entries fictional.
+- The 73 labelled cases in fixtures/assistant_requests.json exercise extraction against expected fields. This is a deterministic regression suite. It does not measure accuracy on unseen conversation. The startup gate disables interpretation on fixture failure. No external AI, private research contacts, direct supplier outreach, payment, new quote or approval from chat.
+
+### Verification
+
+- Ran python -m alembic upgrade head on the local PostgreSQL and PostGIS stack at port 55433. python -m alembic current reports 0011_assistant at head. The local installation and Docker configuration remain separate.
+- From apps/api with DB_PORT=55433, python -m ruff check . and python -m pytest -q -p no:cacheprovider --tb=short passed. Final run 138 passed including 80 assistant checks. All 73 labelled cases matched the expected fields. Integration tests include a ₦766,000 versus ₦771,000 comparison, an earlier deadline, expiry, a 30 L shortfall, a ₦600,000 reported transfer, credit refusal, reconciled balances, scoped spending, revoked membership, rival bid denial, quality routing, staff permissions and site exclusivity. No unexpected writes or disclosures in those tests.
+- npm.cmd run schema, schema:check, lint, typecheck, test:web and build passed. Generated OpenAPI and web types match. All three web unit tests passed. Corrected lint findings in the assistant test and CSS. node --check tools/test_assistant.mjs and git diff --check passed.
+- With PLAYWRIGHT_CHANNEL=chrome, node tools/test_assistant.mjs passed on the isolated rollback API. Chrome 158.0.8127.38 used three profiles, 360 and 390 px mobile, 768 px tablet, 1024 and 1440 px larger windows, reduced motion and local networking. Checked keyboard launch, focus restoration, named controls, touch heights, horizontal overflow, a 200% root font-size setting and page errors. Reviewed screenshots under .local/qa/m6. Fixed low-contrast welcome text and checked the revised heading. Verified private history, an unsent 500 L draft, supplier privacy, case preview, recovery from a lost response with one case, staff reply, resolution and reopening.
+- Stopped the isolated server and restored the regular API. Read-only counts in litrava_demo and litrava_test showed 14 lanes each and zero requests, private offers, bookings, transfer references, delivery cases, invoices, transfers, applications, evidence files, trials, conversation threads and help cases. node tools/check_stack.mjs connected passed at 360 and 1440 px. Website, workspace and API readiness returned HTTP 200.
+- npm.cmd run test:e2e passed all 10 existing Chrome tests on the regular stack, five mobile and five desktop.
+- python -X utf8 tools/verify_kit.py and python -X utf8 tools/verify_brand.py passed with 209 mapped requirements. Brand checks cover Double L logos, fonts, icons and the website aliases.
+
+### Limits and next task
+
+- Local, fictional data only. The assistant recognises supported phrases. Unknowns need clarification or the existing forms. A refill reminder requires manual setup. No recurring purchases. Spending covers the authorised site or account and available evidence. It cannot fill gaps in a multi-site audit. Staff review is simulated with manual refresh. Independent quality assessment, production deletion rules, live service hours and regulatory approvals remain outstanding.
+- Emulated Chrome coverage only. Physical hardware, assistive technology, other engines, native zoom, the throttled 100-load study and the full matrix on every device remain untested. No release decision, external integrations, deployment or live transactions.
+- Stop after M6. The next application task would be M7 PWA reliability under a separate instruction.
+
+## 16 December 2026 · Project 1.7 documentation and preview
+
+Merged the [supplied upgrade](ABUJA_BUILD_PROMPTS.md) by requirement ID. See [all 31 added and 38 updated files](docs/UPGRADE_1_7.md). The prior working tree, including uncommitted M6 work, was the comparison baseline. All 209 earlier tracker records match the baseline, including 87 statuses that differed from the starter package. Added 59 rows. EN04 retains its test reference. No duplicate IDs or milestone conflicts. The new rows comprise 21 planned and 38 deferred. No new application requirements marked verified.
+
+- Ran python tools/sync_skill.py, python -X utf8 tools/verify_kit.py and python -X utf8 tools/verify_brand.py. Both skill copies match. Kit checks cover all 48 sections, 268 IDs, Lagos configuration and the enterprise, LPG and Abuja synthetic suites. No real study observations or decisions were recorded.
+- Rebuilt with python website/tools/portable.py and python tools/build_site.py. Windows denied the first sandbox temporary directory. Retried the local build with normal Windows permissions. All five python tools/test_site.py checks passed, including exclusion of the study, internal fixtures and customer PDF from the preview. The build contains 24 public files.
+- node --check passed for website/demo.js, website/story.js and tools/test_preview.mjs. Ran node tools/test_preview.mjs against the refreshed local preview and the offline export. All 11 Chrome layouts and three offline demo widths passed. See [website evidence](website/qa/CHECKS.md).
+- Ran python -m pytest -q -p no:cacheprovider --tb=short from apps/api with DB_PORT=55433. All 138 tests passed, including diesel, private relationships, approvals, reconciliation and assistant permissions. File hashes confirm unchanged application, migrations, contracts, chapter controls and video. Website, workspace and readiness probe returned HTTP 200.
+- The project documentation, research templates and marketing examples are synchronised. Device testing, screen readers, printing, real field research and commercial approvals remain open. No commit, external outreach, service activation or deployment. The subsequent review of all 20 additional M1–M5 rows is linked above. M7, enterprise and research milestones remain unstarted.
+
+## 16 December 2026 · Review of diesel controls before M7
+
+Reviewed all 20 additional M1–M5 requirements from project 1.7. See [the walkthrough and evidence map](docs/DIESEL_CONTROLS.md) and [individual test references](requirements.csv). No M7 work, external AI, messaging, deployment or live orders.
+
+- Applied migration 0012_controls on the local PostGIS database at port 55433. Two seed runs produced the same 8 organisations, 17 users and memberships, 9 sites and 22 zones. The hotel requester is 00000000017. The director is 00000000013.
+- Added effective grant checks, invitation source records, versioned commercial fields, sealed opening and a monthly commitment check. Private management records require deliberate sharing and buyer confirmation. Added independent receipt evidence, scoped adjustments, digest decisions and a permission-filtered evidence export. The assistant honours current grants and the sealed comparison.
+- Ran npm.cmd run build, npm.cmd run schema:check, npm.cmd run typecheck, npm.cmd run lint, npm.cmd run test:web (3 passes), Ruff and the project and brand checks. The API and TypeScript contracts match.
+- Chrome with the rollback-only server passed node tools/test_procurement.mjs --delivery. Three private offers, a separate approver, quote expiry after the reply deadline, 600 L ordered, 570 L received and a restricted 30 L case passed at desktop and mobile widths. node tools/test_finance.mjs passed the bilateral statement, agreed credit, separate decision records, redacted CSV and JSON evidence pack with ₦300,000 outstanding.
+
+## 17 December 2026 · v1.9.1 website and planning update
+
+SITE now includes a four-sector scroll, shared Gas menu, guided fictional examples, public Ask Litrava prompts and a registration-free calculator. Commercial Gas, introductions, lead capture and revenue collection remain disabled. The Lagos State prepaid diesel pilot remains first, followed by the proposed bulk LPG study. Abuja discovery is independent.
+
+All 268 previous tracker rows were retained verbatim. GS17–GS28 bring the total to 280. GS01–GS28 remain deferred to GAS0–GAS4. Website examples do not verify application requirements. No M0–M6 status changed. The [v1.9.1 report](docs/UPGRADE_1_9_1.md) records new checks separately from prior milestone evidence.
+
+Verification on 17 December passed the kit and brand checks, static build and five packaging tests, the Gas calculator and role checks, seven Gas browser sizes, eleven layout sizes, offline examples, lint, type checks, schema comparison, web build, three unit tests and ten application browser tests. The API run passed 142 of 148 initially. All six failures passed in a separate eight-test retry on the local database. See [the full results and screenshots](docs/UPGRADE_1_9_1.md).
+
+## 17 December 2026 · v1.9.2 service navigation
+
+The six service groups now use a [shared catalogue](website/services.js) on desktop and mobile. The [approved brief](SERVICE_MENUS_PROMPT.md) and [service matrix](docs/SERVICES.md#service-navigation-in-v192) describe the 23 informational entries, 13 fictional examples and one calculator. The buyer invitation shows independent confirmation of sites and existing agreements. No messages, account changes, trading or paid services are enabled.
+
+- Open [the site](http://127.0.0.1:4500/) using `python tools/preview_site.py` or double-click [the portable file](website/LitravaEnergies_Preview.html). Try [Fleet on desktop](docs/website-review/v192-1440-fleet.png), [Aviation on mobile](docs/website-review/v192-390-aviation.png) and [the supplier menu](docs/website-review/v192-390-suppliers.png).
+- `python website/tools/portable.py`, `python tools/build_site.py` and `python tools/test_site.py` rebuilt the offline HTML, packaged 28 files and passed five tests. Hashes matched all six updated public sources in the build.
+- `node tools/verify_service_menus.cjs` and `node tools/verify_gas_site.cjs` passed. Checked the exact labels and order from the brief, all 35 templates, 20 guided answers and local assets. `python tools/verify_kit.py`, `python tools/verify_brand.py`, `npm run lint` and Node syntax checks passed.
+- `node tools/test_service_menus.mjs` passed in local Chrome at 320 × 568, 390 × 844, 568 × 320, 820 × 1180, 1051 × 560, 1161 × 720, 1280 × 800, 1366 × 440 and 1440 × 900. All six menus passed keyboard, focus and layout checks. Both 390 and 1440 exercised all 14 destinations. An initial browser timeout was retried. The wide, short landscape case uses the existing compact menu below 551 px in height.
+- `node tools/test_gas_site.mjs` passed at seven sizes. `node tools/test_preview.mjs` passed eleven layout checks, reverse scrolling, static and missing-film fallback, and offline examples at 1366, 390 and 320. The older test now selects the visible Diesel chapter button independently of the matching menu shortcut.
+
+No changes to application milestones, database, contracts, authentication or tracker evidence. SHA-256 comparison verified 95 protected files against the pre-upgrade working tree. Browser checks used simulated sizes in Chrome. Physical devices and other engines were not tested. Application suites were not repeated for this marketing-only change. The remaining pre-M7 diesel review is unchanged.
+
+### v1.9.2 file list
+
+**Modified (18)**
+
+- `README.md`
+- `STATUS.md`
+- `docs/DECISIONS.md`
+- `docs/EXPERIENCE.md`
+- `docs/SERVICES.md`
+- `tools/build_site.py`
+- `tools/test_gas_site.mjs`
+- `tools/test_preview.mjs`
+- `tools/test_site.py`
+- `tools/verify_gas_site.cjs`
+- `website/LitravaEnergies_Preview.html`
+- `website/README.md`
+- `website/demo.js`
+- `website/gas.js`
+- `website/index.html`
+- `website/qa/CHECKS.md`
+- `website/story.js`
+- `website/style.css`
+
+**Created (7)**
+
+- `SERVICE_MENUS_PROMPT.md`
+- `docs/website-review/v192-1440-fleet.png`
+- `docs/website-review/v192-390-aviation.png`
+- `docs/website-review/v192-390-suppliers.png`
+- `tools/test_service_menus.mjs`
+- `tools/verify_service_menus.cjs`
+- `website/services.js`
+
+## 17 December 2026 · Diesel control review completed before M7
+
+All 20 additional v1.7 requirements assigned to M1–M5 have local simulation evidence. The [walkthrough](docs/DIESEL_CONTROLS.md) covers the five rows that were previously partial. The [tracker](requirements.csv) lists checks for each requirement.
+
+- **EN01** separates asset and cost centre access at the same physical location. The Harbour Hotel and Laundry tank examples have independent grants.
+- **PN04** keeps the original introduction and records the operations review separately. Disputed attribution pauses fees.
+- **PN08** lets a trial participant return to free participation without losing access to evidence or statements.
+- **AU02** records each delivery against its own ticket and receipt. The 600 L rehearsal accepted 300 L and 270 L, rejected 30 L and opened a single discrepancy with the fee frozen.
+- **AU06** requires separate buyer approval to reverse a receipt allocation. The proposal leaves balances unchanged until approval.
+
+### Local verification
+
+- Applied additive migration `0013_diesel_review` on local PostgreSQL/PostGIS port 55433. Ran `python -m alembic upgrade head`, `python -m alembic current` and `python -m app.seed`. The seed has 8 organisations, 17 users, 10 site and asset partitions and 22 zones.
+- API lint passed with `python -m ruff check .`. The full suite passed with `python -m pytest -q -p no:cacheprovider --tb=line` (154 tests).
+- Ran npm scripts `schema`, `schema:check`, `lint`, `typecheck`, `test:web` (3 passed) and `build` successfully.
+- Chrome rehearsals passed at 360 and 1440 px with `node tools/test_finance.mjs --controls` and `node tools/test_procurement.mjs --delivery --split`. These used the rollback-only test database.
+- `node tools/check_stack.mjs connected` passed on both widths. `npm.cmd run test:e2e` passed all 10 Playwright checks, including session isolation, site selection, operations MFA, outage recovery and coverage.
+
+These results cover Chrome in simulated mobile and desktop viewports. Physical devices and other engines remain unverified. No live fees, funds, external communications or deployment were enabled. M7 offline reliability and the later enterprise stages remain separate work.
+
+## 21 December 2026 · Enterprise v2.0 and M7
+
+The founder reported M6 complete. Regression evidence below independently covers the local M0–M6 simulation. Prior dated entries describe earlier builds. The current authority is [PRD v0.22](PRD.md) with 48 sections, 280 existing IDs and 26 new IDs merged without collision. [Tracker](requirements.csv) has 306 rows. The new policy supersedes previous supplier fee and ranking assumptions across every sector. Historical quotations, records, older document editions and prior test results remain available for context.
+
+### What changed
+
+- [Commercial policy](docs/COMMERCIAL_MODEL.md) and [entitlements](docs/M7.md) make participation free for all suppliers and basic buyers. Keep independent delivery charges, fuel invoices, negotiated credit, private agreements, eligibility and mutual invitations. Buyers pay suppliers directly. Optional buyer software, training and integration work remain separate. No commission, payment provider, real subscription income, dispatch or credit service was activated.
+- Migration 0014_buyer_plans follows 0013_diesel_review. The read-only report before and after migration found zero historical matching entries, positive flags, affected suppliers and archived trials. The legacy insert privilege changed from true to false. There was no scheduled fee job. No historical rewrite or refund. The downgrade preserves evidence and the write prohibition. No downgrade was run against the working database.
+- Compatibility changes are deliberate. Old fee responses are zero, stale fee approvals cannot enable billing, and subscription requests containing a client amount fail validation. Buyer administration, account scope, membership, active site, version and expiry gate the trial. An optional workspace choice supports authorised dual membership. No existing account is auto-enrolled.
+- [Website review](website/qa/CHECKS.md) includes phone and desktop screenshots. The home page leads with cost control, links to the private estimate and Enterprise, and retains the four cinematic chapters, six menus and diesel quote access. Public pricing remains absent. [Savings](docs/SAVINGS.md) distinguishes estimates, flags, independently validated effects and realised net benefits. The signed finance register is deferred.
+- [Walkthrough](docs/M7.md) covers install guidance, the public offline shell, encrypted opt-in tab drafts, simulated alerts, revalidation, retry and safe worker refresh. [Windows startup](docs/LOCAL.md) uses PostgreSQL on 55433. Open http://127.0.0.1:4500/ to estimate savings. Open http://127.0.0.1:3000/workspace and use 00000000001 for drafts or 00000000013 for Reports. Request a code and read the simulated inbox. Use only synthetic information.
+
+### Local results
+
+Run from the repository root unless specified. For browser tests set PLAYWRIGHT_CHANNEL=chrome. Run the rollback groups one at a time, restarting the isolated test server per group as described in [tests](docs/TESTS.md). Never mix pytest and the rollback server.
+
+| Checks executed | Observed result |
+| --- | --- |
+| `python -X utf8 .local/LitravaEnergies_Enterprise_v2_0/tools/check.py .` and `node .local/LitravaEnergies_Enterprise_v2_0/tools/verify.cjs` | Reference checks passed. Reviewed scanner matches including legitimate delivery amounts, explicit fee prohibitions, history and compatibility fields. The reference folder is local input only. |
+| `python tools/sync_skill.py`, `python -X utf8 tools/verify_kit.py`, `python -X utf8 tools/verify_brand.py` | Synced skill, tracker, links, sector fixtures, logo, icons and contrast checks passed. |
+| `python -X utf8 website/tools/portable.py`, `python tools/build_site.py`, `python tools/test_site.py` | Portable preview regenerated, local website build and 5 tests passed. |
+| `node tools/verify_savings.cjs`, `node tools/verify_service_menus.cjs`, `node tools/verify_gas_site.cjs` | Passed arithmetic and scenario checks. Six menus, 14 preview/calculator actions and 23 inactive entries. |
+| `node tools/test_preview.mjs`, `node tools/test_gas_site.mjs`, `node tools/test_service_menus.mjs`, `node tools/test_savings.mjs` | Passed 11 preview sizes plus three portable checks, seven Gas, nine menu and seven estimator sizes. Includes reverse scroll, reduced motion, keyboard, focus, private inputs, clear/reset, zero, invalid, large and negative values. ₦100m at 2% with ₦250k monthly software gave ₦2m gross, ₦1.75m monthly net and 0.25% break-even. |
+| In apps/api with DB_PORT=55433 and .venv, `python -m app.commercial`, `python -m alembic upgrade head`, `python -m ruff check .`, `python -m pytest -q -p no:cacheprovider --tb=line` | Migration and lint passed. 160 tests passed, including PostGIS, permissions, free trading, grants, expiry, dual workspace, terms, booking, 600/570 L dispute, finance and assistant scope. |
+| `npm.cmd run schema`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run test:web`, `npm.cmd run schema:check`, `npm.cmd run build` | All passed including 3 unit tests and the Next production build. |
+| `npm.cmd run test:e2e` | 10 passed on the isolated rerun. The earlier concurrent run had three timeouts. |
+| `node tools/test_pwa.mjs` | Chrome 158 and Edge 159 each passed 360 and 1440 px. Tested storage denial, consent, draft recovery, offline reload, no queued writes, alert fallback, install dismissal, stale worker, missing acknowledgement lookup, site switch and sign-out. |
+| `node tools/test_buyer_plan.mjs` | Two competing grant requests returned 200 and 412. Two retries of the accepted key preserved one effect. Stale version and downgraded report denied. Free history retained. The rollback harness serialises database work. |
+| `node tools/test_relationships.mjs` | Passed private invitation, invoice privacy, selective sharing, dispute, bilateral confirmation, exclusivity, amendment, Net 30 denial, scoped export and history retention. |
+| `node tools/test_procurement.mjs --delivery --split` | Three private bids, booking, separate roles, two receipts totalling 570 of 600 L, a 30 L case and zero supplier charge passed. |
+| `node tools/test_finance.mjs --controls`, `node tools/test_assistant.mjs` | Finance, credit, disputes, export and control checks passed. M6 scoped chat, drafts, support, keyboard, mobile, tablet, desktop and 200% zoom passed. |
+| `python tools/enterprise_documents.py` with python-docx and `node tools/print_enterprise.mjs` | Editable PRD (internal copy), 62-page PDF (internal copy) and [one-page profile](customer/Profile_v5.pdf) regenerated. Extracted all 306 IDs from both PRD formats. PDFs use a separate browser print rendering. Native Word pagination was not verified. |
+
+### Release boundary
+
+M7 local implementation and browser simulation are in place. Keep device acceptance open for Android installation, iPhone Safari/Home Screen, native screen-reader and touch review, supported HTTPS update behaviour and shared-device testing. Browser emulation does not establish those results. Push, SMS and email remain simulated. Pending retry keys are in memory only. No independent database stress run. The T01 95-of-100 low-bandwidth gate belongs to M8.
+
+Finish M7 device acceptance first. M8 operations and M9 founder review retain their separate gates. After a separate decision, ENT1 covers a signed monthly finance close with existing suppliers, ENT2 adds consumption, tank and fleet checks and board reporting, and ENT3 adds scoped ERP, sensor, SSO and group integration. See [dependencies](BUILD_PLAN.md) and [acceptance](docs/ACCEPTANCE.md). No future sector, commercial operation or live integration has been enabled. No deployment, commit or push.
+
+### Source export
+
+The local handoff is LitravaEnergies_Project_v2_0.zip beside the repository. A clean export rehearsal verified 350 files, CRC, per-file SHA-256 and the kit, brand, estimator, menus and Gas checks from the extracted copy. The export includes source, lockfiles, templates, brand, tests, editable documents, PDFs and the portable site. Keep earlier document editions for historical context only. It omits the upgrade input, credentials, .env files, database contents, logs, uploads, build outputs, dependency directories, VCS history and archives. The blank template is local.defaults. Run `python tools/setup_local.py` to generate fresh local secrets. Keep this internal project package private.
+
+## 21 December 2026 · Buyer messaging review
+
+Updated the hero, metadata, Enterprise preview, Get Started, FAQs, guided supplier answer and buyer welcome to explain keeping trusted suppliers and discovering new ones. Aligned the PRD, website guide, Enterprise and onboarding notes and customer profile. Regenerated the portable site and active Word and PDF documents. No change to trading behaviour, eligibility, milestones or the pending M7 device review.
+
+Passed `python website/tools/portable.py`, `python tools/build_site.py`, `python tools/test_site.py` (5), `node tools/verify_savings.cjs`, `node tools/verify_service_menus.cjs`, `node tools/test_savings.mjs` (7 sizes with exact copy and clearance checks) and `node tools/test_preview.mjs` (11 sizes and 3 portable checks). npm scripts lint, typecheck, test:web (3) and build passed. [Phone](docs/website-review/v20-390-home.png), [tablet](docs/website-review/v20-820-home.png) and [desktop](docs/website-review/v20-1440-home.png) show Chrome viewports. No physical device tests in this copy review.
+
+## M7 acceptance update · 21 December 2026
+
+M7 installation and reliability controls are implemented in the local simulation. W04–W10 and LEPW01–02 have local browser evidence. W01–03 and LEPW03 still need device sign-off. No physical mobile device was available. M8 and all later milestones remain unopened. No migrations, authentication, billing, commercial or release settings changed.
+
+### Changes
+
+- apps/web/components/reliability.tsx and reliability.css show installation options after authentication, suppress them in standalone mode, support returning to dismissed guidance, restore keyboard focus, enlarge the consent target and keep pending edits safe. An update is blocked during an approval, open task, unconfirmed command or unsaved diesel draft, including after closing its panel.
+- apps/web/components/workspace.tsx restores sign-in after reconnect, resets the authorised subtree with the session/site scope and clears stale draft data after failed authorisation. Procurement marks open edits and approval previews as unsaved. The Apple touch icon reuses approved artwork.
+- The test harness uses synthetic memberships, the isolated rollback server, real browser engines, a temporary loopback TLS origin and browser network emulation. No push subscription, message or transaction leaves this machine.
+
+### Evidence
+
+| Command | Result |
+| --- | --- |
+| `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run schema:check`, `npm.cmd run test:web`, `npm.cmd run build` | Passed. Three unit tests passed. Merged duplicate CSS selector after a style warning and reran lint cleanly. |
+| `npm.cmd run test:e2e` | All 10 existing mobile and desktop checks passed on the restored local simulation. Coverage preview, workspace and ready endpoint each returned HTTP 200. |
+| `node tools/test_pwa.mjs` with PLAYWRIGHT_CHANNEL=chrome and msedge | Chrome 158.0.8127.38 and Edge 159.0.4402.72 passed at 360×850 and 1440×850. Six public cache entries only. Offline drafts, denied storage, no queued writes, staged worker, blocked update, confirmed reload with 726 L restored, lost-response status lookup, site switch and logout passed. |
+| `node tools/test_m7_devices.mjs` | Chrome with Pixel 5 emulation passed HTTPS manifest and sign-in, signed-out reconnect, keyboard and accessible names, 44 px control heights, 200% root text, simulated cancellation, SMS fallback, opt-out and removal of a requester’s access while offline. Draft cleared on reconnect, relaunch required sign-in. |
+| `$env:WEBKIT_PATH="$env:LOCALAPPDATA\ms-playwright\webkit-2359\Playwright.exe"` followed by `node tools/test_m7_devices.mjs --webkit` | WebKit 27.2 with iPhone 13 emulation passed Safari guidance, dismissal and return, standalone suppression, accessibility, fallback, discard, simulated offline revocation and relaunch. The expected WebKit 2405 executable was absent. The existing 2359 executable ran successfully with the page brought to the foreground. |
+| `node tools/test_procurement.mjs --m7-network --delivery --split` | At 360×800, 1.5 Mbps and 150 ms, 100/100 authenticated request loads and 100/100 quote comparisons finished within 3 s. Median, p95 and maximum were 233/335/432 ms for requests and 234/299/700 ms for comparisons. The editor retained the selected hotel and hybrid mode across panel navigation. Three private bids, approval, split receipts, 30 L shortfall and no supplier charge passed. T01 stays assigned to M8. |
+
+Initial overlapping rehearsals saw a database timeout and a 503 at sign-in. Fresh serial runs passed. The performance numbers cover authenticated task refreshes with real API reads, excluding startup and OTP. Chrome rejected the disposable certificate for service-worker registration. Its unavailable warning was visible. Worker installation and replacement were verified separately on the normal loopback origin. The TLS fixture did not add a trusted certificate or alter browser security settings outside its isolated test process.
+
+[Next acceptance steps](docs/M7.md#real-device-sign-off) require a trusted device test origin, Android Chrome and iPhone Safari in browser and installed modes, TalkBack and VoiceOver, and shared-device retests. Accessibility tree assertions do not establish spoken output. No public launch approval.

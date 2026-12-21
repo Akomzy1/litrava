@@ -8,13 +8,14 @@
 
 ## What the brand promises
 
-**Fuel buying, made clear.** Help a buyer see who is supplying the fuel, what the full delivery will cost and what each party agreed. Help a supplier quote privately, retain existing customers and resolve differences using records.
+**Cut fuel costs. Stay in control.** Help a buyer see who is supplying the fuel, what the full delivery will cost and what each party agreed. Help a supplier quote privately, retain existing customers and resolve differences using records.
 
 LitravaEnergies connects independent parties. The supplier sells, invoices and arranges delivery. Buyers pay their supplier directly. LitravaEnergies has no physical stock or delivery fleet. Mention the seller by legal name on transaction documents. Present platform records separately from a seller’s invoice.
 
 | Service | How to describe it today |
 | --- | --- |
 | Diesel | Proposed Lagos State pilot with site-specific coverage. Abuja and Port Harcourt remain future markets. |
+| Gas | Planned. Start with bulk LPG for refilling plants. CNG, industrial billing, gas-to-power and demand studies are exploratory. No site access or savings promise. |
 | Petrol and fleet services | Planned. Begin with existing cards and mileage. Later compare stations, budgets and independent evidence of refuelling. |
 | Aviation | Research. Reconcile Jet A-1 tickets, contracts, flight costs and credits. Private sourcing, multi-airport accounts and partner finance are future options. |
 | Finance and cards | Future partner options subject to separate approval. Never imply guaranteed credit or live card issuance. |
@@ -25,15 +26,16 @@ Use the full name **LitravaEnergies** with capital L and E and no space. Use **A
 
 ## Website chapters
 
-Keep “Fuel buying, made clear.” as the brand line. Use separate headlines and primary actions for each chapter. Make the service choice visible before any sample calculation.
+Keep “Cut fuel costs. Stay in control.” as the brand line. Use separate headlines and primary actions for each chapter. Make the service choice visible before any sample calculation.
 
 | Chapter | Headline | Primary action |
 | --- | --- | --- |
-| Diesel | Diesel procurement. Intelligently managed. | Explore Diesel |
-| Petrol | Every litre. Every vehicle. Accounted for. | Explore Fleet |
-| Aviation | Aviation fuel. Intelligently managed. | Explore Aviation |
+| Diesel | Cut fuel costs. Stay in control. | Estimate savings · Explore Enterprise · Explore Diesel |
+| Gas | A smarter way to manage gas. | Explore Gas |
+| Fleet | Every fill. Every kilometre. | Explore Fleet |
+| Aviation | Precision at every altitude. | Explore Aviation |
 
-See the [seven service divisions](docs/SERVICES.md). Keep one Double L logo across all services.
+See the [nine service divisions](docs/SERVICES.md). Keep one Double L logo across all services.
 
 ## The Double L
 
@@ -84,7 +86,7 @@ Align monetary values to the right in tables. Show ₦766,000, 600 L and 3 pm WA
 - Product screens use paper, navy text and a single prominent action. Lead with the delivered total, then seller, timing, unit price, delivery charge and terms. Show why an offer is excluded. Separate review from confirmation.
 - Keep Simulation visible on demo app screens and exports. In the marketing prototype label the pilot, planned work, research and fictional figures. Keep the demo assistant visibly scripted. Never call a draft a submitted request.
 - For each workflow design loading, empty, offline, stale, denied and success states. A timeout during submission means checking the result. Preserve an unsent draft only where permitted. Do not send automatically after reconnecting.
-- In the website, follow the lane beside a diesel tanker at blue hour, then a customer vehicle and a jet intake. Use Nigerian settings without identifiable landmarks. Keep all vehicles and tanks unbranded. Identify the proposed service area in the pilot label. Keep headlines on quiet negative space. Use native scrolling and direct chapter buttons. Honour reduced motion and remove camera zoom, pointer drift and route animation. Keep operational screens still.
+- In the website, follow the lane beside a diesel tanker at blue hour, then a spherical LPG vessel, a customer vehicle and a jet intake. Use Nigerian settings without identifiable landmarks. Keep all vehicles and tanks unbranded. Identify the proposed service area in the pilot label. Keep headlines on quiet negative space. Use native scrolling and direct chapter buttons. Honour reduced motion and remove camera zoom, pointer drift and route animation. Keep operational screens still.
 - Use real licensed or approved generated imagery. Keep third-party marks, claims of owned infrastructure and implied customer endorsements out of compositions. Label illustrative imagery where it could be mistaken for a real operation.
 
 ## Voice in action
@@ -102,3 +104,9 @@ Use plain Nigerian English. Avoid ranking claims, invented adoption figures, gua
 ## Handoff
 
 Use the identity above for every product. Descriptive names such as LitravaEnergies Fleet sit outside the logo. Retain the seller’s identity on its records. For visual changes, follow [the asset workflow](brand/README.md), check keyboard navigation, compact layouts, contrast and motion, and record what was tested. PRD §§46–47 continue to govern release decisions.
+
+## Gas navigation · 1.9.1
+
+Use the shared four-row list. Pair each unavailable service with a legible Coming Soon label. Give only Compare Energy Costs the lime action treatment. Preserve the distinct, fictional Explore Gas path and unbranded storage vessels. Independent suppliers own their supply and delivery responsibilities.
+
+Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.

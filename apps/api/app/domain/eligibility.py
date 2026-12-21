@@ -5,6 +5,8 @@ SCOPE = ("entity", "activity", "product", "customer_type", "territory", "fee_bas
 
 
 def reviewed(decision, scope, now):
+    if scope.get("activity") in ("fees", "supplier_billing", "commission", "matching_fee"):
+        return False
     if not decision or any(not scope.get(k) or scope[k] != decision.get(k) for k in SCOPE):
         return False
     if (

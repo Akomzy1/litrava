@@ -1,0 +1,19 @@
+.reliability{line-height:1.55;color:#04122a;overflow-wrap:anywhere}
+.reliability details{background:#fff;border:1px solid #cad1da;padding:0 1rem;margin:.6rem 0;border-radius:12px}
+.reliability summary{padding:12px 0;cursor:pointer;font-weight:700;min-height:48px}
+.reliability label{display:block;margin:.6rem 0}
+.reliability input:not([type=checkbox]),.reliability select{display:block;box-sizing:border-box;max-width:100%;min-width:0;padding:.65rem}
+.reliability input[type=checkbox]{width:22px;height:22px;vertical-align:middle;min-height:0}
+.reliability button{background:#04122a;color:#c1fe55;min-height:44px;border:0;border-radius:24px;padding:.6rem 1rem;margin:.3rem .6rem .6rem 0;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.reliability :focus-visible{outline:3px solid #387ac0;outline-offset:3px}
+.reliability button:disabled{opacity:.6}
+.reliability p{margin:.7rem 0}
+.reliability p:empty{display:none}
+.pending-operation{position:fixed;z-index:100;bottom:12px;left:5%;max-width:90%;padding:1rem;background:#04122a;color:white;border-radius:12px}
+.pending-operation:empty{display:none}
+.reliability .draft-consent{display:flex;min-height:44px;align-items:center;gap:.75rem;cursor:pointer}
+.reliability .draft-consent input{flex-shrink:0}
+.reliability .install-help{padding:.75rem 1rem;background:white;border:1px solid #cad1da;border-radius:12px}
+.reliability :is(button,summary,input,select){scroll-margin-block:6rem 1.5rem}
+.reliability button:focus-visible{outline:3px solid #1962ab;outline-offset:3px}
+.reliability input:not([type=checkbox]),.reliability select{min-height:44px;width:100%;font-size:1rem}

@@ -1,5 +1,6 @@
 "use client";
 
+import { AskLink } from "./assistant";
 import { useRef, useState, type ReactNode } from "react";
 import { RefreshCw, ArrowRight, FileText } from "lucide-react";
 import type { components } from "../lib/api";
@@ -76,8 +77,8 @@ function NewInvoice({ desk: d, post }: { desk: Desk; post: Post }) {
     <details>
       <summary>Import historical invoice</summary>
       <p>
-        Only share a fictional supplier record with its authorised buyer. It stays unverified until the
-        buyer confirms the original.
+        Only share a fictional supplier record with its authorised buyer. It stays unverified until the buyer
+        confirms the original.
       </p>
       {d.history.length > 0 && (
         <label>
@@ -207,7 +208,11 @@ function Step({ item: r, action, post }: { item: Bill; action: string; post: Pos
           if (action === "report") {
             post(
               "payment-reports",
-              { invoice: r.id, reference: v("transfer"), kobo: kobo(v("amount")) },
+              {
+                invoice: r.id,
+                reference: v("transfer"),
+                kobo: kobo(v("amount")),
+              },
               r.version,
             );
             return;
@@ -241,11 +246,7 @@ function Step({ item: r, action, post }: { item: Bill; action: string; post: Pos
         {amount && (
           <Price
             label={
-              action === "report"
-                ? "Reported payment"
-                : proposal
-                  ? "Proposed credit"
-                  : "Amount in question"
+              action === "report" ? "Reported payment" : proposal ? "Proposed credit" : "Amount in question"
             }
             initial={proposal ? r.balance.disputed : undefined}
           />
@@ -275,14 +276,10 @@ function Step({ item: r, action, post }: { item: Bill; action: string; post: Pos
           </label>
         )}
         {action === "verify" && (
-          <p>
-            Review the original in Evidence and history before confirming {money(r.balance.original)}.
-          </p>
+          <p>Review the original in Evidence and history before confirming {money(r.balance.original)}.</p>
         )}
         {action === "report" && (
-          <p>
-            Receipts affect the balance only after supplier finance confirms and allocates the payment.
-          </p>
+          <p>Receipts affect the balance only after supplier finance confirms and allocates the payment.</p>
         )}
         {action === "close" && (
           <p>Both parties accepted this version. This records the outcome without moving funds.</p>
@@ -300,6 +297,7 @@ function Invoice({ item: r, post, query }: { item: Bill; post: Post; query: Quer
   const [proof, display] = useState("");
   return (
     <article className="invoice">
+      <AskLink record={`invoice/${r.id}`} text="Explain my invoice" />
       <div className="headline">
         <span className="kicker">
           {r.reference} · {r.origin} · v{r.version}
@@ -337,7 +335,8 @@ function Invoice({ item: r, post, query }: { item: Bill; post: Post; query: Quer
           Disputed<strong>{money(b.disputed)}</strong>
         </div>
         <div>
-          Collectible<strong>{r.verified ? money(b.collectible) : "Unverified"}</strong>
+          Collectible
+          <strong>{r.verified ? money(b.collectible) : "Unverified"}</strong>
         </div>
       </div>
       {r.credit_note && <p>Approved credit note · {r.credit_note}</p>}
@@ -348,8 +347,11 @@ function Invoice({ item: r, post, query }: { item: Bill; post: Post; query: Quer
       )}
       {!!r.ordered_l && (
         <p>
-          {r.ordered_l} L ordered · {r.accepted_l} L accepted · {r.ticket ?? "Awaiting meter ticket"} ·
-          payment {r.payment}
+          {r.ordered_l} L ordered ·{" "}
+          {r.partial_l != null
+            ? `${r.partial_l} L so far, awaiting final count`
+            : `${r.accepted_l} L accepted`}{" "}
+          · {r.ticket ?? "Awaiting meter ticket"} · payment {r.payment}
         </p>
       )}
       {r.notices.map((n) => (
@@ -377,7 +379,7 @@ function Invoice({ item: r, post, query }: { item: Bill; post: Post; query: Quer
               {r.remedy} · {money(r.proposal)}
             </p>
           )}
-          {r.open_case && <p>Matching fee frozen. The disputed portion is excluded from follow-up.</p>}
+          {r.open_case && <p>The disputed portion is excluded from follow-up. No supplier charge applies.</p>}
         </div>
       )}
       <details>
@@ -419,20 +421,26 @@ function Invoice({ item: r, post, query }: { item: Bill; post: Post; query: Quer
       ))}
       {Object.entries(r.applications).map(([id, kobo]) => (
         <details key={id}>
-          <summary>Reverse allocation · {money(kobo)}</summary>
+          <summary>Propose allocation reversal · {money(kobo)}</summary>
           <Confirm
-            button="Post linked reversal"
+            button="Request buyer approval"
             submit={() =>
               post(
                 "allocations",
-                { invoice: r.id, transfer: r.posted_to[id], kobo, reverses: id },
+                {
+                  invoice: r.id,
+                  transfer: r.posted_to[id],
+                  kobo,
+                  reverses: id,
+                },
                 r.version,
               )
             }
           >
             <label className="tick">
               <input type="checkbox" required />
-              Restore this amount to unallocated receipts and keep the original posting.
+              Ask the buyer to review this posting under Receipts &amp; statement review. The balance stays
+              unchanged until approval.
             </label>
           </Confirm>
         </details>
@@ -477,7 +485,11 @@ function Receipts({ desk: d, post }: { desk: Desk; post: Post }) {
                     if (r)
                       post(
                         "allocations",
-                        { invoice: r.id, transfer: t.id, kobo: kobo(v("amount")) },
+                        {
+                          invoice: r.id,
+                          transfer: t.id,
+                          kobo: kobo(v("amount")),
+                        },
                         r.version,
                       );
                   }}
@@ -506,19 +518,8 @@ function Receipts({ desk: d, post }: { desk: Desk; post: Post }) {
     </>
   );
 }
-function Reports({
-  d,
-  account,
-  post,
-  query,
-}: {
-  d: Desk;
-  account: S["Account"];
-  post: Post;
-  query: Query;
-}) {
+function Reports({ d, account, post, query }: { d: Desk; account: S["Account"]; post: Post; query: Query }) {
   const m = d.monthly;
-  const [fees, trial] = useState<Record<string, number>>();
   const [result, tell] = useState("");
   const sites = new Map(d.items.map((i) => [i.site, i.location]));
   return (
@@ -559,8 +560,8 @@ function Reports({
           </div>
         </div>
         <p>
-          Weighted cost uses settled delivery bills and accepted litres. Open cases and imported balances
-          stay outside this calculation.
+          Weighted cost uses settled delivery bills and accepted litres. Open cases and imported balances stay
+          outside this calculation.
         </p>
         <h3>Collectible today</h3>
         <p>All invoice months · excludes disputes and unverified amounts.</p>
@@ -582,9 +583,7 @@ function Reports({
                   month: d.month,
                   confirmed: true,
                 });
-                const url = URL.createObjectURL(
-                  new Blob([data.csv], { type: "text/csv;charset=utf-8" }),
-                );
+                const url = URL.createObjectURL(new Blob([data.csv], { type: "text/csv;charset=utf-8" }));
                 const link = document.createElement("a");
                 link.href = url;
                 link.download = `simulation-${d.month}.csv`;
@@ -617,20 +616,55 @@ function Reports({
         <p role="status">{result}</p>
       </article>
       <article className="invoice">
-        <h3>Separate platform records</h3>
-        <div className="figures">
-          {["admin", "finance", "reviewer"].includes(account.role) && (
-            <div>
-              Simulated subscriptions<strong>{money(d.subscriptions_kobo)}</strong>
-            </div>
+        <h3>Buyer software · simulation</h3>
+        <p>Suppliers and basic buyers participate free. No commission, fees or automatic renewal.
+        Independent suppliers invoice for fuel. Optional buyer software and training stay separate.</p>
+        {account.role === "admin" && d.plan_usage && <>
+          <details>
+            <summary>Enable a buyer seat or site</summary>
+            <Confirm button="Enable for this trial" submit={v => post("subscriptions/enable",{
+              member: v("member"), site: account.site_id, month: d.month, confirmed:true
+            }, d.plan_version)}>
+              <label>Existing team member at this site
+                <select name="member" required defaultValue="">
+                  <option value="">Choose an authorised person</option>
+                  {account.team.filter(t=>t.state==="Active" && t.sites.some(s=>s.id===account.site_id))
+                    .map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
+                </select>
+              </label>
+              <label className="tick"><input type="checkbox" required />
+                Enable this person and physical site within the simulated plan. Existing roles still apply.
+              </label>
+            </Confirm>
+          </details>
+          <p>{d.plan_name} · {d.plan_usage} · simulated until month end</p>
+          <button type="button" className="light" onClick={async () => {
+            try {
+              const r = await query<Record<string, number>>(`reports/buyer/${d.plan_version}/reports`);
+              tell(`This site · ${r.cases} cases · ${money(r.disputed_kobo)} under review. No savings assumed.`);
+            } catch { tell("Refresh to check plan and site access."); }
+          }}>Check site exceptions</button>
+        </>}
+        {d.trial_ended && (
+          <p>Free participation · trial ended for this month. The original record is retained.</p>
+        )}
+        {account.role === "admin" && d.plan_usage &&
+          d.month === dateNow().slice(0, 7) && (
+            <details>
+              <summary>Return to free participation</summary>
+              <Confirm
+                button="End trial"
+                submit={() => post("subscriptions/downgrade", { month: d.month, confirmed: true }, d.plan_version)}
+              >
+                <label className="tick">
+                  <input type="checkbox" required />
+                  End this organisation’s simulated trial. Evidence, statements, corrections, disputes and
+                  authorised exports remain available.
+                </label>
+              </Confirm>
+            </details>
           )}
-          <div>
-            Matching fees<strong>{money(d.fees_kobo)}</strong>
-          </div>
-        </div>
-        <p>Supplier bills belong to suppliers. Matching fees are disabled on current bookings.</p>
-        {["admin", "finance"].includes(account.role) &&
-          !d.subscriptions_kobo &&
+        {account.role === "admin" && !d.plan_version &&
           d.month === dateNow().slice(0, 7) && (
             <details>
               <summary>Simulate a subscription</summary>
@@ -639,7 +673,11 @@ function Reports({
                 submit={(v) =>
                   post(
                     "subscriptions",
-                    { plan: v("plan"), month: d.month, kobo: kobo(v("amount")), confirmed: true },
+                    {
+                      plan: v("plan"),
+                      month: d.month,
+                      confirmed: true,
+                    },
                     0,
                   )
                 }
@@ -648,10 +686,11 @@ function Reports({
                   Demo plan
                   <select name="plan">
                     <option>Business</option>
-                    <option>Contracts</option>
+                    <option>Enterprise</option>
                   </select>
                 </label>
-                <Price label="Trial value" />
+                <p>Business covers 3 sites and 10 buyer users. Enterprise covers 15 and 50.
+                  Enterprise Plus requires contracted limits. Start with this site and your seat.</p>
                 <label className="tick">
                   <input type="checkbox" required />
                   Record one fictional month. No collection or automatic renewal.
@@ -659,33 +698,6 @@ function Reports({
               </Confirm>
             </details>
           )}
-        {d.role !== "buyer" && (
-          <>
-            <button
-              type="button"
-              className="light"
-              onClick={async () => {
-                try {
-                  trial(await query<Record<string, number>>("reports/fee-trial"));
-                } catch {
-                  tell("Could not verify access to fee examples.");
-                }
-              }}
-            >
-              Compare fee scenarios
-            </button>
-            {fees && (
-              <>
-                <p>Hypothetical ₦10/L · no charge or liability.</p>
-                {Object.entries(fees).map(([name, value]) => (
-                  <p key={name}>
-                    {name} · {money(value)}
-                  </p>
-                ))}
-              </>
-            )}
-          </>
-        )}
       </article>
     </>
   );
@@ -698,15 +710,17 @@ function Refill({ d, post, site }: { d: Desk; post: Post; site: string }) {
       {d.refill_date && (
         <>
           <p>
-            {d.refill_date <= dateNow() ? "Reminder due" : "Scheduled"} · {d.refill_date} ·{" "}
-            {d.refill_litres} L
+            {d.refill_date <= dateNow() ? "Reminder due" : "Scheduled"} · {d.refill_date} · {d.refill_litres}{" "}
+            L
           </p>
           <div className="actions">
             <button
               type="button"
               onClick={() =>
                 window.dispatchEvent(
-                  new CustomEvent("refill-draft", { detail: { site, litres: d.refill_litres } }),
+                  new CustomEvent("refill-draft", {
+                    detail: { site, litres: d.refill_litres },
+                  }),
                 )
               }
             >
@@ -732,24 +746,11 @@ function Refill({ d, post, site }: { d: Desk; post: Post; site: string }) {
       >
         <label>
           Reminder date · WAT
-          <input
-            type="date"
-            name="day"
-            required
-            min={dateNow()}
-            defaultValue={d.refill_date ?? dateNow()}
-          />
+          <input type="date" name="day" required min={dateNow()} defaultValue={d.refill_date ?? dateNow()} />
         </label>
         <label>
           Litres
-          <input
-            type="number"
-            required
-            name="litres"
-            min="1"
-            max="1000000"
-            defaultValue={d.refill_litres}
-          />
+          <input type="number" required name="litres" min="1" max="1000000" defaultValue={d.refill_litres} />
         </label>
         <small>In-app only. Start a new draft yourself and review fresh quotes before approval.</small>
       </Confirm>
@@ -792,7 +793,10 @@ export function Finance({ account, query }: { account: S["Account"]; query: Quer
     lock(true);
     try {
       try {
-        await query(path, body, { "If-Match": String(version), "Idempotency-Key": key });
+        await query(path, body, {
+          "If-Match": String(version),
+          "Idempotency-Key": key,
+        });
       } catch (e) {
         if (e instanceof Error && "status" in e && Number(e.status) < 500) throw e;
         await query(`commands/${key}`).catch(() => {
@@ -871,7 +875,8 @@ export function Finance({ account, query }: { account: S["Account"]; query: Quer
                   {desk.role === "finance" && <NewInvoice desk={desk} post={post} />}
                   {desk.can_draft && desk.refill_date && desk.refill_date <= dateNow() && (
                     <button type="button" className="line" onClick={() => select("Refill reminder")}>
-                      Refill reminder due · {desk.refill_litres} L<ArrowRight size={16} />
+                      Refill reminder due · {desk.refill_litres} L
+                      <ArrowRight size={16} />
                     </button>
                   )}
                   {!desk.items.length && (

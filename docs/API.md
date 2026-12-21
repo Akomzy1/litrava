@@ -94,10 +94,52 @@ Use the authenticated workspace gateway and current access scope. All values are
 | GET /finance/{month} | YYYY-MM statement, current ageing, local notices, permitted actions and role-specific monthly summary |
 | GET /files/{identifier} | Check invoice scope and digest before returning the synthetic record |
 | POST /invoices | Supplier finance enters one original for a connected customer site |
-| POST /payment-reports, /receipts, /allocations | Buyer report, supplier finance clearance and application or linked reversal |
+| POST /payment-reports, /receipts, /allocations | Buyer report, supplier finance clearance and application or linked reversal proposal. The buyer must independently accept before posting. |
 | POST /cases/{identifier}/events | Verify, dispute, submit evidence, escalate, record independent findings, propose, respond or close |
 | POST /refills | Set or stop an in-app site reminder |
-| POST /subscriptions, GET /reports/fee-trial | Separate trial month and read-only fee illustrations |
+| POST /subscriptions, POST /subscriptions/downgrade, POST /subscriptions/enable, GET /reports/fee-trial | Buyer admin only for trial changes, enabled users and sites. Legacy finance read always returns zero. No client amounts. |
+| GET /origin-reviews, POST /origin-reviews/{identifier} | MFA reviewer queue and one evidence-backed decision per disputed introduction |
 | POST /exports | Confirmed, audited redacted CSV for one authorised site and invoice month |
 
 The API contract defines each request. Operations can see case records and an aggregate scorecard. That role cannot export invoices or receive customer receipts. See [M5](M5.md).
+
+## M6 · Ask and Help
+
+Authenticated local routes under /api/v1. Use If-Match and Idempotency-Key as for other workspace commands. Generate a UUID for a new conversation with version 0. The authorisation scope comes from the session.
+
+| Method and path | Result |
+| --- | --- |
+| GET /ask | Recent conversation summaries, permitted record labels and support cases |
+| GET /ask/{identifier} | Freshly authorised answers and citations for the current member and site |
+| POST /ask/{identifier}/messages | Save a normalised intent, without commercial side effects |
+| POST /ask/{identifier}/support | Confirm a separate editable support preview with current snapshot and selected evidence |
+| POST /help/{identifier}/events | Confirm a scoped staff update, requester follow-up, resolution or reopening |
+
+On an interrupted command, use GET /commands/{key} then refresh the inbox. The assistant never submits an order. Existing procurement, billing and fulfilment commands remain separate.
+
+## Project 1.7 · Scope and controls
+
+Proposed authenticated routes include POST /links/{id}/site-proposals, POST /record-imports, GET /reconciliations/{id}, POST /statements/{id}/decisions and POST /periods/{id}/reopen-requests. Enforce tenant scope, versions and idempotency. Research stays outside marketplace routes. A future isolated comparison accepts permitted fields only, omits hidden rows and denies anonymous or provider queries. Reject incompatible units and expired scope. No public demand endpoint.
+
+## Diesel controls through M6
+
+The following paths use the existing /api/v1 prefix and local session. See [the rehearsal](DIESEL_CONTROLS.md).
+
+- POST /requests/{identifier}/opening checks an independent site approver, latest round, reply deadline, conflict declaration and any limited-competition exception. The comparison contains no offered, declining or waiting suppliers while sealed.
+- GET /reconciliation groups invoices by site and supplier. Buyers see the active granted site. Supplier finance sees its own accounts. A recipient gets an independent receiving form without amounts.
+- POST /reconciliation/events checks the current digest, If-Match and Idempotency-Key. The service restricts evidence, decisions and adjustment actions by role. Reusing an evidence reference cannot post a second quantity or adjustment.
+- POST /reconciliation/export revalidates the financial grant and digest, records access and returns the exact statement string, its SHA-256 and the decision history. The pack excludes budgets, prior supplier totals and recipient contact data.
+
+The OpenAPI contract and web types are generated with `npm.cmd run schema`. All amounts use integer kobo. Volume is recorded in whole litres.
+
+### Diesel review additions · migration 0013
+
+Site lists add `location_id` and `location` for grouping. The selected `site_id` is still the exact grant partition for one asset and cost centre. Never substitute the parent location ID for a scope. Approval, historical exports, timers and assistant threads all retain their own scope.
+
+Delivery responses accept optional `final` (default true) and `rejected_l` (default 0). Non-final responses require a clean count, a distinct proof and a positive remainder. Submit a fresh supplier ticket before the next count. Job projections include receipts in `drops`. Partial totals remain separate from final figures and settlement. Previous single-receipt rows preserve their existing evidence.
+
+An allocation with `reverses` now **proposes** a correction. The response acknowledges the proposal only. The buyer reviews the current statement digest and sends `approve` or `decline` with the exact proposal target to `/reconciliation/events`. A negative posting can only follow approval. Cash stays unchanged on proposal or decline.
+
+Trial exits use the current WAT month, `confirmed=true` and version 1. Origin decisions require the referral version, outcome, corresponding reason, fictional proof and explicit confirmation. Both use the existing command key and audit path. Decisions preserve the original trial or introduction. No charges or outbound operations.
+
+`GET /reports/buyer/{version}/{feature}` rechecks membership, site, scoped finance access and current buyer plan before reading the site's current case totals. It is a local entitlement exercise. Retired fee fields always project zero or false. Browser writes include X-Workspace-Scope for stale-tab protection. Never log or persist the session-bound draft key from /me.

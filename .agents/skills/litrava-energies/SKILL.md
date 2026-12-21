@@ -15,13 +15,16 @@ Locate the project folder containing AGENTS.md, BRAND.md, PRD.md and BUILD_PLAN.
 | Website or scrolling | website/AGENTS.md, website/design/REFERENCE.md, website/qa/CHECKS.md | Edit source in website/ and rebuild the offline preview |
 | Product milestone | BUILD_PLAN.md, PRD.md, requirements.csv, docs/ARCHITECTURE.md and docs/TESTS.md | Implement the requested milestone, including its negative cases. For a request to continue, choose the first incomplete dependency. |
 | Ask LitravaEnergies | docs/ASSISTANT.md, docs/WORKFLOWS.md and fixtures/assistant.json | Use approved fields and show sources, a form alternative and separate review before any simulated action |
+| Existing checkout or new requirements | ABUJA_BUILD_PROMPTS.md, PRD.md and requirements.csv | Merge by ID. Preserve local geography, working code, test evidence and pending decisions. |
+| Private accounts and audit | docs/ENTERPRISE.md and fixtures/enterprise.json | Check both invitation directions, permitted sites and separate reconciliation evidence. |
+| Gas or Abuja study | docs/GAS.md, docs/ABUJA.md and research/README.md | Keep research isolated from discovery, introductions, trading, exports and AI. Use only synthetic examples. |
 | Future products | docs/EXPANSION.md and fixtures/expansion.json | Keep fleet reporting labelled planned and aviation labelled research. Isolate mockups from active ordering. |
 
 ## Design with the approved identity
 
 Use the exact Double L artwork in brand/logos. Choose horizontal-lime.svg on deep navy and horizontal-navy.svg on paper. Use the supplied app icons for the PWA. Reuse brand/tokens.css and brand/fonts.css. Keep generated copies in website/brand aligned with the masters. Never redraw the mark or retype its wordmark.
 
-Keep the unbranded diesel tanker at a terminal, city road and jet intake on one reversible native scroll journey. Retain chapter buttons and a reduced-motion path. Check narrow portrait and landscape layouts, keyboard focus, zoom and primary touch areas of at least 44 px. Keep pricing and approval screens still. Use Nigerian English, litres, naira and WAT.
+Keep the unbranded diesel tanker at a terminal, spherical LPG vessel, city road and jet intake on one reversible native scroll journey. Retain chapter buttons and a reduced-motion path. Check narrow portrait and landscape layouts, keyboard focus, zoom and primary touch areas of at least 44 px. Keep pricing and approval screens still. Use Nigerian English, litres, naira and WAT.
 
 ## Keep the marketplace boundaries clear
 
@@ -31,12 +34,24 @@ Use fictional records and local simulation. Follow PRD sections 46 and 47. Keep 
 
 Respect existing supplier terms, eligibility, site permissions and bid privacy. Enforce permissions and pricing on the server in the application. Rank eligible offers by delivered total and explain exclusions. Keep quote selection, payment reporting and supplier confirmation distinct. Treat short deliveries and card anomalies as evidence for review.
 
-Read docs/SERVICES.md and the diesel, fleet and aviation plans for the three Explore menus. Keep the interactive examples fictional. Follow ZN01–04 for coverage. The longer-term solar direction is documentation only pending a separate founder brief.
+Read docs/SERVICES.md and the diesel, gas, fleet and aviation plans for the four Explore menus. Keep the Private network and Gas roadmap examples in secondary panels. Keep the interactive examples fictional. Follow ZN01–04 for coverage. The longer-term solar direction is documentation only pending a separate founder brief.
 
 ## Verify and hand off
 
 1. Run commands from the project root. After approved brand changes run `python tools/sync_brand.py`. For website-only edits run `python website/tools/portable.py`. Edit source files and keep generated exports reproducible.
-2. Run `python tools/verify_kit.py` and `python tools/verify_brand.py`. Run the relevant application checks documented in README.md when application code exists. Distinguish fixture checks from application tests.
+2. Run `python tools/verify_kit.py` and `python tools/verify_brand.py`. Run the relevant application checks documented in README.md when application code exists. The kit includes enterprise, gas and Abuja fixture checks. Distinguish these from application tests.
 3. For quote work, compare against fixtures/hotel.json. At 600 L by 3 pm WAT, B totals ₦766,000, A totals ₦771,000 and C arrives late. A 570 L receipt leaves 30 L for review. Exercise a no-eligible-offer case as well.
 4. For visual changes, inspect the changed surface on small and large screens when available. Report any untested browsers or devices. For implementation work, record evidence in STATUS.md. Keep release and requirement statuses unchanged without supporting evidence.
 5. Summarise what changed, how to inspect it, tests run and remaining limitations. Stop at the requested scope.
+
+## Gas website checks
+
+Use GAS_DROPDOWN_PROMPT.md and docs/GAS_MARKETPLACE.md for the static previews. Only Compare Energy Costs works from the Gas list. Keep all commercial roles inactive and preview actions fictional. Use the local scripts in website/README.md. Do not infer GAS0–4 completion from a website test.
+
+## Enterprise upgrade
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.
+
+Check W01–10 in docs/M7.md. Treat LESV and LEEN as gated. Test revoked grants, old approval flags and scoped retries.

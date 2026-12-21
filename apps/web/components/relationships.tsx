@@ -1,6 +1,7 @@
-import { useState } from "react";
 import { ArrowUpRight, FileCheck2, LockKeyhole } from "lucide-react";
+import { useState } from "react";
 import type { components } from "../lib/api";
+import { AskLink } from "./assistant";
 import type { Action } from "./register";
 import "./relationships.css";
 
@@ -152,6 +153,9 @@ function InvitationRow({ account, link, act }: { account: Account; link: Link; a
       </span>
       <h3>{name}</h3>
       <p>
+        {link.source} · {link.directions.join(" / ")}
+      </p>
+      <p>
         {link.outgoing ? account.company : name} → {link.outgoing ? name : account.company}
       </p>
       <p>
@@ -217,7 +221,12 @@ function InvitationRow({ account, link, act }: { account: Account; link: Link; a
             onClick={() =>
               act(
                 `${path}/respond`,
-                { ...confirmed, choice: "decline", proof: link.proof, sites: [] },
+                {
+                  ...confirmed,
+                  choice: "decline",
+                  proof: link.proof,
+                  sites: [],
+                },
                 link.version,
                 "Invitation declined.",
               )
@@ -233,9 +242,14 @@ function InvitationRow({ account, link, act }: { account: Account; link: Link; a
           <div className="row-actions">
             <button
               type="button"
+              disabled={link.supplier_review && account.kind !== "supplier"}
               onClick={() => act(`links/${link.id}/recheck`, confirmed, link.version, "Checks passed.")}
             >
-              Recheck eligibility
+              {link.supplier_review
+                ? account.kind === "supplier"
+                  ? "Confirm selected sites"
+                  : "Awaiting supplier review"
+                : "Recheck eligibility"}
             </button>
             <button
               className="light"
@@ -264,12 +278,19 @@ function Clauses({ terms: t }: { terms: Terms }) {
         Renewal by {t.renewal} · {t.notice_days} days’ notice · Both signatures required for changes.
       </p>
       <p>
-        {t.payment === "net30"
-          ? "Net 30 after delivery"
-          : t.payment === "either"
-            ? "Prepayment or Net 30 permitted"
-            : "Prepaid to supplier"}{" "}
+        {t.payment.startsWith("net")
+          ? `Net ${t.payment.slice(3)} after delivery`
+          : t.payment === "custom"
+            ? `${t.due_days} days after delivery`
+            : t.payment === "either"
+              ? "Prepayment or Net 30 permitted"
+              : "Prepaid to supplier"}{" "}
         · Credit limit {money(t.credit_limit_kobo)}
+      </p>
+      <p>
+        Deposit {money(t.deposit_kobo ?? 0)} · Penalty {money(t.penalty_kobo ?? 0)} · Rebate{" "}
+        {money(t.rebate_kobo ?? 0)}
+        {t.formula && <> · Formula {t.formula}</>}
       </p>
       <p>
         {t.minimum_l.toLocaleString("en-NG")} L minimum ·{" "}
@@ -353,6 +374,11 @@ function Editor({ link, day, act }: { link: Link; day: string; act: Action }) {
             renewal: read("renewal"),
             notice_days: Number(read("notice")),
             payment: read("payment"),
+            due_days: Number(read("days")),
+            formula: read("formula"),
+            deposit_kobo: Math.round(Number(read("deposit")) * 100),
+            rebate_kobo: Math.round(Number(read("rebate")) * 100),
+            penalty_kobo: Math.round(Number(read("penalty")) * 100),
             pricing: read("pricing"),
             unit_kobo: Math.round(Number(read("unit")) * 100),
             delivery_kobo: Math.round(Number(read("fee")) * 100),
@@ -485,9 +511,29 @@ function Editor({ link, day, act }: { link: Link; day: string; act: Action }) {
         <Options
           name="payment"
           title="Payment"
-          values={["prepaid", "net30", "either"]}
+          values={["prepaid", "net15", "net30", "net45", "net60", "net90", "custom", "either"]}
           initial={prior?.payment}
         />
+        <label>
+          Custom due days · zero for standard schedules
+          <input type="number" min="0" max="365" name="days" defaultValue={prior?.due_days ?? 0} />
+        </label>
+        <label>
+          Reference formula · records only
+          <input name="formula" maxLength={100} defaultValue={prior?.formula ?? ""} />
+        </label>
+        {(["deposit", "rebate", "penalty"] as const).map((n) => (
+          <label key={n}>
+            {n[0].toUpperCase() + n.slice(1)} in ₦
+            <input
+              type="number"
+              name={n}
+              min={0}
+              step="0.01"
+              defaultValue={(prior?.[`${n}_kobo` as const] ?? 0) / 100}
+            />
+          </label>
+        ))}
         <label>
           Recorded credit limit in ₦
           <input
@@ -596,7 +642,8 @@ function SaveItem({ act }: { act: Action }) {
           <input required pattern="DEMO-[0-9]{1,8}" placeholder="DEMO-101" name="ref" />
         </label>
         <label>
-          Balance in ₦<input required type="number" min="0.01" step="0.01" name="amount" />
+          Balance in ₦
+          <input required type="number" min="0.01" step="0.01" name="amount" />
         </label>
         <label>
           Original due date
@@ -630,10 +677,10 @@ function Connection({ account, ledger, link, act }: Props & { link: Link }) {
         {link.buyer} &amp; {link.supplier}
       </h3>
       <p>
-        {link.accepted_at && `Consent recorded ${when(link.accepted_at)}`} · Existing relationship · ₦0
-        matching fee
+        {link.accepted_at && `Consent recorded ${when(link.accepted_at)}`} · {link.source} · Free supplier participation
       </p>
       <div className="scope-tags">
+        {link.directions.join(" / ")}
         {link.sites.map((s) => (
           <span key={s.id}>
             {s.label} · {s.covered ? "Area verified" : "Coverage pending"}
@@ -851,6 +898,7 @@ export function Relationships({ account, ledger, act }: Props) {
   const ended = ledger.links.filter((l) => ["revoked", "expired", "declined"].includes(l.state));
   return (
     <section className="paper trading">
+      <AskLink text="Check my agreements" />
       <span className="kicker">
         <LockKeyhole size={16} aria-hidden />
         Private · {ledger.authority}

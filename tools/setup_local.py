@@ -11,7 +11,8 @@ SECRET_KEYS = {"POSTGRES_PASSWORD", "DB_OWNER_PASSWORD", "DB_API_PASSWORD", "SES
 
 def setup(root=ROOT):
     target = root / ".env"
-    defaults = root.joinpath(".env.example").read_text(encoding="utf-8")
+    template = root / ".env.example"
+    defaults = (template if template.exists() else root / "local.defaults").read_text(encoding="utf-8")
     original = target.read_text(encoding="utf-8") if target.exists() else ""
     content = original
     for line in defaults.splitlines():

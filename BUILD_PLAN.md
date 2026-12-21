@@ -1,5 +1,7 @@
 # Delivery plan
 
+[Gas buyers and suppliers](docs/GAS_MARKETPLACE.md) defines the deferred application work. The [v1.9 upgrade](GAS_BUYER_SUPPLIER_PROMPT.md) updates the website and docs independently of M0–M9.
+
 The sequence below is for a simulated product. A milestone is complete when a reviewer can reproduce its result from a clean checkout, including negative tests, with changes documented in STATUS.md. Each slice includes its screens, server enforcement, migrations, fixtures, accessibility and tests. Add pending IDs to the board as you work. Numeric requirements are indexed in requirements.csv. Untagged context and tables in the PRD still apply.
 
 ## Geographic scope across milestones
@@ -34,11 +36,11 @@ Depends on M3. §§9–11. Implement atomic award, supplier confirmation, expiry
 
 ## M5 · Finance, evidence and reporting
 
-Depends on M4. §§2, 7, 10–13, 17. Add history imports, invoice verification, allocations, credit notes, ageing, reminders, quality cases, redacted CSV export and monthly summaries. Add subscription and fee simulations in separate ledgers. Run all invoice fixtures and test a pending fee approval produces zero liability. Supplier credit applications and automated recovery stay off.
+Depends on M4. §§2, 7, 10–13, 17. Add history imports, invoice verification, allocations, credit notes, ageing, reminders, quality cases, redacted CSV export and monthly summaries. Keep buyer software simulations separate. Test that even an old approval produces no supplier liability or posting. Supplier credit applications and automated recovery stay off.
 
 ## M6 · Ask LitravaEnergies
 
-Depends on M3–M5. §§13, 27–30. Implement the fixture-backed assistant in buyer, supplier and Help views with factual answers, source links, case handoff and draft previews. Share the exact same domain functions as forms. Check AI01–06, CT01–08 and T05, including access revocation. No external model is needed to demonstrate the workflow.
+Depends on M3–M5. §§13, 27–30. Implement the fixture-backed assistant in buyer, supplier and Help views with factual answers, source links, case handoff and draft previews. Share the exact same domain functions as forms. Check AI01–06, CH01–09, CT01–08, EN04 and T05, including access revocation. No external model is needed to demonstrate the workflow.
 
 ## M7 · PWA reliability
 
@@ -54,8 +56,43 @@ Depends on M8. Run the script in docs/TESTS.md from a fresh database. Resolve cr
 
 ## Separate workstreams
 
-A1/A2/A3, F1/F2/F3 and G1 are defined in [Expansion](docs/EXPANSION.md). A1 research can run with fictional records alongside diesel when explicitly requested. F1 is the preferred next commercial experiment. The proposed 90-day business pilot is independent of this engineering sequence. No time estimates or approvals are implied.
+A1/A2/A3, F1/F2/F3 and G1 are defined in [Expansion](docs/EXPANSION.md). A1 research can run with fictional records alongside diesel when explicitly requested. LPG is the next proposed purchasing study. F1 follows the LPG decision. AB0 is independent of both. The proposed 90-day business pilot is independent of this engineering sequence. No time estimates or approvals are implied.
 
 ## Longer term · Solar
 
 Solar has no scheduled milestone or dependency in this plan. Completing the existing phases does not start solar work. Revisit only when the founder requests a separate brief.
+
+## Additional requirements · 1.7
+
+The earlier M0–M6 results apply to the scope tested at the time. Review the [remaining v1.7 requirements](docs/UPGRADE_1_7.md) before advancing. Include the assigned PN, AU and EN rows from requirements.csv at M1–M9. Verify private scope in M1, reciprocal invitations in M2, sealed competition in M3, independent approvals and receipts in M4, outside reconciliation in M5, assistant permissions in M6 and revocation, restoration and combined walkthroughs in M7–M9.
+
+| Track | Entry and deliverable |
+| --- | --- |
+| E1 | After M9 and an enterprise decision, simulate portfolio invitations, controlled close, auditor access, history and provider scope |
+| E2 | After E1, one staged import, balanced journal preview, isolation, capacity and recovery checks |
+| GAS0 | GS01, GS17, GS28. Two-sided Lagos discovery and interest boundaries, separate from Abuja |
+| GAS1 | GS02–06, GS18–20. After M9 and selection, verify each side, invite privately and reconcile LPG weights |
+| GAS2 | GS07–09, GS23–26. After GAS1, five-plant planning, movements, margins, credit, sales, receivables and reorder review |
+| GAS3 | GS10–13, GS21–22, GS27. After GAS2 and separate selection, three sourcing modes, private quote revisions and free suppliers |
+| GAS4 | GS14–16. Deferred CNG, generation and industrial studies. Use AB1 learning where permitted. |
+| AB0 | Independent Abuja discovery plan, AK01–03. No dependency on M9, GAS3 or Fleet. |
+| AB1 | Isolated models after scope review, AK04–10. No actual introductions or combined buying. |
+| AB2 | Review evidence and document decision, AK11–12. No automatic rollout. |
+
+## SITE · v1.9.1 acceptance
+
+The four-chapter experience, local calculator and fictional scenarios belong to SITE. The new GS17–GS28 rows extend the deferred scope identified in GAS_BUILD_PROMPTS.md. No change to the M0–M9 sequence, account entitlements or release gates follows from these examples.
+
+## Enterprise 2.0 · separate acceptance gates
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+M7 adds the buyer entitlement boundary and W01–W10 alongside the SITE estimator. Preserve M8 operations and M9 founder acceptance and all release gates. Map the existing E1 portfolio work into ENT1, and E2 file staging into ENT1 with provider and recovery work in ENT3. Preserve every earlier ID and prerequisite.
+
+| Phase | Depends on | Acceptance |
+| --- | --- | --- |
+| ENT1 · finance close | M9, separate founder decision, reviewed pilot controls | Close a month with existing vendors only. Prove budgets, maker separation, buyer-private CSV/Excel imports, mutual terms, invoice, PO, receipt, credit and payment matching, ageing, cases, scoped AI citations with equivalent forms and controlled exports. Prove signed savings and reversals with no overlap. |
+| ENT2 · operating controls | ENT1, data quality and sector approval | Reconcile tanks, generator hours, transfers, maintenance, existing card spend and mileage. Show a 20 L variance as a review signal. Reject undefined ratios. Verify the board pack against scoped source records. |
+| ENT3 · integrations | ENT2, contract, security and provider decisions | Isolate each ERP, sensor, telematics, SSO and group grant. Test sibling denials, expired credentials, duplicate imports, audit and recovery before considering connection. |
+
+Use [the integration tests](docs/ACCEPTANCE.md). No release follows automatically.

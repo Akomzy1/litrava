@@ -33,4 +33,16 @@ A buyer can withdraw an unbooked request. After booking, require documented supp
 
 - Buyer reports transfer → supplier finance confirms cleared receipt → allocation. Corrections are new linked entries. Distinguish unallocated cash, overpayment and refund owed. Never assume a screenshot, AI response or delivery confirms payment.
 - Outstanding = original amount − applied credits − confirmed allocations, accounting for reversals. Positive overpayment becomes a separate credit/refund record. Collectible = max(0, outstanding − disputed portion). Never remind on contested sums, records-only contracts or closed accounts. Implement F03 ageing and F04 schedule once per authorised recipient.
-- Fee requires eligible origin, separate fee clearance at disclosure, award and billing, a frozen rate and settled accepted volume. Pause on disputes. Existing pairs, cancellations and imports pay zero matching fee. A later clearance creates no backdated claim. Prioritise independent subscription accounting. Unresolved quality issues require independent qualified review. No top-up by the platform.
+- All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+## Project 1.7 · Scope and controls
+
+An invitation requires identity, consent and verification before access. Private outside records → explicit sharing → counterparty decision → linked correction → renewed statement approval. Keep approval, evidence, payment and close distinct. A study observation can be consented, withdrawn or expired. It never becomes a bid or order. See [enterprise](ENTERPRISE.md) and [Abuja](ABUJA.md).
+
+## Deferred gas workflows
+
+Follow [Gas buyers and suppliers](GAS_MARKETPLACE.md). Buyers and suppliers may start a private invitation. Each confirms independently. Buyers alone may request alternatives. For a new supplier, review the approved location, capacity, product, service area and expiry before each scoped offer. The proposed service records independent delivery evidence and direct settlement. A cross-site stock suggestion, research consent or draft enquiry cannot initiate a purchase.
+
+## Gas illustration
+
+Start private. For Marketplace or Hybrid, require the buyer's explicit choice, a clear agreement and permission to approach alternatives. Compare eligible terms only. The supplier example shows a single opportunity after opt-in and a passing fictional review. For a delivery discrepancy hold the disputed amount, review the evidence and show any agreed credit once. All flows end inside the preview.

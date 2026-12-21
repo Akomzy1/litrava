@@ -1,5 +1,6 @@
 """Authenticated tenant projections and transactional membership administration."""
 
+import hashlib
 from typing import Literal
 from uuid import UUID
 
@@ -7,15 +8,22 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, model_validator
 from sqlalchemy import text
 
+from app.assistant import assistant
 from app.bookings import bookings
 from app.finance import finance
 from app.identity import Input, Receipt, actor, authentication, command, protect, require
 from app.procurement import procurement
+from app.reconciliation import reconciliation
 from app.register import Supplier, register, suppliers
 from app.relationships import authority, relationships
 
 
 class Site(BaseModel):
+    location_id: UUID
+    location: str
+    region: str
+    asset: str
+    centre: str
     id: UUID
     name: str
     role: str
@@ -34,6 +42,7 @@ class Staff(BaseModel):
 
 
 class Account(BaseModel):
+    draft_scope: str
     company: str
     kind: str
     role: str
@@ -66,7 +75,9 @@ def sites(conn, org, member):
         Site(**row)
         for row in conn.execute(
             text("""
-        SELECT s.id,s.name,g.role,m.state,z.lga,z.neighbourhood FROM site_grants g
+        SELECT s.id,s.name,g.role,m.state,z.lga,z.neighbourhood,g.region,g.asset,g.centre,
+               g.location_id,physical.name AS location FROM permitted_grants g
+        JOIN sites physical ON physical.id=g.location_id
         JOIN sites s ON (s.organisation_id,s.id)=(g.organisation_id,g.site_id)
         JOIN service_zones z ON s.zone_id=z.id JOIN markets m ON z.market=m.code
         WHERE g.member_id=:member AND g.organisation_id=:org
@@ -102,12 +113,16 @@ def router(engine, secret):
     procurement(api, engine, secret)
     bookings(api, engine, secret)
     finance(api, engine)
+    assistant(api, engine, secret)
+    reconciliation(api, engine)
 
     @api.get("/me")
     def me(request: Request) -> Account:
         with engine.begin() as conn:
             a = actor(conn, request)
+            scope = f"{a['digest']}/{a['version']}/{a['site_id']}"
             return Account(
+                draft_scope=hashlib.sha256(scope.encode()).hexdigest(),
                 signer=bool(authority(conn, a)),
                 company=a["company"],
                 kind=a["kind"],

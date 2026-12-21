@@ -22,7 +22,7 @@ After review of A2, test airport-specific reports, creditor and currency separat
 
 ## F1 · Petrol reporting, §§31–34, 37–45
 
-First proposed paid expansion after diesel. Bring Your Own Fuel Card keeps current issuers, station agreements and terms. Store masked aliases only. Model vehicles, drivers, assignment intervals, card pools, source files, import batches, transactions, claim matches, odometer readings and exception cases. Start with authorised redacted CSV/XLSX previews. Reject unknown formats and preserve prior exports. Deduplicate on org/provider/account/transaction. Assign at purchase time. Review ambiguous or shared cards manually. Claims and reversals must not duplicate purchases. Match by evidence across sources. Reconcile posted totals exactly in kobo.
+First proposed petrol study after the LPG decision. Bring Your Own Fuel Card keeps current issuers, station agreements and terms. Store masked aliases only. Model vehicles, drivers, assignment intervals, card pools, source files, import batches, transactions, claim matches, odometer readings and exception cases. Start with authorised redacted CSV/XLSX previews. Reject unknown formats and preserve prior exports. Deduplicate on org/provider/account/transaction. Assign at purchase time. Review ambiguous or shared cards manually. Claims and reversals must not duplicate purchases. Match by evidence across sources. Reconcile posted totals exactly in kobo.
 
 Display purchased litres separately from consumption. For complete full-to-full intervals sum all litres after the opening full fill through the closing full fill. Validate increasing odometer, unit and completeness. Suppress estimates on missing or conflicting records. Flag unusual patterns for review with correction paths. Track disputed charges until an actual refund appears. No assumed freezes or live balances.
 
@@ -43,3 +43,7 @@ Review DX01–08 in [the diesel plan](DIESEL.md) in addition to IN01–04. Evalu
 ## Solar · Long-term direction
 
 The founder intends to enter solar much later. Keep it outside current delivery plans, experiments and commercial forecasts. No launch date, service model, partnerships or pricing have been chosen. When the founder initiates discovery, start with customer needs and the role of independent providers. Preserve the asset-light operating model.
+
+## Project 1.7 · Scope and controls
+
+Keep Lagos diesel first, LPG study next, then existing fleet cards, later Jet A-1 purchasing and longer-term industrial gas and LNG. Separate aviation records research and Abuja discovery may run alongside diesel. AB0–2 have no authority to activate products. See [the 90-day plan](ABUJA.md).

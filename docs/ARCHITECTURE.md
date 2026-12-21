@@ -32,3 +32,13 @@ Read [Coverage](COVERAGE.md). The same-origin proxy exposes the synthetic catalo
 ## Service boundaries
 
 Identity → eligibility → relationships → procurement → bookings → fulfilment evidence → reconciliation. Cases can reference several records. Assistant, reports and operations depend on these services without direct table writes. Use an injected clock, provider interfaces and a deterministic fixture clock. Jobs and migrations do not gain customer privileges. Split services only after measuring demand.
+
+## Project 1.7 · Scope and controls
+
+Separate trading, enterprise evidence and consented research stores. Identity and active grants are checked on each request and worker execution. Use a transactional outbox and idempotency keys. Invalidate cached grants and queued exports on withdrawal. Never join research IDs to lead lists. Preserve the integer-litre diesel interface.
+
+## M7
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+See [controls](ARCHITECTURE_AND_CONTROLS.md), [implementation and limits](M7.md) and [savings measurement](SAVINGS.md).

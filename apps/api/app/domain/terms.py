@@ -30,7 +30,12 @@ class Terms(StrictInput):
     unit_kobo: int = Field(ge=0, le=100000000)
     delivery_kobo: int = Field(ge=0, le=100000000000)
     minimum_l: int = Field(ge=1, le=1000000)
-    payment: Literal["prepaid", "net30", "either"]
+    payment: Literal["prepaid", "net15", "net30", "net45", "net60", "net90", "custom", "either"]
+    due_days: int = Field(0, ge=0, le=365)
+    formula: str = Field("", max_length=100, pattern=r"^[A-Za-z0-9 +*/.()%_-]*$")
+    deposit_kobo: int = Field(0, ge=0, le=100000000000)
+    penalty_kobo: int = Field(0, ge=0, le=100000000000)
+    rebate_kobo: int = Field(0, ge=0, le=100000000000)
     credit_limit_kobo: int = Field(ge=0, le=100000000000)
     exclusive: bool
     exception: Literal["none", "written release required"]
@@ -50,6 +55,14 @@ class Terms(StrictInput):
             raise ValueError("Only fixed terms have a positive unit price")
         if self.payment == "prepaid" and self.credit_limit_kobo:
             raise ValueError("No credit for prepaid terms")
+        if (self.payment == "custom") != bool(self.due_days):
+            raise ValueError("Specify days only for a custom due rule")
+        if self.formula and self.pricing != "reference formula":
+            raise ValueError("Select reference formula first")
+        if self.basis == "standard" and (
+            self.deposit_kobo or self.penalty_kobo or self.rebate_kobo
+        ):
+            raise ValueError("Use negotiated terms for adjustments")
         if self.basis == "attachment":
             if self.original.rstrip("\r\n") not in ORIGINALS:
                 raise ValueError("Use an approved synthetic text fixture")
@@ -86,6 +99,11 @@ def restriction(t: Terms, today: date):
         return (
             "Payment clauses conflict with the original. Correct the summary and confirm it again."
         )
+    if t.payment == "custom" or t.payment.startswith("net") and t.payment != "net30":
+        days = t.due_days or int(t.payment[3:])
+        return f"Net {days} terms are records only. A bilateral prepaid amendment is required."
+    if t.deposit_kobo or t.penalty_kobo or t.rebate_kobo:
+        return "Negotiated adjustments are records only. Review a new version before ordering."
     if t.payment == "net30":
         return "Net 30 requires credit. Keep the original due date. Both parties must agree any prepaid amendment."
     if t.pricing == "reference formula":

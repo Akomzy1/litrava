@@ -13,4 +13,4 @@ s=re.sub('<script defer src="(.+?)"></script>','',s)
 s=re.sub(r'(?:assets|brand)/[\w-]+\.(?:webp|woff|svg|mp4)',lambda m:data(m[0]),s)
 s=s.replace('</body>','\n'.join('<script>\n'+(p/src).read_text(encoding='utf-8')+'\n</script>' for src in scripts)+'</body>')
 s+='\n<!--\n'+'\n'.join(i.read_text(encoding='utf-8') for i in [p/'vendor/LICENSE.txt',*p.glob('assets/*license.txt')]).replace('--','—')+'\n-->'
-(p/'LitravaEnergies_Preview.html').write_text(s, encoding='utf-8')
+(p/'LitravaEnergies_Preview.html').write_text(s, encoding='utf-8',newline='\n')

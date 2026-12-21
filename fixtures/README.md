@@ -9,3 +9,7 @@ The hotel remains a Lekki Phase 1 example. lagos.json supplies a separate fictio
 Use coverage.json for fictional site-level offers, constraints and expected outcomes. Amounts are integer kobo and arrival times are hours in WAT. The Jet A-1 offer example in expansion.json illustrates how fees can change the lower total. No sample establishes market rates, an enabled delivery zone, airport eligibility or an offer of finance.
 
 Use operations.json for the generator, station comparison and petrol card evidence examples. The generator interval assumes one generator, no stock movements and a corroborating meter. The sensor example assumes reliable evidence unless a reading is missing. These simplified examples are not production scoring rules.
+
+## Enterprise and gas examples
+
+The fictional enterprise batch holds total, duplicates, invalid, suppressed, connected and eligible counts. Statement values are opening, billed, allocated, credited, disputed, outstanding and uncontested in kobo. Events store ID, applied amount and remaining balance. Fee rows hold origin, mode, bid, award and billing gates, settled litres, disputed litres and expected kobo. Gas quotes use original quantity, unit, kobo per quoted unit and freight. Branch inputs use stock, daily rate, reserve, lead days, depletion days and review day. Abuja uses one illustrative common metering basis. All raw values are fictional. Internal checks do not grant any publishing rights.

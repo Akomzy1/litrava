@@ -1,0 +1,467 @@
+.askLaunch span {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  color: white;
+}
+.desk .askLink {
+  font-size: 14px;
+  margin: 10px 0;
+  min-height: 44px;
+}
+body:has(.askPanel[open]) {
+  overflow: hidden;
+}
+dialog.askPanel {
+  border: 0;
+  border-radius: 26px;
+  color: var(--le-navy);
+  background: #fff;
+  margin: auto;
+  padding: 0;
+  width: min(1180px, 94vw);
+  max-width: none;
+  max-height: none;
+  font: inherit;
+  box-shadow: 0 24px 88px #04122a44;
+}
+.askPanel::backdrop {
+  background: #04122a99;
+  backdrop-filter: blur(5px);
+}
+.askLayout {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  height: min(880px, 92dvh);
+}
+.askPanel aside,
+.askMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.askPanel aside {
+  background: var(--le-navy);
+  padding: 26px 19px;
+  color: white;
+  gap: 13px;
+  overflow: auto;
+}
+.askLogo {
+  width: 206px;
+  height: auto;
+  margin: 3px 0 24px;
+}
+.askPanel :where(aside) p {
+  font: 12px var(--le-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 24px 8px 0;
+  color: #a9b5c8;
+}
+.askPanel .askNew,
+.askPanel .askNew:hover {
+  background: var(--le-lime);
+  color: var(--le-navy);
+}
+.askPanel .askList {
+  flex: 1;
+  overflow: auto;
+  min-height: 80px;
+}
+.askList small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.askTop,
+.askTools,
+.askFollow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.askTop {
+  padding: 19px 28px 9px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.askTop strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.askTop small {
+  display: block;
+  margin-top: 4px;
+}
+.askMain small {
+  font-size: 13px;
+  color: #4a596a;
+}
+.askPanel .askTools {
+  padding: 0 24px;
+  border-bottom: 1px solid #e5e8e2;
+  gap: 3px;
+}
+.askPanel .askMobile {
+  display: none;
+}
+.askStatus {
+  font: 12px var(--le-mono);
+  background: #eef9da;
+  color: #283d10;
+  padding: 8px 24px;
+}
+.askBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px max(22px, calc((100% - 704px) / 2));
+  scroll-padding: 12px;
+}
+.askWelcome {
+  margin: clamp(10px, 5dvh, 65px) auto 14px;
+}
+.askWelcome h2,
+.askReview h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 14px 0;
+}
+.askPanel .askWelcome h2 em {
+  color: var(--le-navy);
+  background: linear-gradient(transparent 76%, var(--le-lime) 76% 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-family: var(--le-display);
+  font-weight: 400;
+}
+.askPanel .askWelcome p,
+.askPanel .askReview p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 12px 0;
+  color: #425366;
+}
+.askPrompts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0 8px;
+}
+.askPrompts svg {
+  flex-shrink: 0;
+}
+.askTurn {
+  margin: 0 0 30px;
+}
+.askBubble {
+  background: var(--le-navy);
+  color: white;
+  margin: 0 0 22px auto;
+  padding: 14px 19px;
+  max-width: 88%;
+  width: fit-content;
+  border-radius: 21px 21px 5px 21px;
+  line-height: 1.45;
+}
+.askTurn .replyCopy {
+  white-space: pre-line;
+  font-size: 18px;
+  line-height: 1.58;
+  margin: 8px 0 14px;
+}
+.askCites,
+.askStamp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.askCites span {
+  background: var(--le-paper);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.askStamp {
+  margin: 10px 0;
+}
+.askPanel .askSource {
+  border: 1px solid #d6ded2;
+}
+.askOption,
+.askCase {
+  border: 1px solid #d8dfd5;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 10px 0;
+}
+.askOption span {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.askNote {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #425366;
+  margin: 16px 0;
+}
+.askDock {
+  padding: 8px max(20px, calc((100% - 714px) / 2)) 19px;
+  border-top: 1px solid #edf0f3;
+}
+.askPanel .askDock form {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  border: 1px solid #94a2ac;
+  border-radius: 23px;
+  padding: 12px;
+  box-shadow: 0 4px 18px #04122a0c;
+  max-width: none;
+}
+.askDock small {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+}
+.askPanel .askSelect {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 7px;
+}
+.askPanel .askReview form {
+  max-width: 100%;
+}
+.askReview h3 {
+  margin-top: 8px;
+}
+.askError,
+.askSafety {
+  background: #fff0e3;
+  padding: 10px 18px;
+  color: #802d10;
+  font-size: 14px;
+}
+.askSafety a {
+  text-decoration: underline;
+  font-weight: 700;
+}
+.askPanel .askSource {
+  background: transparent;
+  color: var(--le-navy);
+  padding: 9px 12px;
+}
+.askTools .askMobile {
+  width: 44px;
+  flex-shrink: 0;
+}
+.askPanel .askSource:hover {
+  background: var(--le-paper);
+}
+.askPanel button {
+  font-size: 14px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+.askTop button {
+  background: transparent;
+  color: var(--le-navy);
+  padding: 9px 12px;
+}
+.askTop button {
+  width: 44px;
+  flex-shrink: 0;
+}
+.askPanel textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 50px;
+  max-height: 120px;
+  border: 1px solid #aab4bf;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  background: #fff;
+  color: var(--le-navy);
+  padding: 12px;
+}
+.askSelect select {
+  min-width: 0;
+  max-width: 420px;
+}
+.askPanel aside button {
+  justify-content: flex-start;
+  color: white;
+}
+.askDock form textarea {
+  border: 0;
+  padding: 5px 8px;
+  resize: none;
+}
+.askPanel .askPrompts button {
+  border-radius: 17px;
+  justify-content: space-between;
+  padding: 20px 17px;
+  background: var(--le-paper);
+  color: var(--le-navy);
+  text-align: left;
+  min-height: 74px;
+  font-size: 16px;
+}
+.desk button.askLaunch {
+  margin: 18px 0 26px;
+  padding: 16px 22px;
+  background: var(--le-navy);
+  color: var(--le-lime);
+  box-shadow: 0 7px 20px #04122a14;
+}
+.askPanel button:focus-visible {
+  outline: 3px solid #2776de;
+  outline-offset: 2px;
+}
+.askPanel textarea:focus-visible {
+  outline: 3px solid #2776de;
+  outline-offset: 2px;
+}
+.askPanel select:focus-visible {
+  outline: 3px solid #2776de;
+  outline-offset: 2px;
+}
+.askPanel .askList button {
+  border-radius: 13px;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  margin: 4px 0;
+  padding: 12px;
+  background: transparent;
+  color: inherit;
+}
+.askPanel .askTools button {
+  background: transparent;
+  color: var(--le-navy);
+  padding: 9px 12px;
+}
+.askTop button:hover {
+  background: var(--le-paper);
+}
+.askTools button:last-child {
+  width: 44px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.askPanel .askDock form button {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: var(--le-lime);
+  color: var(--le-navy);
+}
+.askPanel aside button:focus-visible {
+  outline-color: var(--le-lime);
+}
+.askPanel .askPrompts button:hover {
+  background: var(--le-lime);
+}
+.askPanel .askList button:hover {
+  background: #738db734;
+}
+.askPanel .askTools button:hover {
+  background: var(--le-paper);
+}
+.askPanel aside button:not(.askNew):hover {
+  background: #1e3150;
+}
+.askPanel .askDock form button:hover {
+  background: #aaed3e;
+}
+@media (max-width: 800px) {
+  dialog.askPanel {
+    width: 100vw;
+    border-radius: 0;
+  }
+  .askLayout {
+    grid-template-columns: 100%;
+    height: 100dvh;
+  }
+  .askLayout aside {
+    display: none;
+  }
+  .askPanel .askMobile {
+    display: flex;
+  }
+  .askPanel .askTools {
+    padding: 0 10px;
+    gap: 0;
+  }
+  .askPanel .askTools button {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .askTop {
+    padding: 10px 14px 2px;
+  }
+  .askTop strong {
+    font-size: 19px;
+  }
+  .askTop small {
+    font-size: 12px;
+  }
+  .askStatus {
+    padding: 6px 16px;
+  }
+  .askBody {
+    padding: 16px;
+  }
+  .askWelcome {
+    margin-top: 8px;
+  }
+  .askPrompts {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .askPanel .askPrompts button {
+    padding: 11px 14px;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .askTurn .replyCopy {
+    font-size: 16px;
+  }
+  .askDock {
+    padding: 6px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .askPanel .askDock form {
+    padding: 7px;
+  }
+}
+@media (max-height: 580px) {
+  .askTop small,
+  .askDock small {
+    display: none;
+  }
+  .askMain {
+    overflow: auto;
+  }
+  .askBody {
+    min-height: 150px;
+  }
+  .askTop {
+    padding-block: 0;
+  }
+  .askDock textarea {
+    height: 50px;
+  }
+}

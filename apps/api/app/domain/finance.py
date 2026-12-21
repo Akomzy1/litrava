@@ -67,10 +67,16 @@ class Reminder(Input):
 
 
 class Subscription(Input):
-    plan: Literal["Business", "Contracts"]
+    plan: Literal["Business", "Enterprise", "Enterprise Plus"]
     month: str
-    kobo: int = Field(gt=0, le=100000000)
     confirmed: Literal[True]
+
+
+class PlanChange(Input):
+    month: str
+    confirmed: Literal[True]
+    member: str | None = None
+    site: str | None = None
 
 
 class Export(Input):
@@ -121,27 +127,10 @@ def reminder_due(today: date, due: date, notice: str | None):
     return today in {due + timedelta(days=n) for n in (-3, 0, 1)}
 
 
-def fee(
-    *,
-    orders,
-    fee,
-    existing,
-    dispute,
-    accepted_l,
-    disclosed,
-    award_rate,
-    imported=False,
-    cancelled=False,
-):
-    if (
-        not (orders and fee and disclosed and award_rate > 0)
-        or existing
-        or dispute
-        or imported
-        or cancelled
-    ):
-        return 0
-    return accepted_l * award_rate
+def fee(**legacy):
+    from app.commercial import supplier_charge
+
+    return supplier_charge(**legacy)
 
 
 def monthly(rows):

@@ -23,12 +23,16 @@ Use separate datasets for fictional tests and actual pilot observations. Display
 | Competition | ≥80% of open and hybrid requests get two eligible offers in 15 minutes. Include unanswered requests |
 | Fulfilment | ≥95% of due bookings accepted in full on time. Include unresolved and cancelled bookings after confirmation |
 | Retention | ≥50% of eligible sites reorder within 14 days of expected refill. Only mature cohorts |
-| Adoption | Two of three suppliers use account records in three of four weeks. At least one paid subscription trial |
-| Value | Median comparable savings across 20+ matched offers. Count incomplete comparisons separately |
-| Contribution | Collected platform fees plus subscriptions less all variable costs, including failed jobs. Positive overall and by segment |
+| Adoption | Two of three suppliers use account records in three of four weeks. Validate buyer willingness to pay separately |
+| Value | Median comparable price gap before validation across 20+ matched offers. Count incomplete comparisons separately |
+| Contribution | Buyer subscriptions and separate implementation income less all variable costs, including failed jobs. Positive overall and by segment |
 
 Do not count fuel invoices as revenue. Before expansion, review both invitation directions, renewals, reconciliation cost, unresolved material incidents and PRD §17 results. Report outcomes as proceed, revise or pause with evidence.
 
 ## Zone operations
 
 Use the [administrative requirements](COVERAGE.md#controls-required-before-expansion) for zone creation, evidence review, activation, suspension and monitoring. Keep the market addressable even when no supplier can serve an individual location. Never count an example as real demand.
+
+## Project 1.7 · Scope and controls
+
+Assign party conflicts to account operations, receipt questions to site staff, commercial terms to procurement and adjustments to finance. Preserve old revisions and document reopening. On research withdrawal revoke access, invalidate pending views and review already shared copies. No introductions or activity on a stale approval.

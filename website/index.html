@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#04122a">
-<meta name="description" content="Preview LitravaEnergies, a proposed way to manage diesel procurement across Lagos State, reconcile petrol cards, compare station costs and explore Jet A-1 procurement.">
-<title>LitravaEnergies — Fuel buying, made clear.</title>
+<meta name="description" content="Keep trusted suppliers or discover new ones through LitravaEnergies. Compare delivered prices, verify deliveries and spot billing errors. Lagos State pilot preview.">
+<title>Cut fuel costs. Stay in control. | LitravaEnergies</title>
 <link rel="icon" href="brand/icon.svg">
 <link rel="preload" as="image" href="assets/diesel.webp">
 <link rel="stylesheet" href="vendor/scrollcraft.css">
@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="vendor/scrollcraft.js"></script>
 <script defer src="story.js"></script>
+<script defer src="energy.js"></script>
+<script defer src="gas.js"></script>
+<script defer src="services.js"></script>
+<script defer src="estimate.js"></script>
 <script defer src="demo.js"></script>
 </head>
 <body>
@@ -25,6 +29,7 @@
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 5 4.8 11 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 11 14 5 12 2Z M8.4 15q.3 2.5 2.5 3.1"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M13 2c0 5-6 6-5 11-1-1-2-2-2-4-5 7 0 13 6 13s11-6 6-13c0 2-1 3-1 3 1-4-1-7-4-10Z"/><path d="M10.5 21c-2-3 1-4 2-7 0 2 4 4 1 7"/></symbol>
 <symbol id="car" viewBox="0 0 24 24"><path d="m4 10 2.4-5h11.2l2.4 5 2 2v7h-3v-2H5v2H2v-7l2-2h16M5 13h3m8 0h3"/></symbol>
 <symbol id="jet" viewBox="0 0 24 24"><path d="m2 14 8-5V4c0-3 4-3 4 0v5l8 5v2l-8-2v4l3 2v2l-5-1-5 1v-2l3-2v-4l-8 2Z"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
@@ -33,28 +38,53 @@
 <header>
 <button class="wordmark" data-go="0" aria-label="LitravaEnergies home"><img src="brand/logo.svg" alt="LitravaEnergies"></button>
 <nav aria-label="Main">
-<button data-dialog="about">The platform</button>
-<button data-dialog="suppliers">For suppliers</button>
-<button data-dialog="faq">FAQs</button>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="diesel-trigger" data-go="0" aria-controls="diesel-list" aria-expanded="false">Diesel<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="diesel-list" class="service-list" hidden></div>
+</div>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="gas-trigger" data-go="1" aria-controls="gas-list" aria-expanded="false">Gas<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="gas-list" class="service-list" hidden></div>
+</div>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="fleet-trigger" data-go="2" aria-controls="fleet-list" aria-expanded="false">Fleet<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="fleet-list" class="service-list" hidden></div>
+</div>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="aviation-trigger" data-go="3" aria-controls="aviation-list" aria-expanded="false">Aviation<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="aviation-list" class="service-list" hidden></div>
+</div>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="enterprise-trigger" aria-controls="enterprise-list" aria-expanded="false">Enterprise<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="enterprise-list" class="service-list" hidden></div>
+</div>
+<div class="service-nav">
+<button type="button" class="service-trigger" id="suppliers-trigger" aria-controls="suppliers-list" aria-expanded="false">For suppliers<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="suppliers-list" class="service-list" hidden></div>
+</div>
 </nav>
 <div class="utilities">
 <button class="ask" aria-label="Ask LitravaEnergies" data-dialog="ask"><svg><use href="#spark"/></svg>Ask Litrava</button>
+<button class="start" data-dialog="start">Get Started</button>
 <button id="menu" data-dialog="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
 </div>
 </header>
 <main id="services" tabindex="-1" data-sc-mode="worldflight" data-sc-seam="0.23">
 <div data-sc-world aria-hidden="true">
-<div data-sc-segment data-sc-w="0.78" data-sc-waypoint="Diesel">
+<div data-sc-segment data-sc-w="0.82" data-sc-waypoint="Diesel">
 <div class="scene"><div class="lens" data-sc-poster><img src="assets/diesel.webp" alt="" fetchpriority="high" width="1923" height="818">
 <template id="diesel-motion">
   <video muted playsinline preload="auto" data-desktop="assets/diesel.mp4" data-mobile="assets/diesel-mobile.mp4"></video>
 </template>
 </div></div>
 </div>
-<div data-sc-segment data-sc-w="0.82" data-sc-waypoint="Fleets">
+<div data-sc-segment data-sc-w="1.06" data-sc-waypoint="Gas">
+<div class="scene"><div class="lens" data-sc-poster><img src="assets/gas.webp" alt="" width="1923" height="818"></div></div>
+</div>
+<div data-sc-segment data-sc-w="1.08" data-sc-waypoint="Fleets">
 <div class="scene"><div class="lens" data-sc-poster><img src="assets/fleet.webp" alt="" width="1923" height="818"></div></div>
 </div>
-<div data-sc-segment data-sc-w="1.08" data-sc-waypoint="Aviation">
+<div data-sc-segment data-sc-w="0.78" data-sc-waypoint="Aviation">
 <div class="scene"><div class="lens" data-sc-poster><img src="assets/aviation.webp" alt="" width="1923" height="818"></div></div>
 </div>
 </div>
@@ -66,19 +96,26 @@
 <div data-sc-world-copy>
 <section class="caption active" aria-label="Diesel">
 <div class="label"><i></i> Lagos State <b></b> Pilot preview</div>
-<h1 class="diesel-title">Diesel procurement.<br><em>Intelligently<br>managed.</em></h1>
-<p>Find independent suppliers or invite your own. Compare quotes, check deliveries and track diesel use.</p>
-<div class="actions"><button class="primary" data-dialog="diesel">Explore Diesel <svg><use href="#arrow"/></svg></button><button class="more" data-dialog="quotes"><span><svg><use href="#right"/></svg></span>Compare quotes</button></div>
+<h1 class="diesel-title">Cut fuel costs.<br><em>Stay in control.</em></h1>
+<p>Compare delivered prices, verify deliveries and spot billing errors across your sites. Keep the suppliers you already trust or discover new suppliers through LitravaEnergies.</p>
+<div class="actions"><button class="primary" data-dialog="savings">Estimate savings <svg><use href="#arrow"/></svg></button><button class="enterprise-link" data-dialog="enterprise">Explore Enterprise</button></div>
+<div class="diesel-links"><button data-dialog="diesel">Explore Diesel</button><button data-dialog="quotes">Compare quotes</button></div>
+</section>
+<section class="caption" aria-label="Gas" inert>
+<div class="label"><i></i> Gas · LPG &amp; CNG <b></b> Planned</div>
+<h2 class="gas-title">A smarter way<br><em>to manage gas.</em></h2>
+<p>Explore how to find LPG suppliers, reach new buyers and manage stock across your gas plants.</p>
+<div class="actions"><button class="primary" data-dialog="gas">Explore Gas <svg><use href="#arrow"/></svg></button><button class="more" data-dialog="energy"><span><svg><use href="#right"/></svg></span>Compare Energy Costs</button></div>
 </section>
 <section class="caption" aria-label="Petrol for fleets" inert>
 <div class="label"><i></i> Petrol · PMS <b></b> Planned</div>
-<h2 class="jet-title">Every litre.<br>Every vehicle.<br><em>Accounted for.</em></h2>
+<h2 class="jet-title">Every fill.<br><em>Every kilometre.</em></h2>
 <p>Keep your fuel cards. Match receipts to mileage, review unusual charges and compare petrol stations along your route.</p>
 <div class="actions"><button class="primary" data-dialog="petrol">Explore Fleet <svg><use href="#arrow"/></svg></button><button class="more" data-dialog="fleet"><span><svg><use href="#right"/></svg></span>Fleet report</button></div>
 </section>
 <section class="caption" aria-label="Aviation fuel" inert>
 <div class="label"><i></i> Aviation · Jet A-1 <b></b> Research</div>
-<h2 class="jet-title">Aviation fuel.<br><em>Intelligently<br>managed.</em></h2>
+<h2 class="jet-title">Precision at<br><em>every altitude.</em></h2>
 <p>Explore plans to compare private Jet A-1 offers, track flight costs and match fuel tickets to invoices.</p>
 <div class="actions"><button class="primary" data-dialog="aviation">Explore Aviation <svg><use href="#arrow"/></svg></button><button class="more" data-go="0"><span><svg class="up"><use href="#down"/></svg></span>Back to diesel</button></div>
 </section>
@@ -87,9 +124,10 @@
 </main>
 <footer>
 <div class="chapters" role="group" aria-label="Explore fuel services">
-<button data-go="0" aria-current="step"><img src="assets/diesel.webp" alt=""><svg><use href="#drop"/></svg>Diesel</button>
-<button data-go="1"><img src="assets/fleet.webp" alt=""><svg><use href="#car"/></svg>Fleets</button>
-<button data-go="2"><img src="assets/aviation.webp" alt=""><svg><use href="#jet"/></svg>Aviation</button>
+<button data-go="0" aria-current="step"><img src="assets/diesel.webp" alt=""><svg aria-hidden="true"><use href="#drop"/></svg><span class="chapter-name"><small>01</small>Diesel</span></button>
+<button data-go="1"><img src="assets/gas.webp" alt=""><svg aria-hidden="true"><use href="#flame"/></svg><span class="chapter-name"><small>02</small>Gas</span></button>
+<button data-go="2"><img src="assets/fleet.webp" alt=""><svg aria-hidden="true"><use href="#car"/></svg><span class="chapter-name"><small>03</small>Fleet</span></button>
+<button data-go="3"><img src="assets/aviation.webp" alt=""><svg aria-hidden="true"><use href="#jet"/></svg><span class="chapter-name"><small>04</small>Aviation</span></button>
 </div>
 <div class="stepper">
 <button id="previous" aria-label="Previous chapter"><svg><use href="#right"/></svg></button>
@@ -114,10 +152,12 @@
   </style>
   <article class="fallback">
     <img src="brand/logo.svg" alt="LitravaEnergies">
-    <h1>Fuel buying, made clear.</h1>
-    <p>Enable JavaScript to explore three interactive examples. All figures are fictional.</p>
+    <h1>Cut fuel costs. Stay in control.</h1>
+    <p>Find independent suppliers or invite your own. Basic buying is free. Suppliers pay no commission.</p>
+    <p>Enable JavaScript to explore four interactive chapters. All figures are fictional.</p>
     <h2>Lagos State diesel preview</h2>
     <p>Lagos State is our first proposed market. Supplier coverage varies by location, capacity and eligibility. Orders are disabled. Independent suppliers sell, invoice and arrange transport. You pay your supplier directly.</p>
+    <h2>Gas previews</h2><p>Explore fictional LPG operations and compare diesel and gas energy costs. Commercial services are planned.</p>
     <h2>Planned fleet reporting</h2>
     <p>Compare fuel card statements with receipts, review mileage and estimate station costs including detours.</p>
     <h2>Aviation research</h2>

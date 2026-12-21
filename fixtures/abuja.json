@@ -1,0 +1,14 @@
+{
+  "mode":"simulation","external_release":false,"site_eligibility":"unverified","as_of":"2026-12-16",
+  "common":{"product":"NG","route":"illustrative_pipeline","basis":"SCM_basis_A","period":"sample_month","scope":"internal_model","expiry":"2027-01-01","withdrawn":false},
+  "synthetic_demand":[
+    {"group":"A","end_use":"e1","scm":150000},
+    {"group":"B","end_use":"e2","scm":250000},
+    {"group":"C","end_use":"e3","scm":50000},
+    {"group":"D","end_use":"e4","scm":300000},
+    {"group":"E","end_use":"e5","scm":250000}
+  ],
+  "min_groups":5,"max_share_percent":40,
+  "power":[{"kobo":4500000000,"kwh":150000},{"kobo":2800000000,"kwh":150000}],
+  "fleet":[{"kobo":[6000000],"km":400},{"kobo":[4800000],"km":400}]
+}

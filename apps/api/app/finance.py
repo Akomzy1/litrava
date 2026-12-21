@@ -10,6 +10,7 @@ from fastapi import Request
 from pydantic import BaseModel
 
 from app import bookings as jobs
+from app import commercial
 from app import procurement as p
 from app.domain import finance as f
 from app.domain.procurement import WAT, instant
@@ -152,7 +153,12 @@ def booking_event(conn, j, member, event, now):
             member,
             dict(invoice=d["invoice"], total_kobo=offer["total_kobo"], due=d["due"]),
         )
-    if event in ("Discrepancy opened", "Delivery accepted", "Meter ticket recorded"):
+    if event in (
+        "Discrepancy opened",
+        "Delivery accepted",
+        "Meter ticket recorded",
+        "Partial delivery counted",
+    ):
         evidence(
             conn,
             j,
@@ -161,35 +167,17 @@ def booking_event(conn, j, member, event, now):
                 event=event,
                 ticket=d.get("ticket"),
                 reported_l=d.get("reported_l"),
-                accepted_l=d.get("accepted_l"),
+                accepted_l=d.get("accepted_l", d.get("partial_l")),
+                drop=run(
+                    conn,
+                    "SELECT data->'drop' FROM booking_events WHERE job=:j AND version=:v",
+                    j=j["id"],
+                    v=j["version"],
+                ).scalar(),
                 reference=d.get("evidence"),
                 problem=d.get("issue"),
             ),
         )
-    if event == "Delivery accepted":
-        settle_fee(conn, j["id"], j["snapshot"], d["accepted_l"])
-
-
-def settle_fee(conn, invoice, snapshot, litres):
-    # No disclosed, cleared charge in the current M4 award snapshot. No retrospective rate.
-    kobo = f.fee(
-        orders=True,
-        fee=False,
-        existing=snapshot["offer"]["existing"],
-        dispute=False,
-        accepted_l=litres,
-        disclosed=False,
-        award_rate=snapshot["matching_fee_kobo"],
-    )
-    run(
-        conn,
-        """INSERT INTO match_entries VALUES (:id,:l,:k,:now) ON CONFLICT DO NOTHING""",
-        id=invoice,
-        l=litres,
-        k=kobo,
-        now=p.clock(),
-    )
-
 
 def case_for(row):
     state = row["data"].get("case")
@@ -226,7 +214,7 @@ def totals(conn, row):
     return f.balance(
         row["amount_kobo"],
         row["amount_kobo"] if void else credited,
-        int(paid),
+        int(paid) - row["data"].get("returned", 0),
         contested,
         row["due"],
         today(),
@@ -249,6 +237,7 @@ class BillView(BaseModel):
     payment: str | None
     ordered_l: int
     accepted_l: int
+    partial_l: int | None
     ticket: str | None
     balance: f.Balance
     paid_on_time: bool
@@ -274,11 +263,17 @@ class BillView(BaseModel):
 
 def permissions(r, who, state, bal):
     stage = state.get("stage", "")
-    if r["status"] == "cancelled":
+    if r["status"] == "cancelled" or r["data"].get("pending_adjustment"):
         return []
     if stage and stage != "closed":
         actions = ["evidence", "escalate"]
-        if who == "buyer" and r["verified"] and not r["job"] and bal.collectible:
+        if (
+            who == "buyer"
+            and r["verified"]
+            and not r["job"]
+            and not r["history"]
+            and bal.collectible
+        ):
             actions.append("report")
         if who == "reviewer":
             if state["problem"] == "quality" and not state.get("independent"):
@@ -298,13 +293,13 @@ def permissions(r, who, state, bal):
             actions.append("verify")
         if not r["job"] or r["status"] == "delivered":
             actions += ["challenge", "quality"]
-        if r["verified"] and not r["job"] and bal.outstanding:
+        if r["verified"] and not r["job"] and not r["history"] and bal.outstanding:
             actions.append("report")
     return actions
 
 
 def reminder(conn, r, b, member):
-    if not r["verified"] or not b.collectible or r["job"]:
+    if r["history"] or not r["verified"] or not b.collectible or r["job"]:
         return []
     if not f.reminder_due(today(), r["due"], r["data"].get("notice_day")):
         return []
@@ -355,6 +350,8 @@ def project(conn, r, a, who, notices):
         AND NOT EXISTS(SELECT 1 FROM applications y WHERE y.reverses=x.id)""",
         id=r["id"],
     ).all()
+    if data.get("pending_adjustment") or opened or data.get("returned"):
+        applies = []
     paid_at = d.get("cleared_at") or data.get("settled_at")
     cancelled = r["status"] == "cancelled"
     next_action = (
@@ -391,6 +388,7 @@ def project(conn, r, a, who, notices):
         cancelled=cancelled,
         ordered_l=r["snapshot"]["plan"]["litres"] if r["job"] else 0,
         accepted_l=d.get("accepted_l", 0),
+        partial_l=d.get("partial_l"),
         ticket=d.get("ticket"),
         balance=b,
         paid_on_time=bool(
@@ -410,9 +408,7 @@ def project(conn, r, a, who, notices):
         events=events,
         files=[str(i) for i in files],
         notices=reminder(conn, r, b, a["member"]) if notices and who == "buyer" else [],
-        fee_kobo=0
-        if opened
-        else run(conn, "SELECT kobo FROM match_entries WHERE bill=:id", id=r["id"]).scalar() or 0,
+        fee_kobo=commercial.supplier_charge(),
         credit_note=state.get("credit_note"),
         posted_to={str(k): str(t) for k, v, t in applies} if who == "finance" else {},
         applications={str(k): v for k, v, t in applies} if who == "finance" else {},
@@ -450,6 +446,10 @@ class Statement(BaseModel):
     refill_date: date | None
     refill_litres: int
     reminder_version: int
+    plan_name: str
+    plan_version: int
+    plan_usage: str
+    trial_ended: bool
     subscriptions_kobo: int
     fees_kobo: int
     can_draft: bool
@@ -461,6 +461,7 @@ def statement(conn, a, who, month, notices=True):
         run(conn, SQL + scope(who) + " ORDER BY b.issued DESC,b.id", **params(a)).mappings().all()
     )
     items = [project(conn, r, a, who, notices) for r in rows]
+    restricted = {r["id"] for r in rows if r["history"] or r["data"].get("pending_adjustment")}
     # Reviewers get the pilot's aggregate scorecard, but individual records only for cases.
     metrics = items
     if who == "reviewer":
@@ -493,7 +494,7 @@ def statement(conn, a, who, month, notices=True):
                 conn,
                 """SELECT h.id,h.reference,h.amount_kobo,h.due_on,s.site_id FROM historical_items h
              JOIN relationship_sites s ON s.relationship_id=h.relationship_id
-             WHERE h.supplier=:org AND h.response IS DISTINCT FROM 'disputed'
+             WHERE h.supplier=:org AND h.response='confirmed'
              AND NOT EXISTS(SELECT 1 FROM bills b WHERE b.history=h.id)""",
                 org=a["org"],
             ).all()
@@ -522,6 +523,7 @@ def statement(conn, a, who, month, notices=True):
                         for i in items
                         if i.site == t["site"]
                         and i.origin == "imported"
+                        and i.id not in restricted
                         and i.verified
                         and i.balance.collectible
                         and str(t["id"]) not in i.posted_to.values()
@@ -538,14 +540,8 @@ def statement(conn, a, who, month, notices=True):
         .mappings()
         .first()
     )
-    subscription = run(
-        conn,
-        "SELECT coalesce(sum(kobo),0) FROM plan_trials WHERE month=:month"
-        + ("" if who == "reviewer" else " AND organisation=:org"),
-        month=first,
-        org=a["org"],
-    ).scalar()
-    fees = sum(i.fee_kobo for i in period)
+    plan = commercial.current(conn, a, first) if a["role"] == "admin" else None
+    enabled = commercial.rights(plan, p.clock())
     return Statement(
         role=who,
         items=items,
@@ -558,8 +554,13 @@ def statement(conn, a, who, month, notices=True):
         refill_date=reminder["next_date"] if reminder else None,
         refill_litres=reminder["litres"] if reminder else 600,
         reminder_version=reminder["version"] if reminder else 0,
-        subscriptions_kobo=subscription if a["role"] in ("reviewer", "finance", "admin") else 0,
-        fees_kobo=fees,
+        plan_name=plan["plan"] if enabled else "basic",
+        plan_version=plan["version"] if plan else 0,
+        plan_usage=(f"{len(plan['sites'])}/{plan['site_limit']} sites and "
+                    f"{len(plan['people'])}/{plan['seat_limit']} buyer users") if enabled else "",
+        trial_ended=bool(plan and not enabled),
+        subscriptions_kobo=0,
+        fees_kobo=commercial.supplier_charge(),
         can_draft=who == "buyer" and p.site_access(conn, a, a["site_id"]) != "approver",
     )
 
@@ -633,6 +634,10 @@ def case_event(conn, r, a, who, body):
         )
         state.update(stage="reviewed", independent=body.evidence, source=body.source)
     elif action == "propose":
+        check(
+            not r["history"] or body.remedy == "no adjustment",
+            "Management history cannot generate credit.",
+        )
         check(body.evidence and body.remedy, "Document the proposed remedy.")
         check(
             (body.remedy == "credit note") == bool(body.kobo)
@@ -682,7 +687,6 @@ def case_event(conn, r, a, who, body):
                 dict(remedy=state["remedy"], kobo=state["proposal"]),
                 p.clock(),
             )
-            settle_fee(conn, j["id"], j["snapshot"], j["details"]["accepted_l"])
     if state:
         data["case"] = state
     if r["job"] and action in ("challenge", "quality"):
@@ -763,6 +767,8 @@ def finance(api, engine):
                 )
                 if not link:
                     fail()
+                if body.history:
+                    check(not body.notice_day, "No payment reminders on management records.")
                 reference_lock(conn, body.reference)
                 old = (
                     run(
@@ -781,7 +787,7 @@ def finance(api, engine):
                         and old[0]["relationship_id"] == link["id"]
                         and old[0]["amount_kobo"] == body.amount_kobo
                         and old[0]["due_on"] == due
-                        and old[0]["response"] != "disputed",
+                        and old[0]["response"] == "confirmed",
                         "Use the shared historical record once with its original amount and due date.",
                     )
                 identifier = uuid4()
@@ -921,20 +927,40 @@ def finance(api, engine):
             def apply():
                 b = totals(conn, r)
                 check(
-                    t["cleared"] and r["verified"],
+                    t["cleared"]
+                    and r["verified"]
+                    and not r["history"]
+                    and not r["data"].get("pending_adjustment"),
                     "Only cleared receipts and confirmed invoices can be matched.",
                 )
                 if body.reverses:
+                    check(not r["data"].get("returned"), "Cash return already confirmed.")
                     ok = run(
                         conn,
                         """SELECT 1 FROM applications WHERE id=:id AND transfer=:transfer AND bill=:bill
-                        AND kobo=:k AND reverses IS NULL""",
+                        AND kobo=:k AND reverses IS NULL
+                        AND NOT EXISTS (SELECT 1 FROM applications WHERE reverses=:id)""",
                         id=uid(body.reverses),
                         transfer=t["id"],
                         bill=r["id"],
                         k=body.kobo,
                     ).scalar()
                     check(ok, "Reverse the exact original posting.")
+                    check(
+                        case_for(r).get("stage", "closed") == "closed",
+                        "Resolve the open dispute before changing a posting.",
+                    )
+                    proposal = dict(
+                        action="allocation reversal",
+                        amount=body.kobo,
+                        target=str(uid(body.reverses)),
+                        transfer=str(t["id"]),
+                        reference="REV-" + uuid4().hex[:16].upper(),
+                        proposer=str(a["member"]),
+                    )
+                    r["data"]["pending_adjustment"] = proposal
+                    post(conn, r, a, who, "allocation reversal proposed", proposal)
+                    return
                 else:
                     used = run(
                         conn,
@@ -952,8 +978,8 @@ def finance(api, engine):
                     id=uuid4(),
                     transfer=t["id"],
                     bill=r["id"],
-                    amount=-body.kobo if body.reverses else body.kobo,
-                    reversal=body.reverses,
+                    amount=body.kobo,
+                    reversal=None,
                 ).scalar()
                 check(applied, "This allocation or reversal already exists.")
                 if not totals(conn, r).outstanding:
@@ -965,7 +991,7 @@ def finance(api, engine):
                     r,
                     a,
                     who,
-                    "reversed" if body.reverses else "allocated",
+                    "allocated",
                     dict(**body.model_dump(), id=str(applied)),
                 )
 
@@ -1004,55 +1030,59 @@ def finance(api, engine):
 
             return command(conn, request, a, "refill.schedule", site, v, body, apply)
 
+    @api.post("/subscriptions/downgrade")
+    @api.post("/subscriptions/enable")
+    def change_plan(body: f.PlanChange, request: Request) -> Receipt:
+        with engine.begin() as conn:
+            a = actor(conn, request)
+            require_party(conn, a, ["buyer"])
+            month = day(body.month + "-01")
+            plan = commercial.current(conn, a, month)
+            enable = request.url.path.endswith("/enable")
+            if not plan or a["role"] != "admin" or month != today().replace(day=1):
+                fail("No current buyer plan.", 403)
+            if enable != bool(body.member and body.site) or bool(body.member) != bool(body.site):
+                fail("Check member and site.", 422)
+
+            def apply():
+                commercial.change(conn, a, month, p.clock(),
+                                  uid(body.member) if enable else None,
+                                  uid(body.site) if enable else None)
+
+            action = "plan.enable" if enable else "plan.downgrade"
+            return command(conn, request, a, action, a["org"], plan["version"], body, apply)
+
     @api.post("/subscriptions", status_code=201)
     def subscribe(body: f.Subscription, request: Request) -> Receipt:
         with engine.begin() as conn:
             a = actor(conn, request)
-            require_party(conn, a, ["buyer", "finance"])
-            if a["role"] not in ("admin", "finance"):
-                fail()
+            require_party(conn, a, ["buyer"])
+            if a["role"] != "admin":
+                fail("Buyer administrator required.", 403)
 
             def apply():
-                first = day(body.month + "-01")
-                check(first == today().replace(day=1), "Only the current demo month is available.")
-                result = run(
-                    conn,
-                    """INSERT INTO plan_trials VALUES (:org,:month,:plan,:kobo,:member,:now)
-                    ON CONFLICT DO NOTHING RETURNING organisation""",
-                    org=a["org"],
-                    month=first,
-                    plan=body.plan,
-                    kobo=body.kobo,
-                    member=a["member"],
-                    now=p.clock(),
-                ).scalar()
-                check(result, "This account already has a trial for this month.")
+                check(day(body.month + "-01") == today().replace(day=1),
+                      "Only the current demo month is available.")
+                commercial.start(conn, a, body.plan.lower().replace(" ", "_"), p.clock())
 
             return command(conn, request, a, "plan.simulate", a["org"], 0, body, apply)
 
     @api.get("/reports/fee-trial")
     def fee_example(request: Request) -> dict[str, int]:
         with engine.begin() as conn:
+            require_party(conn, actor(conn, request), ["finance", "reviewer"])
+            return {"All supplier participation": commercial.supplier_charge()}
+
+    @api.get("/reports/buyer/{version}/{feature}")
+    def review(version: int, feature: str, request: Request) -> dict[str, int]:
+        with engine.begin() as conn:
             a = actor(conn, request)
-            require_party(conn, a, ["finance", "reviewer"])
-            return {
-                name: f.fee(
-                    orders=True,
-                    fee=approved,
-                    disclosed=True,
-                    award_rate=1000,
-                    existing=existing,
-                    dispute=dispute,
-                    accepted_l=litres,
-                )
-                for name, approved, existing, dispute, litres in (
-                    ("Approval pending", False, False, False, 600),
-                    ("Existing supplier", True, True, False, 600),
-                    ("Open case", True, False, True, 570),
-                    ("Cleared example · 570 L", True, False, False, 570),
-                    ("Cleared example · 600 L", True, False, False, 600),
-                )
-            }
+            require_party(conn, a, ["buyer"])
+            commercial.authorise(conn, a, feature, p.clock(), version)
+            month = today().strftime("%Y-%m")
+            rows = statement(conn, a, "buyer", month, False).monthly
+            return {"cases": rows["cases"], "disputed_kobo": rows["disputed_kobo"]}
+
 
     @api.post("/exports")
     def export(body: f.Export, request: Request) -> dict[str, str]:

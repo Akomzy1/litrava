@@ -21,6 +21,7 @@ class Input(BaseModel):
 
 
 class Contact(Input):
+    workspace: Literal["buyer", "supplier"] | None = None
     mobile: str = Field(pattern=r"^000000000[0-9]{2}$")
 
 
@@ -79,7 +80,7 @@ def actor(conn, request):
             AND m.revoked_at IS NULL AND m.version=s.member_version AND NOT m.invited
             AND (o.kind<>'operations' OR s.mfa)
             AND (s.site_id IS NULL OR EXISTS (
-                SELECT 1 FROM site_grants g WHERE g.member_id=m.id AND g.site_id=s.site_id))
+                SELECT 1 FROM permitted_grants g WHERE g.member_id=m.id AND g.site_id=s.site_id))
         FOR UPDATE OF m,s
     """),
             dict(digest=digest(request.cookies.get(SESSION, ""))),
@@ -89,6 +90,9 @@ def actor(conn, request):
     )
     if not row:
         raise HTTPException(401, "Access ended. Sign in again or ask your administrator.")
+    expected = request.headers.get("x-workspace-scope")
+    if expected and expected != digest(f"{row['digest']}/{row['version']}/{row['site_id']}"):
+        raise HTTPException(409, "Your workspace changed. Refresh and review again.")
     # Background workspace reads cannot extend the idle timeout.
     if (
         request.method == "POST"
@@ -128,12 +132,18 @@ def authentication(router: APIRouter, engine, secret):
     @router.post("/auth/challenges", status_code=201)
     def start(body: Contact, response: Response) -> Step:
         with engine.begin() as conn:
-            member = conn.execute(
+            matches = conn.execute(
                 text("""SELECT m.id,m.version FROM users u
                 JOIN memberships m ON m.user_id=u.id
-                WHERE u.mobile=:mobile AND m.revoked_at IS NULL FOR UPDATE OF m"""),
+                JOIN organisations o ON o.id=m.organisation_id
+                WHERE u.mobile=:mobile AND m.revoked_at IS NULL
+                  AND (CAST(:workspace AS text) IS NULL OR o.kind=:workspace)
+                ORDER BY m.id LIMIT 2 FOR UPDATE OF m"""),
                 body.model_dump(),
-            ).one_or_none()
+            ).all()
+            if len(matches) > 1:
+                raise HTTPException(409, "Select the authorised buyer or supplier workspace.")
+            member = matches[0] if matches else None
             if not member:
                 raise HTTPException(
                     403, "Choose an active fictional number or ask for an invitation."
@@ -204,7 +214,7 @@ def authentication(router: APIRouter, engine, secret):
                 text("""INSERT INTO sessions
                  (digest,member_id,member_version,site_id,mfa,expires_at)
                  VALUES (:digest,:member,:version,
-                   (SELECT site_id FROM site_grants WHERE member_id=:member ORDER BY site_id LIMIT 1),
+                   (SELECT site_id FROM permitted_grants WHERE member_id=:member ORDER BY site_id LIMIT 1),
                    :mfa,clock_timestamp()+interval '1 hour')"""),
                 dict(
                     digest=digest(token),

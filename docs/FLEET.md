@@ -28,4 +28,8 @@ Use device-specific tolerances. Missing evidence cannot by itself prove wrongdoi
 - **F3 · Finance.** Track corporate allowances, departmental budgets, business-trip fuel reimbursements and accounting exports. A settled card payment blocks duplicate reimbursement. Internal spending limits never imply bank authorisation. Require a stable reference and reconcile retries before any integration is approved.
 - **Ask LitravaEnergies.** Explain which vehicles have missing receipts, prepare a report or draft a case. Use approved data only. No automated fines, new cards, real-time controls or unreviewed actions.
 
-F1 is the first proposed paid expansion. The planned trial uses 20 vehicles and four weeks in Lagos. Follow PRD §§31–45 for pricing hypotheses, evidence and acceptance thresholds. Treat issuer and integration support as unconfirmed until tested.
+F1 is the proposed petrol study after the LPG decision. The planned trial uses 20 vehicles and four weeks in Lagos. Follow PRD §§31–45 for pricing hypotheses, evidence and acceptance thresholds. Treat issuer and integration support as unconfirmed until tested.
+
+## Project 1.7 · Scope and controls
+
+Compare CNG and petrol only on matched operating periods, duty and routes. Include secondary fuel and flag incomplete readings. Separate commercial availability from a research scenario. See [Abuja](ABUJA.md).

@@ -63,7 +63,14 @@ class Preview(Strict):
     request_version: int = Field(ge=1)
 
 
+class Opening(Consent):
+    independent: bool
+    exception: str = Field("", max_length=120, pattern=r"^[A-Za-z0-9 ._-]*$")
+
+
 class Approval(BaseModel):
+    centre: str
+    asset: str
     agreement: int | None
     recipient: str
     previous_kobo: int | None
@@ -76,6 +83,7 @@ class Approval(BaseModel):
 
 
 class QuoteComparison(BaseModel):
+    sealed: bool = False
     offers: list[Offer]
     best: UUID | None
     saving_kobo: int | None
@@ -108,6 +116,8 @@ class Dispatch(BaseModel):
 
 
 class Desk(BaseModel):
+    private_default: bool = False
+    sealed: bool = False
     site: UUID | None
     requests: list[Purchase]
     inbox: list[Dispatch]
@@ -122,7 +132,7 @@ def site_access(conn, a, site, write=False):
         fail()
     grant = run(
         conn,
-        """SELECT role FROM site_grants WHERE organisation_id=:org AND site_id=:site
+        """SELECT role FROM permitted_grants WHERE organisation_id=:org AND site_id=:site
              AND member_id=:member""",
         org=a["org"],
         site=site,
@@ -142,7 +152,7 @@ def minute(t):
     return local.hour * 60 + local.minute + local.second / 60
 
 
-def context(conn, buyer, site, day):
+def context(conn, buyer, site, day, *, related=True):
     connected = set()
     terms = {}
     blocked = {}
@@ -184,6 +194,24 @@ def context(conn, buyer, site, day):
             blocked[seller] = "Disconnected agreement. Resolve the outstanding terms."
         elif why := restriction(t, day):
             blocked[seller] = why
+    # Respect location-wide exclusivity without disclosing contracts or enabling
+    # a sibling asset's supplier relationship in this scope.
+    if related:
+        siblings = run(
+            conn,
+            """
+            WITH physical AS (
+                SELECT s.id, coalesce(l.location,s.id) AS location
+                FROM sites s LEFT JOIN asset_locations l ON l.scope=s.id
+                WHERE s.organisation_id=:buyer)
+            SELECT id FROM physical WHERE id<>:site AND location=(
+                SELECT location FROM physical WHERE id=:site) ORDER BY id
+            """,
+            buyer=buyer,
+            site=site,
+        ).scalars()
+        for sibling in siblings:
+            exclusive.update(context(conn, buyer, sibling, day, related=False)[3])
     return connected, terms, blocked, exclusive
 
 
@@ -430,7 +458,32 @@ def offer_for(conn, plan, identifier, seller, now, why=None):
     )
 
 
+def policy(conn, site):
+    rule = run(conn, "SELECT * FROM site_controls WHERE site=:s", s=site).mappings().first()
+    if not rule:
+        fail("Missing site controls.", 403)
+    return rule
+
+
+def independent(conn, a, r):
+    if a["kind"] == "household":
+        return True
+    maker = run(
+        conn, "SELECT created_by FROM procurement_rounds WHERE id=:id", id=r["round_id"]
+    ).scalar()
+    return a["member"] not in (r["created_by"], maker)
+
+
 def compare(conn, r, now, secret):
+    if (
+        policy(conn, r["site"])["sealed"]
+        and not run(
+            conn, "SELECT 1 FROM sealed_openings WHERE round_id=:id", id=r["round_id"]
+        ).scalar()
+    ):
+        return QuoteComparison(
+            sealed=True, offers=[], best=None, saving_kobo=None, thin=False, waiting=[], declined=[]
+        )
     plan = Plan.model_validate(r["current_plan"])
     _, scopes = shortlist(conn, r["buyer"], plan, r["opened_at"], secret)
     offers = []
@@ -483,7 +536,7 @@ def procurement(api, engine, secret):
         with engine.begin() as conn:
             a = actor(conn, request)
             now = clock()
-            sweep(conn, now)
+            sweep(conn, now, a)
             result = Desk(
                 site=a["site_id"],
                 requests=[],
@@ -531,6 +584,11 @@ def procurement(api, engine, secret):
                 return result
 
             grant = site_access(conn, a, a["site_id"])
+            connected, _, blocked_sellers, _ = context(
+                conn, a["org"], a["site_id"], now.astimezone(WAT).date()
+            )
+            result.private_default = bool(connected - set(blocked_sellers))
+            result.sealed = policy(conn, a["site_id"])["sealed"]
             result.can_request = grant != "approver"
             result.can_review = can_review(a, grant)
             pref = run(
@@ -648,7 +706,7 @@ def procurement(api, engine, secret):
             def apply():
                 now = clock()
                 validate_window(plan, now)
-                sweep(conn, now)
+                sweep(conn, now, a)
                 if blocked(conn, identifier) or body.replacement != bool(
                     last_job(conn, identifier)
                 ):
@@ -768,6 +826,43 @@ def procurement(api, engine, secret):
             return command(
                 conn, request, a, "quote.decline", identifier, row["version"], body, apply
             )
+
+    @api.post("/requests/{identifier}/opening")
+    def opening(identifier: UUID, body: Opening, request: Request) -> Receipt:
+        from app.bookings import authorised
+
+        with engine.begin() as conn:
+            a = actor(conn, request)
+            r = current_request(conn, a, identifier)
+            if not authorised(conn, a, r["site"]) or not independent(conn, a, r):
+                fail("An independent site approver must open sealed offers.", 403)
+
+            def apply():
+                if not r["round_id"] or not policy(conn, r["site"])["sealed"]:
+                    conflict("No sealed round.")
+                if not body.independent:
+                    fail("A conflict requires another reviewer.", 403)
+                if clock() < instant(r["current_plan"]["replies_by"]):
+                    conflict("Offers remain sealed until the deadline.")
+                total = run(
+                    conn,
+                    "SELECT count(DISTINCT supplier) FROM private_offers WHERE round_id=:id",
+                    id=r["round_id"],
+                ).scalar()
+                if total < 2 and len(body.exception.strip()) < 8:
+                    conflict("Document the limited competition exception.")
+                if not run(
+                    conn,
+                    """INSERT INTO sealed_openings VALUES (:id,:member,:at,'No conflict',:reason)
+                  ON CONFLICT DO NOTHING RETURNING round_id""",
+                    id=r["round_id"],
+                    member=a["member"],
+                    at=clock(),
+                    reason=body.exception,
+                ).scalar():
+                    conflict("Already opened.")
+
+            return command(conn, request, a, "sealed.open", identifier, r["version"], body, apply)
 
     @api.get("/requests/{identifier}/comparison")
     def comparison(identifier: UUID, request: Request) -> QuoteComparison:

@@ -1,5 +1,6 @@
 "use client";
 
+import { AskLink } from "./assistant";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { RefreshCw, ArrowRight, Check } from "lucide-react";
 import type { components } from "../lib/api";
@@ -159,7 +160,10 @@ function Actions({ j, send }: { j: Job; send: Send }) {
           title="Supplier update"
           button={can("depart") ? "Report departure" : "Update arrival"}
           submit={(v) =>
-            send(j, "milestones", { action: can("depart") ? "depart" : "update", eta: iso(v("eta")) })
+            send(j, "milestones", {
+              action: can("depart") ? "depart" : "update",
+              eta: iso(v("eta")),
+            })
           }
         >
           <label>
@@ -186,7 +190,7 @@ function Actions({ j, send }: { j: Job; send: Send }) {
               name="ticket"
               required
               pattern="METER-[A-Z0-9]{4,20}"
-              defaultValue={ref.replace("DEMO", "METER")}
+              defaultValue={ref.replace("DEMO", "METER") + (j.drops.length + 1)}
             />
           </label>
           <label>
@@ -203,6 +207,8 @@ function Actions({ j, send }: { j: Job; send: Send }) {
           submit={(v) =>
             send(j, "responses", {
               accepted_l: Number(v("litres")),
+              rejected_l: Number(v("rejected")),
+              final: v("stage") === "final",
               issue: v("issue"),
               evidence: v("proof"),
               confirmed: true,
@@ -211,8 +217,23 @@ function Actions({ j, send }: { j: Job; send: Send }) {
         >
           <label>
             Accepted litres
-            <input name="litres" type="number" min="0" max={j.litres} required />
+            <input name="litres" type="number" min="0" max={j.litres - Number(d.partial_l ?? 0)} required />
           </label>
+          <label>
+            Rejected litres on this drop
+            <input name="rejected" type="number" defaultValue={0} min={0} max={1000000} required />
+          </label>
+          <label>
+            Delivery stage
+            <select name="stage">
+              <option value="final">Final drop or report a discrepancy</option>
+              <option value="partial">Another drop is expected</option>
+            </select>
+          </label>
+          <small>
+            Count this drop only. Report shortages separately from rejected litres. Each further drop needs a
+            new supplier ticket.
+          </small>
           <label>
             Report a problem
             <select name="issue">
@@ -223,7 +244,7 @@ function Actions({ j, send }: { j: Job; send: Send }) {
             </select>
           </label>
           <label>
-            Evidence ID for a discrepancy
+            Evidence ID for a discrepancy or split drop
             <input name="proof" placeholder="DEMO-SHORT30" pattern="DEMO-[A-Z0-9]{4,20}" />
           </label>
           <label className="tick">
@@ -254,7 +275,9 @@ function Actions({ j, send }: { j: Job; send: Send }) {
             title="Close this booking"
             button="Confirm cancellation"
             submit={(v) =>
-              send(j, "cancel", { reason: can("withdraw") ? "buyer withdrawal" : v("reason") })
+              send(j, "cancel", {
+                reason: can("withdraw") ? "buyer withdrawal" : v("reason"),
+              })
             }
           >
             {can("cancel") && (
@@ -280,11 +303,12 @@ function Booking({ j, send }: { j: Job; send: Send }) {
   const closed = ["cancelled", "expired"].includes(j.status);
   return (
     <article className="job">
+      <AskLink record={`delivery/${j.id}`} text="Track my delivery" />
       <div className="headline">
         <span className="kicker">
           AGO / {j.id.slice(0, 8)} · v{j.version}
         </span>
-        <strong className={j.fee_frozen ? "flag" : "badge"}>{labels[j.status]}</strong>
+        <strong className={j.status === "disputed" ? "flag" : "badge"}>{labels[j.status]}</strong>
       </div>
       <h3>
         {j.litres.toLocaleString()} L · {j.seller}
@@ -346,6 +370,23 @@ function Booking({ j, send }: { j: Job; send: Send }) {
           </div>
         )}
       </div>
+      {j.drops.length > 0 && (
+        <section>
+          <h4>Independent receipts · {j.drops.length}</h4>
+          {j.drops.map((drop) => (
+            <p key={drop.ticket}>
+              <strong>
+                {drop.ticket} · {drop.reported_l} L reported
+              </strong>
+              <br />
+              {drop.accepted_l} L accepted · {drop.rejected_l} L rejected
+              <br />
+              {drop.evidence} · {time(drop.recorded)}
+            </p>
+          ))}
+          {d.partial_l !== undefined && <p>{d.partial_l} L accepted so far. Waiting for the next ticket.</p>}
+        </section>
+      )}
       {d.reference && (
         <p>
           Transfer · {d.reference} · {money(Number(d.amount_kobo))} reported {time(d.reported_at)}
@@ -353,9 +394,9 @@ function Booking({ j, send }: { j: Job; send: Send }) {
         </p>
       )}
       {d.resolution && <p>{d.resolution}</p>}
-      {j.fee_frozen && (
+      {j.status === "disputed" && (
         <div className="caution">
-          <strong>{j.short_l ? `${j.short_l} L short` : "Delivery under review"} · fee frozen</strong>
+          <strong>{j.short_l ? `${j.short_l} L short` : "Delivery under review"} · no supplier charge</strong>
           <br />
           Case {j.id.slice(0, 8)} · {d.issue} · {d.evidence}. No automatic refund.
         </div>
@@ -378,6 +419,7 @@ function Booking({ j, send }: { j: Job; send: Send }) {
 export function Jobs({ account, query }: { account: S["Account"]; query: Query }) {
   const panel = useRef<HTMLDetailsElement>(null);
   const [jobs, set] = useState<Job[]>([]);
+  const [referrals, review] = useState<S["OriginCase"][]>([]);
   const [alerts, show] = useState<string[]>([]);
   const [busy, wait] = useState(false);
   const [error, warn] = useState("");
@@ -389,12 +431,19 @@ export function Jobs({ account, query }: { account: S["Account"]; query: Query }
       warn("");
       say("");
       try {
-        if (ops) show(await query<string[]>("booking-alerts"));
-        else set(await query<Job[]>("bookings"));
+        if (ops) {
+          show(await query<string[]>("booking-alerts"));
+          review(await query<S["OriginCase"][]>("origin-reviews"));
+        } else {
+          const next=await query<Job[]>("bookings");
+          set(next);
+          if(next.some(j=>j.alerts.length))window.dispatchEvent(new Event("delivery-inbox"));
+        }
         say(message);
       } catch {
         set([]);
         show([]);
+        review([]);
         warn("Could not verify current records. Refresh or sign in again.");
       } finally {
         wait(false);
@@ -415,13 +464,40 @@ export function Jobs({ account, query }: { account: S["Account"]; query: Query }
   }, [refresh]);
   useEffect(() => {
     if (busy || !panel.current?.open) return;
-    const due = jobs
-      .filter((j) => j.status === "awaiting_supplier")
-      .map((j) => Date.parse(j.confirm_by));
+    const due = jobs.filter((j) => j.status === "awaiting_supplier").map((j) => Date.parse(j.confirm_by));
     if (!due.length) return;
     const timer = setTimeout(() => void refresh(), Math.max(1500, Math.min(...due) - Date.now() + 200));
     return () => clearTimeout(timer);
   }, [jobs, busy, refresh]);
+  async function decide(item: S["OriginCase"], field: (key: string) => string) {
+    if (busy) return;
+    wait(true);
+    warn("");
+    say("");
+    const decision = field("origin");
+    try {
+      await query(
+        `origin-reviews/${item.id}`,
+        {
+          decision,
+          evidence: field("evidence"),
+          confirmed: true,
+          rationale: decision === "existing" ? "prior agreement verified" : "first introduction verified",
+        },
+        {
+          "Idempotency-Key": crypto.randomUUID(),
+          "If-Match": String(item.version),
+        },
+      );
+      await refresh("Origin decision recorded. No charge was created.");
+    } catch {
+      warn(
+        "Check the evidence and refresh before retrying. Another reviewer may have decided this referral.",
+      );
+    } finally {
+      wait(false);
+    }
+  }
   const send: Send = async (job, action, body) => {
     if (busy) return;
     const key = crypto.randomUUID();
@@ -437,11 +513,7 @@ export function Jobs({ account, query }: { account: S["Account"]; query: Query }
       await refresh("Check the updated delivery record below.");
     } catch (e) {
       if (e instanceof Error && "status" in e && Number(e.status) < 500)
-        warn(
-          e.message.includes("[object")
-            ? "Check the form and use fictional references only."
-            : e.message,
-        );
+        warn(e.message.includes("[object") ? "Check the form and use fictional references only." : e.message);
       else {
         const receipt = await query(`commands/${key}`).catch(() => null);
         await refresh(receipt ? "Change recorded." : "Check current status before retrying.");
@@ -476,6 +548,39 @@ export function Jobs({ account, query }: { account: S["Account"]; query: Query }
               {error}
             </p>
           ) : null}
+          {ops &&
+            referrals.map((item) => (
+              <Form
+                key={item.id}
+                title={`Review introduction · ${item.id.slice(0, 8).toUpperCase()}`}
+                button="Record verified origin"
+                submit={(v) => void decide(item, v)}
+              >
+                <p>
+                  First recorded as {item.first_source} · {time(item.recorded)}. Invitation direction and
+                  commercial origin are independent.
+                </p>
+                <p>{item.directions.join(" · ") || "No invitation recorded"} · Supplier participation is free.</p>
+                <label>
+                  Verified evidence
+                  <select name="origin" defaultValue="" required>
+                    <option value="" disabled>
+                      Choose after checking proof
+                    </option>
+                    <option value="existing">Prior agreement verified</option>
+                    <option value="marketplace">Marketplace introduction verified</option>
+                  </select>
+                </label>
+                <label>
+                  Fictional evidence reference
+                  <input name="evidence" required pattern="DEMO-[A-Z0-9]{4,20}" placeholder="DEMO-PROOF1" />
+                </label>
+                <label className="tick">
+                  <input type="checkbox" required />I verified the introduction and agreement evidence. Retain
+                  the original history.
+                </label>
+              </Form>
+            ))}
           {ops
             ? alerts.map((note) => <p key={note}>{note}</p>)
             : jobs.map((j) => <Booking key={j.id + j.version} j={j} send={send} />)}

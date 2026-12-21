@@ -9,7 +9,7 @@ const out=process.argv.includes("--delivery")?".local/qa/m4":".local/qa/m3";
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||undefined});
 const root="http://127.0.0.1:3000/workspace";
-const b=await browser.newPage({viewport:{width:1440,height:920}});
+let b=await browser.newPage({viewport:{width:1440,height:920}});
 
 const button=(page,name)=>page.getByRole("button",{name,exact:true});
 const visible=async locator=>locator.waitFor({state:"visible",timeout:30000});
@@ -35,7 +35,10 @@ function monitor(p){
  p.on("pageerror",e=>errors.push(e.message));
  p.on("response",r=>{if(r.status()>=400&&r.url().includes("/access/"))console.log("API",r.status(),r.url().split("/access/")[1].split("/")[0])});
 }
-const delivery=process.argv.includes("--delivery");
+const measure=process.argv.includes("--m7-network");
+const times=[];
+const split=process.argv.includes("--split");
+const delivery=split||process.argv.includes("--delivery");
 let tide;
 const jobs=p=>p.locator(".deliveries");
 async function openJobs(page){
@@ -78,11 +81,11 @@ async function throughDelivery(){
   await finance.close();
   await openJobs(tide);
   await button(tide,"Report departure").click();
-  await jobs(tide).locator('input[name="reported"]').fill("570");
+  await jobs(tide).locator('input[name="reported"]').fill(split?"300":"570");
   await button(tide,"Submit meter ticket").click();
   await visible(jobs(tide).getByText("Awaiting receipt",{exact:true}));
   await shot(tide,"ticket");
-  await tide.close();
+  if(!split)await tide.close();
   console.log("Finance cleared. Supplier recorded departure and ticket.");
   const recipient=await browser.newPage({viewport:{width:360,height:800},hasTouch:true});
   monitor(recipient);
@@ -92,22 +95,38 @@ async function throughDelivery(){
     await visible(recipient.locator(".selected h2").filter({hasText:"Harbour Hotel"}));
   }
   await openJobs(recipient);
-  await jobs(recipient).locator('input[name="litres"]').fill("570");
+  if(split){
+    await jobs(recipient).locator('[name=litres]').fill("300");
+    await jobs(recipient).locator('[name=stage]').selectOption("partial");
+    await jobs(recipient).locator('[name=proof]').fill("DEMO-DROP1");
+    await jobs(recipient).getByLabel(/I checked the ticket/).check();
+    await button(recipient,"Record accepted litres").click();
+    await visible(jobs(recipient).getByText(/300 L accepted so far/));
+    await openJobs(tide);
+    await jobs(tide).locator('[name=reported]').fill("300");
+    await button(tide,"Submit meter ticket").click();
+    await visible(jobs(tide).getByText("Awaiting receipt",{exact:true}));
+    await openJobs(recipient);
+    await jobs(recipient).locator('[name=rejected]').fill("30");
+    await tide.close();
+  }
+  await jobs(recipient).locator('input[name="litres"]').fill(split?"270":"570");
   assert.doesNotMatch(await jobs(recipient).innerText(),/₦|payment|reference/i);
   await jobs(recipient).locator('select[name="issue"]').selectOption("quantity");
   await jobs(recipient).locator('input[name="proof"]').fill("DEMO-SHORT30");
   await jobs(recipient).getByLabel(/I checked the ticket/).check();
   await button(recipient,"Record accepted litres").click();
   await visible(jobs(recipient).getByText(/30 L short/));
+  if(split)await visible(jobs(recipient).getByText("Independent receipts · 2"));
   await shot(recipient,"case-phone");
   await openJobs(b);
   await visible(jobs(b).getByText(/30 L short/));
   await shot(b,"case-desktop");
-  console.log("Passed 600 L ordered / 570 L accepted. Private recipient view, fee frozen, 30 L case.");
+  console.log("Passed 600 L ordered / 570 L accepted. Private recipient view, no supplier charge, 30 L case.");
 }
 try{
  monitor(b);
- await login(b,13);
+ await login(b,17);
  if(!await b.locator(".selected h2").filter({hasText:"Harbour Hotel"}).count()){
    await b.getByRole("button",{name:/Harbour Hotel/}).click();
    await visible(b.locator(".selected h2").filter({hasText:"Harbour Hotel"}));
@@ -115,8 +134,18 @@ try{
  assert.equal(await panel(b).count(),1,"one request desk for the active site");
  assert.equal(await jobs(b).count(),1,"one delivery desk for the active site");
  await panel(b).locator("summary").first().click();
+ if(measure)times.push(await (await import("./measure_m7.mjs")).measureScreen(b,false));
  await button(b,"New diesel request").click();
  await panel(b).locator("[name=mode]").selectOption("hybrid");
+ if(measure){
+   const toggle=panel(b).locator("summary").first();
+   await toggle.focus();
+   await b.keyboard.press("Enter");
+   await b.keyboard.press("Enter");
+   await visible(panel(b).locator("[name=mode]"));
+   assert.equal(await panel(b).locator("[name=mode]").inputValue(),"hybrid");
+   await visible(b.locator(".selected h2").filter({hasText:"Harbour Hotel"}));
+ }
  await panel(b).getByLabel(/Compare against/).check();
  await button(b,"Save & find suppliers").click();
  await visible(panel(b).getByText("Tide House Demo",{exact:true}));
@@ -137,6 +166,7 @@ try{
    assert.doesNotMatch(await panel(supplier).innerText(),/Harbour|771,000|766,000/);
    await rate.fill(price);
    const arrival=panel(supplier).locator("[name=arrival]");
+   assert.equal(await panel(supplier).locator("[name=expires]").inputValue(),await arrival.inputValue(),"new quote stays valid through the review window");
    await arrival.fill((await arrival.inputValue()).slice(0,11)+eta+":00");
    await panel(supplier).getByLabel(/I confirm stock/).check();
    await button(supplier,"Review private quote").click();
@@ -146,8 +176,15 @@ try{
    if(delivery&&id===11)tide=supplier;else await supplier.close();
    console.log("Private bid",id);
  }
- await b.bringToFront();
- await button(b,"Refresh requests").click();
+ await b.close();
+ b=await browser.newPage({viewport:{width:1440,height:920}});
+ monitor(b);
+ await login(b,13);
+ if(!await b.locator(".selected h2").filter({hasText:"Harbour Hotel"}).count()){
+   await b.getByRole("button",{name:/Harbour Hotel/}).click();
+   await visible(b.locator(".selected h2").filter({hasText:"Harbour Hotel"}));
+ }
+ await panel(b).locator("summary").first().click();
  await visible(panel(b).getByText(/₦5,000 less/));
  assert.match(await panel(b).locator(".best").innerText(),/Tide House Demo[\s\S]*766,000/);
  await visible(panel(b).getByText("Outside the delivery window."));
@@ -159,9 +196,11 @@ try{
  await button(b,"Back to requests").click();
  await visible(panel(b).locator(".best"));
  await capture(b,"mobile-comparison");
+ if(measure)times.push(await (await import("./measure_m7.mjs")).measureScreen(b,true));
  if(delivery)await throughDelivery();
+ if(measure)assert.deepEqual(times,[true,true],"T01 needs 95/100 within three seconds on both screens");
  assert.deepEqual(errors,[]);
- console.log("Passed 4 isolated sessions, 3 private quotes, exclusions, savings, preview and mobile checks");
+ console.log("Passed separate requester, approver and supplier sessions, 3 private quotes, exclusions, savings, preview and mobile checks");
 } catch(e) {
  for(const c of browser.contexts())for(const p of c.pages()) console.log((await p.locator("body").innerText().catch(()=>"")).slice(0,1050));
  throw e;

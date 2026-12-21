@@ -2,7 +2,9 @@
 
 Open this folder as the workspace. [How Codex reads project instructions](https://developers.openai.com/codex/guides/agents-md/). Start a new conversation after changing the instructions. Use one prompt at a time.
 
-For the website build, app server and local database, start with **First build** in [BUILD_PROMPTS.md](BUILD_PROMPTS.md). Use **SITE** there for just the marketing website. The M0 prompt below is an alternative for the application alone.
+This checkout already includes SITE and the local M0–M6 simulation. Read [status](STATUS.md), [v1.7 reconciliation](docs/UPGRADE_1_7.md) and [local startup](docs/LOCAL.md) first. Use the [upgrade prompt](ABUJA_BUILD_PROMPTS.md) for an older checkout. The [LPG prompts](GAS_BUILD_PROMPTS.md) and [Abuja study](docs/ABUJA.md) require separate selection.
+
+For a new website, app server and local database, start with **First build** in [BUILD_PROMPTS.md](BUILD_PROMPTS.md). Use **SITE** there for just the marketing website. The M0 prompt below is an alternative for the application alone.
 
 For brand, interface or website design work, use [the design prompts](DESIGN_PROMPTS.md) and [the approved identity](BRAND.md). The engineering kickoff below starts the procurement application.
 
@@ -43,3 +45,13 @@ Read the last failure in STATUS.md. Reproduce it locally, identify the smallest 
 ## Later product work
 
 After a milestone decision, specify one named expansion track from docs/EXPANSION.md, its permitted data and test goal. Ask for a simulated implementation only. A completed demo never authorises a production launch.
+
+## v1.9.1 · Four website chapters
+
+Open [the local site](http://127.0.0.1:4500/) or the [portable preview](website/LitravaEnergies_Preview.html). Choose Gas in the desktop header or expand Gas in the mobile menu. **Compare Energy Costs** works locally without signing in. The three Coming Soon rows have no actions. Use chapter 02 and **Explore Gas** for fictional buyer, supplier and five-branch exercises.
+
+The [Gas specification](docs/GAS_MARKETPLACE.md) and [upgrade guide](GAS_WEBSITE_PROMPT.md) cover GS01–28. Application stages GAS0–4 remain deferred. The [local upgrade record](docs/UPGRADE_1_9_1.md) lists files, checks and limits. Keep the separate application and the v1.7 evidence intact.
+
+## Current scope · v2.0
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings. Start with [the M7 rehearsal](docs/M7.md).

@@ -94,6 +94,9 @@ class Item(BaseModel):
 
 
 class Link(BaseModel):
+    source: str
+    directions: list[str]
+    supplier_review: bool
     id: UUID
     version: int
     buyer: str
@@ -191,7 +194,7 @@ def allowed(conn, a):
         str(row.id)
         for row in run(
             conn,
-            """SELECT site_id AS id FROM site_grants
+            """SELECT site_id AS id FROM permitted_grants
               WHERE member_id=:id AND organisation_id=:org""",
             id=a["member"],
             org=a["org"],
@@ -270,7 +273,31 @@ def ensure(conn, r, site=None):
         conflict("Records only. Check consent, site coverage and supplier credentials.")
 
 
+def outgoing_buyer(conn, r):
+    return (
+        run(conn, "SELECT organisation_id FROM memberships WHERE id=:id", id=r["sender"]).scalar()
+        == r["buyer"]
+    )
+
+
+def record_origin(conn, buyer, supplier, source):
+    row = run(
+        conn,
+        """INSERT INTO pair_origins AS o(buyer,supplier,source) VALUES (:b,:s,:origin)
+        ON CONFLICT (buyer,supplier) DO UPDATE SET disputed=o.disputed OR
+          (o.source<>excluded.source AND NOT EXISTS (
+             SELECT 1 FROM origin_reviews d WHERE d.referral=o.referral))
+        RETURNING source,disputed""",
+        b=buyer,
+        s=supplier,
+        origin=source,
+    ).one()
+    return row.disputed
+
+
 def bump(conn, r, state=None, accept=False):
+    if state == "connected" and record_origin(conn, r["buyer"], r["supplier"], "existing"):
+        audit(conn, r["sender"], "origin.review_required", r["id"])
     run(
         conn,
         """UPDATE relationships SET state=:state,version=version+1,
@@ -391,8 +418,39 @@ def board(conn, a, secret):
             if state == "connected" and members(conn, r)
             else set()
         )
+        origin = (
+            run(
+                conn,
+                """SELECT o.disputed,coalesce(d.decision,o.source) AS source
+                   FROM pair_origins o LEFT JOIN origin_reviews d USING(referral)
+                   WHERE buyer=:b AND supplier=:s""",
+                b=r["buyer"],
+                s=r["supplier"],
+            )
+            .mappings()
+            .first()
+        )
+        directions = (
+            run(
+                conn,
+                "SELECT direction FROM link_sources WHERE link=:link ORDER BY recorded",
+                link=r["id"],
+            )
+            .scalars()
+            .all()
+        )
+        supplier_sender = not outgoing_buyer(conn, r)
         links.append(
             Link(
+                source=(
+                    "Origin disputed · human review · free participation"
+                    if origin and origin["disputed"]
+                    else origin["source"]
+                    if origin
+                    else "Pending verification"
+                ),
+                directions=directions,
+                supplier_review=state == "checking" and supplier_sender,
                 id=r["id"],
                 version=r["version"],
                 state=state,
@@ -434,7 +492,90 @@ def document_link(conn, a, identifier):
     return r
 
 
+class OriginCase(BaseModel):
+    id: UUID
+    first_source: str
+    version: int
+    recorded: datetime
+    directions: list[str]
+
+
+class OriginReview(Input):
+    decision: Literal["marketplace", "existing"]
+    evidence: str = Field(pattern=r"^DEMO-[A-Z0-9]{4,20}$")
+    rationale: Literal["first introduction verified", "prior agreement verified"]
+    confirmed: Literal[True]
+
+
+def reviewer(conn, request):
+    a = actor(conn, request)
+    if a["kind"] != "operations" or a["role"] != "reviewer":
+        fail()
+    return a
+
+
 def relationships(api, engine, secret):
+    @api.get("/origin-reviews")
+    def referrals(request: Request) -> list[OriginCase]:
+        with engine.begin() as conn:
+            reviewer(conn, request)
+            return [
+                OriginCase(**row)
+                for row in run(
+                    conn,
+                    """
+                SELECT o.referral AS id, o.source AS first_source, o.recorded, 1 AS version,
+                  ARRAY(SELECT DISTINCT s.direction FROM link_sources s
+                     JOIN relationships r ON r.id=s.link
+                     WHERE r.buyer=o.buyer AND r.supplier=o.supplier ORDER BY s.direction) directions
+                FROM pair_origins o WHERE disputed ORDER BY recorded,referral
+                """,
+                ).mappings()
+            ]
+
+    @api.post("/origin-reviews/{identifier}")
+    def decide_origin(identifier: UUID, body: OriginReview, request: Request) -> Receipt:
+        with engine.begin() as conn:
+            a = reviewer(conn, request)
+            item = run(
+                conn,
+                """SELECT disputed FROM pair_origins
+                       WHERE referral=:id FOR UPDATE""",
+                id=identifier,
+            ).first()
+            if not item:
+                fail()
+
+            def apply():
+                if not item.disputed:
+                    conflict("This review is closed.")
+                if (body.decision == "existing") != (body.rationale == "prior agreement verified"):
+                    conflict("Check the evidence and the selected origin.")
+                run(
+                    conn,
+                    """INSERT INTO origin_reviews VALUES
+                    (:id,:member,clock_timestamp(),:decision,:proof,:reason)""",
+                    id=identifier,
+                    member=a["member"],
+                    decision=body.decision,
+                    proof=body.evidence,
+                    reason=body.rationale,
+                )
+                run(
+                    conn, "UPDATE pair_origins SET disputed=false WHERE referral=:id", id=identifier
+                )
+
+            return command(
+                conn,
+                request,
+                a,
+                "origin.decision",
+                identifier,
+                1 if item.disputed else 2,
+                body,
+                apply,
+            )
+
     @api.get("/relationships")
     def private_records(request: Request) -> Ledger:
         with engine.begin() as conn:
@@ -467,15 +608,45 @@ def relationships(api, engine, secret):
                     buyer=buyer,
                     supplier=supplier,
                 )
-                if run(
-                    conn,
-                    """SELECT 1 FROM relationships WHERE buyer=:buyer AND supplier=:supplier
-                    AND state IN ('invited','checking','connected')""",
-                    buyer=buyer,
-                    supplier=supplier,
-                ).first():
-                    conflict("An invitation or connection already exists. Review it first.")
-                identifier = uuid4()
+                pending = (
+                    run(
+                        conn,
+                        """SELECT * FROM relationships WHERE buyer=:buyer AND supplier=:supplier
+                    AND state IN ('invited','checking','connected') FOR UPDATE""",
+                        buyer=buyer,
+                        supplier=supplier,
+                    )
+                    .mappings()
+                    .first()
+                )
+                identifier = pending["id"] if pending else uuid4()
+
+                def source():
+                    if not run(
+                        conn,
+                        """INSERT INTO link_sources(link,actor,direction,purpose,proof,sites)
+                        VALUES(:link,:member,:direction,'Private diesel records only',:proof,CAST(:sites AS jsonb))
+                        ON CONFLICT DO NOTHING RETURNING link""",
+                        link=identifier,
+                        member=a["member"],
+                        direction="supplier" if supplier_first else "buyer",
+                        proof=hmac.digest(secret.encode(), body.mobile.encode(), "sha256").hex(),
+                        sites=json.dumps(body.sites),
+                    ).scalar():
+                        conflict("Review the existing invitation.")
+
+                if pending:
+                    if (
+                        pending["state"] != "invited"
+                        or pending["sender"] != other.id
+                        or pending["recipient"] != a["member"]
+                        or not supplier_first
+                        and (not body.sites or not set(body.sites) <= allowed(conn, a))
+                    ):
+                        conflict("An invitation or connection already exists. Review it first.")
+                    source()
+                    audit(conn, a["member"], "invite.crossed", identifier)
+                    return
                 run(
                     conn,
                     """INSERT INTO relationships(id,buyer,supplier,sender,recipient,state)
@@ -486,6 +657,7 @@ def relationships(api, engine, secret):
                     sender=a["member"],
                     recipient=other.id,
                 )
+                source()
                 if not supplier_first:
                     set_scope(conn, a, body.sites, identifier)
                 outbox(
@@ -548,7 +720,12 @@ def relationships(api, engine, secret):
                         set_scope(conn, a, body.sites, identifier)
                     elif body.sites:
                         fail("Only the buyer selects sites.", 403)
-                    bump(conn, r, "connected" if active(conn, r) else "checking", True)
+                    bump(
+                        conn,
+                        r,
+                        "connected" if a["kind"] == "supplier" and active(conn, r) else "checking",
+                        True,
+                    )
 
             return command(
                 conn,
@@ -860,6 +1037,8 @@ def relationships(api, engine, secret):
                     )
                     bump(conn, r, "disconnected")
                 elif r["state"] == "checking" and active(conn, r):
+                    if a["org"] != r["supplier"] and not outgoing_buyer(conn, r):
+                        fail("The supplier must confirm the selected sites.", 403)
                     bump(conn, r, "connected")
                 else:
                     conflict("Check supplier credentials and service areas before connecting.")

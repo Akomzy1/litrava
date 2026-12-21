@@ -1,0 +1,93 @@
+.statement-review {
+  overflow-wrap: anywhere;
+  color: #091f36;
+}
+.statement-review summary {
+  cursor: pointer;
+  font-size: 1.22rem;
+  font-weight: 650;
+  padding-block: 1rem;
+}
+.statement-review fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.statement-review article {
+  margin-top: 1.4rem;
+  border-top: 1px solid #c4cec9;
+}
+.statement-review header {
+  background: #071c33;
+  color: white;
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+.statement-review header small {
+  color: #c2fc53;
+  letter-spacing: 0.04em;
+}
+.statement-review header h3 {
+  color: white;
+  margin: 0.55rem 0 0;
+}
+.statement-review dl,
+.statement-review .check-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.statement-review dt {
+  text-transform: capitalize;
+  font-size: 0.84rem;
+}
+.statement-review dd {
+  margin: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.statement-review .check-form {
+  background: #f1f5ef;
+  border-radius: 12px;
+  padding: 1rem;
+  align-items: end;
+}
+.statement-review label {
+  display: grid;
+  gap: 0.5rem;
+}
+.statement-review input,
+.statement-review select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #687986;
+  padding: 0.55rem;
+  border-radius: 7px;
+  color: #071c33;
+  background: white;
+  font: inherit;
+}
+.statement-review label.attest {
+  display: flex;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+.statement-review input[type="checkbox"] {
+  width: 1.2rem;
+  min-height: 1.2rem;
+  flex: none;
+}
+.statement-review article details {
+  border-top: 1px solid #d6ddd9;
+  margin-top: 1rem;
+}
+.statement-review button {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+}

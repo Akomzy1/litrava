@@ -45,3 +45,7 @@ Consider buyer credit and supplier invoice financing only through approved partn
 Start with the subscription experiment in §26. Later options include premium reporting, multi-airport accounts, enterprise integrations and separately reviewed procurement or partner fees. Treat these as hypotheses.
 
 Use [requirements](../requirements.csv), [example data](../fixtures/expansion.json) and [build prompts](../BUILD_PROMPTS.md). Follow AV01–25, PRD §§19–26 and §§46–47. Do not add Jet A-1 to diesel ordering. A new portal label or favourable research finding cannot activate a commercial service.
+
+## Project 1.7 · Scope and controls
+
+Keep private statement and evidence rules by operator, flight and airport. Independent aviation decisions still apply. No approval or timing is inherited from Abuja gas research.

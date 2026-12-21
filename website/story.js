@@ -13,8 +13,9 @@
   const bright = document.querySelector('.bright');
   const beacon = document.querySelector('.beacon');
   const weights = legs.map(leg => Number(leg.dataset.scW));
-  const stops = [0, weights[0], weights[0] + weights[1]];
-  const length = stops[2] + weights[2];
+  const last = legs.length - 1;
+  const stops = weights.map((_, i) => weights.slice(0, i).reduce((a,b) => a+b, 0));
+  const length = stops[last] + weights[last];
   const seam = Number(root.dataset.scSeam);
   const clamp = value => Math.min(1, Math.max(0, value));
   const smooth = value => clamp(value) ** 2 * (3 - 2 * clamp(value));
@@ -68,7 +69,7 @@
   let elapsed = 0;
   let lastTime = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0;
-  const duration = 24000;
+  const duration = 32000;
   const distance = () => Math.max(1, spacer.offsetHeight - innerHeight);
 
   function schedule() {
@@ -91,6 +92,8 @@
 
   function activate(index) {
     if (current === index) return;
+    legs.forEach((leg, i) => leg.classList.toggle('is-current', index === i));
+    document.querySelectorAll('nav [data-go]').forEach(b => b.classList.toggle('here', Number(b.dataset.go) === index));
     const restorePlayback = document.activeElement === playback;
     const restoreChapter = captions.some(section => section.contains(document.activeElement));
     current = index;
@@ -104,18 +107,19 @@
     });
     if (restorePlayback) playback.focus({preventScroll: true});
     else if (restoreChapter) chapters[index].focus({preventScroll: true});
-    document.querySelector('#next').ariaLabel = index === 2 ? 'Back to diesel' : 'Next chapter';
+    document.querySelector('#next').ariaLabel = index === last ? 'Back to diesel' : 'Next chapter';
   }
 
-  // Points are in the same coordinate space as the three photographic masters.
-  // The curve follows the terminal lane, then the near lane, then the nacelle.
+  // Points are in the same coordinate space as the four photographic masters.
+  // The curve follows the terminal lane, the gas vessel, the near lane, then the nacelle.
   const curves = [
     [[973,599],[1100,617],[1216,649],[1292,687],[1356,719],[1390,768],[1411,849]],
+    [[912,636],[1116,653],[1232,593],[1349,503],[1466,413],[1610,309],[1781,233]],
     [[910,223],[976,299],[1051,385],[1128,485],[1210,592],[1300,716],[1396,853]]
   ];
 
   function point(index, progress) {
-    if (index === 2) {
+    if (index === last) {
       const angle = Math.PI * (.36 + 1.82 * progress);
       return [1424 + 263 * Math.cos(angle), 392 + 277 * Math.sin(angle)];
     }
@@ -156,13 +160,13 @@
       }
       return [u,v];
     });
-    const walk = .43 + .22 * local[0] - .35 * local[1] + .55 * smooth(local[2]);
+    const walk = .43 + .22 * local[0] - .10 * local[1] - .25 * local[2] + .55 * smooth(local[last]);
     const step = walk * 120;
     const k = Math.floor(step);
     const tip = points[k].map((a, axis) => a + (points[k+1][axis] - a) * (step-k));
     const path = points.map(([a,b]) => a.toFixed(1) + ' ' + b.toFixed(1));
     trail.setAttribute('d', 'M' + path.join('L'));
-    const tail = Math.max(0, k - Math.round(19 + 76 * local[2]));
+    const tail = Math.max(0, k - Math.round(19 + 76 * local[last]));
     bright.setAttribute('d', 'M' + path.slice(tail, k+1).join('L') + 'L' + tip.join(' '));
     beacon.setAttribute('transform', 'translate(' + tip.join(' ') + ')');
   }
@@ -177,12 +181,11 @@
       else schedule();
     }
     const pos = clamp(scrollY / distance()) * length;
-    const index = pos < stops[1] ? 0 : pos < stops[2] ? 1 : 2;
+    const index = stops.findLastIndex(stop => pos >= stop);
     activate(index);
-    const blends = stops.map(stop => smooth((pos - stop) / seam + .5));
+    const blends = stops.map((stop,i) => i ? smooth((pos - stop) / seam + .5) : 1);
     if (!engine) {
-      legs[1].style.opacity = blends[1];
-      legs[2].style.opacity = blends[2];
+      legs.forEach((leg,i) => leg.style.opacity = blends[i]);
     }
     const local = stops.map((stop, i) => clamp((pos - stop) / weights[i]));
 
@@ -194,13 +197,13 @@
     root.style.setProperty('--px', x + 'px');
     root.style.setProperty('--py', y + 'px');
 
-    drawRoute([1-blends[1], blends[1]-blends[2], blends[2]], local);
+    drawRoute(blends.map((v,i) => v - (blends[i+1] ?? 0)), local);
   }
 
   function go(index) {
     pause();
     if (panel.open) panel.close();
-    const target = [0, stops[1] + weights[1] * .42, length][index];
+    const target = index === 0 ? 0 : index === last ? length : stops[index] + weights[index] * .42;
     scrollTo({top: distance() * target / length, behavior: motion.matches ? 'instant' : 'smooth'});
   }
 
@@ -209,11 +212,11 @@
     elapsed = scrollY >= distance() - 1 ? 0 : duration * scrollY / distance();
     setPlaying(true);
   };
-  document.querySelector('#previous').onclick = () => go((current + 2) % 3);
-  document.querySelector('#next').onclick = () => go((current + 1) % 3);
+  document.querySelector('#previous').onclick = () => go((current + last) % legs.length);
+  document.querySelector('#next').onclick = () => go((current + 1) % legs.length);
   document.addEventListener('click', event => {
     const link = event.target.closest('[data-go]');
-    if (link) go(Number(link.dataset.go));
+    if (link && (!link.matches('.service-trigger') || link.getAttribute('aria-expanded') === 'true')) go(Number(link.dataset.go));
     if (event.target.closest('[data-dialog]')) pause();
   });
   addEventListener('pointermove', event => {

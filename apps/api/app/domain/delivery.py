@@ -57,6 +57,8 @@ class Ticket(Strict):
 
 
 class Acceptance(Strict):
+    final: bool = True
+    rejected_l: int = Field(default=0, ge=0, le=1000000)
     accepted_l: int = Field(ge=0, le=1000000)
     issue: Literal["none", "quantity", "quality", "other"]
     evidence: str = Field(pattern="^(|DEMO-[A-Z0-9]{4,20})$")

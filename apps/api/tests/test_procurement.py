@@ -249,7 +249,7 @@ async def test_budget_preference_cancel_and_thin_supply(client, monkeypatch):
         assert not (await desk(a))["inbox"]
 
 
-async def test_coverage_fixture(client):
+async def test_coverage_fixture(client, monkeypatch):
     for case in coverage["cases"]:
         n, name = {
             "Lekki Phase 1": (13, "Harbour Hotel"),
@@ -296,6 +296,28 @@ async def test_coverage_fixture(client):
                         status=201,
                     )
             result = (await b.get(url + "/comparison")).json()
+            if result["sealed"]:
+                assert not result["offers"] and name == "Yaba Annex"
+                async with client() as reviewer:
+                    await plan_for(reviewer, 3, name)
+                    opening = dict(confirmed=True, independent=True, exception="Fixture scope")
+                    await write(b, url + "/opening", opening, 2, 403)
+                    await write(reviewer, url + "/opening", opening, 2, 409)
+                    with monkeypatch.context() as ctx:
+                        ctx.setattr(
+                            "app.procurement.clock",
+                            lambda: datetime.fromisoformat(plan["replies_by"]),
+                        )
+                        await write(
+                            reviewer, url + "/opening", dict(opening, independent=False), 2, 403
+                        )
+                        if len(candidates) < 2:
+                            await write(
+                                reviewer, url + "/opening", dict(opening, exception=""), 2, 409
+                            )
+                        await write(reviewer, url + "/opening", opening, 2)
+                        result = (await b.get(url + "/comparison")).json()
+                        assert not result["sealed"]
             eligible = [o for o in result["offers"] if not o["reason"]]
             assert len(eligible) == case["count"]
             assert (eligible[0]["total_kobo"] if eligible else None) == case["total_kobo"]

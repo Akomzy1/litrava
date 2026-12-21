@@ -2,7 +2,7 @@
 @font-face{font-family:DM;src:url(assets/Bold.woff);font-weight:700;font-display:swap}
 @font-face{font-family:Editorial;src:url(assets/Italic.woff);font-style:italic;font-display:swap}
 @font-face{font-family:Small;src:url(assets/Mono.woff);font-display:swap}
-/* The stage stays fixed while Scroll Craft moves the three camera planes. */
+/* The stage stays fixed while Scroll Craft moves the four camera planes. */
 :root {
   --night: var(--le-navy);
   --lime: var(--le-lime);
@@ -43,7 +43,7 @@ nav {display: none}
 .ask {padding: 0 10px; gap: 6px; font-size: 13px; border: 1px solid #ffffff70; border-radius: 40px; background: #04122a44; backdrop-filter: blur(12px)}
 .ask svg {color: var(--lime); width: 17px}
 .ask:hover {border-color: var(--lime)}
-#menu {display: grid; place-items: center; width: 44px; margin-right: -10px}
+#menu {display: grid; place-items: center; width: 44px}
 
 [data-sc-world], .atmosphere, .trace, [data-sc-world-copy] {
   position: fixed; inset: 0; overflow: hidden; pointer-events: none;
@@ -63,7 +63,7 @@ nav {display: none}
   }
 }
 .lens img, .lens video {object-fit: cover; object-position: 93% 50%}
-[data-sc-segment]:nth-child(2) img {object-position: 85% 50%}
+[data-sc-waypoint="Fleets"] img {object-position: 85% 50%}
 [data-sc-segment]:last-child img {object-position: 85% 50%}
 .atmosphere {
   z-index: 4;
@@ -154,7 +154,7 @@ footer {bottom: max(3.8svh,env(safe-area-inset-bottom))}
 @media (orientation: landscape) {
   .scene {height: 100%}
   .lens img, .lens video {object-position: 90% 50%}
-  [data-sc-segment]:nth-child(2) img {object-position: 89% 50%}
+  [data-sc-waypoint="Fleets"] img {object-position: 89% 50%}
   [data-sc-segment]:last-child img {object-position: 75% 50%}
   .atmosphere {
     background: linear-gradient(90deg,#030e25e6,#030e25cd 32%,#030e259c 46%,transparent 69%),
@@ -255,25 +255,301 @@ select{display:block;width:100%;background:white;padding:11px 7px;border:1px sol
 #prompts{margin-top:18px}
 @media(max-width:500px){dialog{font-size:15px}.offer{font-size:14px;padding:11px 4px}.offer small{font-size:11.5px}.dialog-top span{font-size:10px}}
 
-/* Keep each three-line title inside the fixed scroll scene. */
-.caption h2.jet-title{font-size:clamp(52px,min(6.6vw,9.7vh),122px)}
-@media(orientation: portrait){.caption h2.jet-title{font-size:min(11.4vw,6.1svh);margin:1.2vh 0 1.8vh}}
-@media(orientation:landscape) and (max-height:550px){.caption h2.jet-title{font-size:8.1vh;margin:6px 0}}
 .demo-location{display:block;font-size:13px;color:#3b4b5e;margin-bottom:10px}
 .dialog-inner .tick{line-height:1.35}
 .tick input{flex-shrink:0}
 dialog .offer>div{min-width:0}
 dialog .primary{max-width:100%;white-space:normal}
 
-.caption h1.diesel-title{font-size:min(5.75vw,9.7vh,120px)}
-@media(orientation: portrait){.caption h1.diesel-title{font-size:min(9.4vw,6.1svh);margin:1.2vh 0 1.8vh}}
-@media(orientation:landscape) and (max-height:550px){.caption h1.diesel-title{font-size:8.1vh;margin:6px 0}}
 .dialog-inner .tick+.tick{margin-top:16px}
 
 .up {transform: rotate(180deg)}
 @media (max-width: 920px) and (prefers-reduced-motion: no-preference), (max-width: 380px) {
-  .actions .more:not(#playback) {display: none}
+  .caption:not([aria-label="Gas"]) .actions .more:not(#playback) {display: none}
 }
 @media (min-width: 921px) and (max-width: 1150px) {
   #playback .play-label {display: none}
+}
+/* Four chapter navigation and typography */
+nav{position:static;transform:none;gap:clamp(17px,1.95vw,38px)}
+nav button,.ask,.start{font-size:clamp(14px,1.04vw,18px)}
+nav .here{color:var(--lime)}
+.start{padding:0 19px;height:46px;color:var(--night);background:var(--lime);border-radius:32px;font-weight:700}
+.utilities{gap:12px}
+#menu{display:grid;place-items:center;width:44px}
+#menu:hover{color:var(--lime)}
+.caption h1.diesel-title,.caption h2.jet-title,.caption h2.gas-title{font-size:min(7vw,11.45svh,142px);margin:clamp(16px,3vh,38px) 0 clamp(23px,3.6vh,44px) -.04em}
+.caption[aria-label="Petrol for fleets"] h2{font-size:min(6.55vw,11svh,136px)}
+[data-sc-waypoint="Gas"] img{object-position:85% 50%}
+@media(max-aspect-ratio:1/1){
+ [data-sc-waypoint="Gas"] img{object-position:88% 50%}
+ .caption h1.diesel-title,.caption h2.jet-title,.caption h2.gas-title,.caption[aria-label="Petrol for fleets"] h2{font-size:min(12.1vw,7.8svh);margin:1.7svh 0 2.1svh}
+ .caption[aria-label="Petrol for fleets"] h2{font-size:min(11.7vw,7.8svh)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .start,nav{display:none}
+ .caption h1.diesel-title,.caption h2.jet-title,.caption h2.gas-title,.caption[aria-label="Petrol for fleets"] h2{font-size:10svh;margin:7px 0 10px}
+ .caption p{max-width:59vw}
+}
+@media(prefers-reduced-motion:reduce){[data-sc-segment]{opacity:0!important} [data-sc-segment].is-current{opacity:1!important}}
+.group-label{font-size:17px;margin:28px 0 12px}
+#panel[data-view="energy"]{width:min(710px,95vw)}
+#panel[data-view="gas"] .primary{margin:0}
+#panel details summary{cursor:pointer}
+.energy-intro{font-size:15px}
+.calculator{margin-top:4px}
+.calculator fieldset{border:0;min-width:0;padding:0;margin:0 0 15px}
+.calculator legend{font-weight:700;font-size:16px;margin-bottom:9px}
+.energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.energy-grid label,.note-builder label{color:#2e4253;font-size:14px;line-height:1.35;min-width:0;display:flex;flex-direction:column;gap:6px}
+.energy-grid input,.note-builder textarea{font:400 16px DM,Arial,sans-serif;color:var(--night);min-width:0;width:100%;border:1px solid #a0afa7;background:#fff;border-radius:8px;padding:10px 11px;margin-top:auto;min-height:44px}
+.energy-grid input[aria-invalid="true"]{border-color:#a93423;box-shadow:0 0 0 1px #a93423}
+.energy-box{border-radius:16px;background:var(--night);color:white;padding:19px 21px;font-variant-numeric:tabular-nums}
+.energy-box small{color:var(--lime);display:block;font:12px Small,monospace;letter-spacing:.06em;text-transform:uppercase}
+.energy-box b{display:block;font:700 clamp(22px,4vw,32px)/1.24 DM,sans-serif;margin:4px 0 10px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.energy-box p{color:#dce7ed;font-size:14px;line-height:1.48;margin:6px 0;text-wrap:wrap;overflow-wrap:anywhere}
+.energy-box .costline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff35;padding:7px 0;font-size:15px}
+.energy-box .costline strong{color:var(--lime);overflow-wrap:anywhere}
+.calc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.calc-foot small{font-size:13px;color:#455568}
+.note-builder label{margin:14px 0}
+.note-builder .tick{flex-direction:row;align-items:flex-start;gap:10px}
+.note-builder textarea{resize:vertical;line-height:1.45;margin-top:8px}
+.note-builder button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){
+ .energy-grid{gap:10px}
+ .energy-grid label{font-size:13px}
+ .energy-grid input{font-size:16px;padding:8px}
+ .energy-box{padding:16px}
+}
+@media(max-width:355px){.energy-grid{grid-template-columns:1fr}}
+
+/* Gas role selector and local scenarios */
+.gas-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 25px}
+.gas-paths button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--night);color:white;padding:18px 16px;border-radius:14px;line-height:1.25}
+.gas-paths button:hover,.gas-paths button:focus-visible{background:#123354}
+.gas-index{font:13px Small,monospace;color:var(--lime);margin-bottom:6px}
+.gas-paths strong{font-size:18px;letter-spacing:-.025em}
+.gas-paths span:last-child{color:#dce7ed;font-size:14px}
+.gas-field{display:block;font-size:15px;min-width:0}
+.gas-field select,.note-builder select{min-width:0;max-width:100%;min-height:46px}
+.gas-tick{min-height:46px;cursor:pointer;font-size:15px;margin-top:5px}
+.gas-tick input{flex-shrink:0}
+#gas-output{margin:12px 0 22px}
+#panel[data-view^="gas"] summary{min-height:44px;display:list-item}
+#panel[data-view^="gas"] .menu-link{text-align:left}
+@media(max-width:510px){
+ .gas-paths{grid-template-columns:1fr;gap:7px}
+ .gas-paths button{display:grid;grid-template-columns:25px 1fr;padding:12px 13px;gap:3px 8px}
+ .gas-paths strong{font-size:16px}
+ .gas-paths span:last-child{grid-column:2;font-size:13px}
+ .gas-index{margin:2px 0 0}
+}
+#panel[data-view^="gas"] summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+#panel[data-view^="gas"] summary::-webkit-details-marker{display:none}
+#panel[data-view^="gas"] summary::after{content:"+";font-size:22px;color:#315942;font-weight:400}
+#panel[data-view^="gas"] details[open] summary::after{content:"−"}
+#gas-output+.menu-link{border-top:none;margin:0 0 20px;background:var(--lime);color:var(--night);border-radius:30px;font-size:16px;line-height:1.25;font-weight:700;padding:14px 19px}
+
+/* Keep the extra routes in the existing drawer and align the four waypoints. */
+header{z-index:45}
+nav{white-space:nowrap}
+header .wordmark img{max-width:100%}
+.chapters{width:min(69vw,1080px)}
+.chapter-name{display:grid;gap:2px;text-align:left}
+.chapter-name small{font:11px/1.2 Small,monospace;color:#bfd0de}
+.chapters [aria-current] small{color:var(--lime)}
+.chapters button{min-width:0;flex:1}
+#menu svg{width:24px}
+#gas-list button{color:var(--lime)}
+dialog .menu-link{text-align:left}
+.gas-field{margin:14px 0}
+#panel :is(input,select,textarea,summary):focus-visible{outline:2px solid #154c72;outline-offset:2px}
+#panel details summary{min-height:44px}
+#panel :is(.gas-field,.demo-location) select{font:16px DM,Arial,sans-serif}
+#panel .energy-box{overflow-wrap:anywhere}
+#panel .energy-box p{color:#dce7ed}
+#panel .gas-paths button{transition:background-color .2s}
+#panel .gas-paths button:focus-visible{outline:3px solid #315942}
+#panel .gas-paths button:hover strong{color:var(--lime)}
+#panel .note-builder textarea{background:#fff}
+
+#panel .tick{min-height:44px}
+
+
+#panel[data-view="gas"]{width:min(660px,95vw)}
+#panel .dialog-top{gap:18px}
+#panel .close{flex-shrink:0}
+#panel .energy-box .costline{font-variant-numeric:tabular-nums}
+@media(min-width:1051px) and (max-width:1320px){
+ nav{gap:1.26vw}
+ .utilities{gap:7px}
+ .ask,.start{padding:0 13px;font-size:14px}
+ .wordmark img{width:15vw}
+}
+@media(max-width:1050px){
+ nav{display:none}
+ .chapters{gap:1.6vw}
+ .chapters button{gap:7px}
+ .chapters img{width:4.7vw}
+ .utilities{gap:8px}
+}
+@media(max-width:920px){
+ .chapters{width:calc(100% - 138px)}
+ .chapters img{display:none}
+ .chapters svg{display:block;width:18px}
+}
+@media(max-width:659px){
+ .start,.chapters svg{display:none}
+ .utilities{gap:4px}
+ .ask{font-size:13px}
+ .chapters{width:100%;gap:3vw}
+ .chapter-name{gap:4px}
+ .chapters button{font-size:14px;justify-content:center;min-height:48px}
+ .actions{gap:10px}
+ .caption[aria-label="Gas"] .primary{padding:0 15px}
+ .caption[aria-label="Gas"] .more{font-size:13px}
+ .caption[aria-label="Gas"] .more:not(#playback) span:first-child,
+ .caption[aria-label="Gas"] .play-label{display:none}
+ .caption[aria-label="Gas"] .more:not(#playback){text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--lime)}
+}
+@media(max-width:380px){
+ .ask{padding:0 8px;font-size:12px}
+ .caption[aria-label="Gas"] .primary{padding:0 12px;font-size:13px;gap:6px}
+ .caption[aria-label="Gas"] .more{font-size:12px}
+ .caption[aria-label="Gas"] .actions{gap:7px}
+ .caption[aria-label="Gas"] .primary svg{display:none}
+ .caption h2.jet-title,.caption h2.gas-title{font-size:min(11.5vw,7svh)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .caption .actions{margin-top:4px}
+ .caption h1.diesel-title,.caption h2.jet-title,.caption h2.gas-title,.caption[aria-label="Petrol for fleets"] h2{font-size:9.5svh;margin:5px 0}
+ .chapters button{min-height:44px}
+ .chapter-name small{display:none}
+ .caption{max-width:75%}
+ .caption p{line-height:1.22}
+ .caption[aria-label="Gas"] .more:not(#playback) span:first-child,.caption[aria-label="Gas"] .play-label{display:none}
+ .caption[aria-label="Gas"] .more{font-size:13px}
+}
+
+/* Service navigation */
+nav{gap:clamp(13px,1.4vw,29px)}
+.service-nav{position:relative}
+.service-trigger,.service-mobile summary{display:flex;align-items:center;gap:4px}
+.service-trigger svg,.service-mobile summary svg{width:14px;height:14px}
+.service-trigger[aria-expanded="true"]{color:var(--lime)}
+.service-trigger[aria-expanded="true"] svg,.service-mobile[open] summary svg{transform:rotate(180deg)}
+.service-nav .service-list{position:absolute;top:calc(100% + 8px);left:calc(-20px + var(--shift,0px));width:min(372px,calc(100vw - 32px));max-height:calc(100dvh - 115px);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 52px #00062059}
+.service-list{background:#081d36;border:1px solid #bbd5ff38;color:white;border-radius:18px;padding:5px 19px 7px}
+.service-list ul{list-style:none;margin:0;padding:0}
+.service-list li{margin:0}
+.service-list li+li{border-top:1px solid #ffffff24}
+.service-pending,.service-list button{display:flex;align-items:center;justify-content:space-between;column-gap:9px;min-height:48px;line-height:1.32;font-size:15px;font-weight:400;padding:10px 0}
+.service-badge{color:#e2ebf5;font-size:12px;line-height:1.3;padding:4px 9px;border:1px solid #abcceb55;border-radius:40px;white-space:nowrap}
+.service-list button{width:100%;font-weight:700;white-space:normal;color:var(--lime);text-align:left}
+.service-list button:hover{text-decoration:underline;text-underline-offset:4px}
+.service-list button svg{width:18px;height:18px}
+.service-caption{border-top:1px solid #ffffff35;padding:16px 0 0;color:#c8d8e7;text-transform:uppercase;letter-spacing:.11em;font:400 11px/1.4 var(--sc-font-mono)}
+#panel .service-list button:focus-visible,.service-list button:focus-visible{outline:2px solid var(--lime);outline-offset:-2px;border-radius:5px}
+.service-mobile{padding:0;margin:0}
+.service-mobile summary{min-height:53px;justify-content:space-between;list-style:none;font:inherit;padding:12px 0}
+.service-mobile summary::-webkit-details-marker{display:none}
+.service-mobile summary svg{width:19px;height:19px}
+.service-mobile .service-list{padding:3px 14px;margin:0 0 15px}
+.service-mobile .service-pending,.service-mobile .service-list button{font-size:15px;min-height:45px}
+.chapter-links{display:flex;flex-wrap:wrap;justify-content:space-around;background:var(--night);color:white;font-size:14px;border-radius:12px;padding:0 4px;margin:12px 0 20px}
+.chapter-links button{padding:0 5px}
+#panel .chapter-links button:focus-visible{color:var(--lime);outline:2px solid var(--lime);outline-offset:-2px}
+.gas-paths .gas-index{font:12px/1.25 DM,Arial,sans-serif;color:var(--lime);letter-spacing:.02em}
+@media(max-width:510px){
+ .gas-paths button{grid-template-columns:1fr;gap:3px}
+ .gas-paths button .gas-index,.gas-paths button span:last-child{grid-column:1;margin:0}
+}
+@media(max-width:385px){
+ .service-mobile .service-list{padding:3px 10px}
+ .service-mobile .service-pending,.service-mobile .service-list button{font-size:14px;column-gap:5px}
+ .service-mobile .service-badge{font-size:11px;padding:4px 6px}
+}
+@media(min-width:1051px){
+ body:has(.service-trigger[aria-expanded="true"])::after{content:"";position:fixed;inset:0;background:#020f254d;backdrop-filter:blur(4px);z-index:35;pointer-events:none}
+}
+@media(min-width:1051px) and (max-width:1160px){
+ nav{gap:11px}
+ .service-trigger{gap:2px}
+ .wordmark img{width:158px}
+ .utilities{gap:4px}
+ .ask,.start{padding:0 9px}
+ nav{gap:9px}
+}
+@media(min-width:1251px) and (max-width:1350px){
+ .utilities{gap:8px}
+ .ask,.start{padding:0 14px}
+ nav{gap:14px}
+}
+/* Keep dismissal and keyboard focus visible when an expanded list is taller than the phone. */
+#panel[data-view="menu"]{scroll-padding-top:64px}
+#panel[data-view="menu"] .dialog-top{position:sticky;top:0;z-index:1;padding:6px 0;background:var(--paper)}
+#panel[data-view="menu"] .dialog-inner{padding-top:10px}
+.service-list button svg,.service-badge{flex-shrink:0}
+.service-pending span:first-child,.service-list button{overflow-wrap:anywhere}
+#panel[data-view="menu"] .service-mobile summary{min-height:50px}
+#panel[data-view="menu"] .dialog-top{box-shadow:0 -12px 0 var(--paper)}
+#panel .service-mobile summary:focus-visible{outline-offset:-2px}
+@media(max-width:380px){.chapter-links{display:grid;grid-template-columns:1fr 1fr}}
+
+/* The cost-control opening retains the native story and the moving chapter controls. */
+.caption[aria-label="Diesel"] .actions{gap:clamp(12px,1.8vw,32px)}
+.enterprise-link,.diesel-links button{min-height:44px;font-weight:600}
+.enterprise-link{border-bottom:1px solid var(--lime);white-space:nowrap;font-size:clamp(14px,1.15vw,19px)}
+.diesel-links{display:flex;gap:20px;font-size:14px;margin-top:8px;color:#ebf2fe}
+.diesel-links button:hover,.enterprise-link:hover{color:var(--lime)}
+.caption[aria-label="Diesel"] .play-label{display:none}
+#panel[data-view="savings"]{width:min(975px,96vw)}
+.savings .grid,.savings .inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.savings .grid{grid-template-columns:1.2fr 1fr;gap:4%;align-items:start}
+.savings label{font-size:14px;display:block;font-weight:600;min-width:0}
+.savings label:first-child{grid-column:1/-1}
+.savings input{display:block;width:100%;min-width:0;font-size:17px;margin-top:6px;padding:12px;border:1px solid #778397;border-radius:8px;background:white;color:var(--night)}
+.savings input[aria-invalid=true]{border:2px solid #a42532}
+.savings aside{padding:clamp(18px,2.3vw,34px);background:#04122a;border-radius:16px;color:white;min-width:0;font-variant-numeric:tabular-nums}
+.savings aside p{color:#e1ebf5;margin:12px 0}
+.savings aside strong,.savings aside small,.savings #msg{color:#c1fe55;overflow-wrap:anywhere}
+.savings aside strong{font-size:clamp(27px,3vw,48px);letter-spacing:-.045em}
+.savings dl div{display:flex;justify-content:space-between;padding:12px 0;gap:6px;flex-wrap:wrap;border-top:1px solid #ffffff38}
+.savings dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.savings #hint,.savings .note,.savings #detail{font-size:14px;margin:15px 0 0}
+.savings .actions{margin-top:10px;flex-wrap:wrap;gap:14px}
+.savings button{min-height:44px;text-decoration:underline}
+@media(max-width:850px){.savings .grid{grid-template-columns:1fr;gap:15px}}
+@media(max-width:540px){.savings .inputs{grid-template-columns:1fr;gap:12px}}
+@media(max-width:700px),(max-height:500px){
+ .caption[aria-label="Diesel"] .actions{gap:10px}
+ .caption[aria-label="Diesel"] .primary{font-size:13px;padding:0 13px;gap:7px}
+ .caption[aria-label="Diesel"] .primary svg{display:none}
+ .caption[aria-label="Diesel"] .enterprise-link{font-size:13px}
+ .diesel-links{font-size:13px;margin-top:0}
+}
+@media(max-width:365px){
+ .caption[aria-label="Diesel"] .actions{gap:6px}
+ .caption[aria-label="Diesel"] .primary,.caption[aria-label="Diesel"] .enterprise-link{font-size:12px}
+ .caption[aria-label="Diesel"] .primary{padding:0 8px}
+}
+@media(max-height:520px) and (orientation:landscape){.diesel-links{display:none}.caption[aria-label="Diesel"] p{max-width:69vw;font-size:12px}}
+
+/* Keep the opening paragraph clear of the chapter controls as its lines reflow. */
+.caption[aria-label="Diesel"] p {text-wrap:balance}
+@media (orientation:landscape) and (min-height:551px) {
+  .caption[aria-label="Diesel"] p {max-width:min(31em,49vw)}
+}
+@media (max-height:740px) {
+  .caption[aria-label="Diesel"] :is(p,.enterprise-link,.diesel-links button) {
+    text-shadow:0 1px 3px #04122a,0 0 8px #04122ae6;
+  }
+}
+@media (orientation:portrait) and (max-height:680px) {
+  .caption[aria-label="Diesel"] .diesel-links {position:relative;isolation:isolate}
+  .caption[aria-label="Diesel"] .diesel-links::before {
+    content:"";position:absolute;inset:-24px -6vw -16px;z-index:-1;pointer-events:none;
+    background:linear-gradient(transparent,#04122aa6 52%,transparent);
+  }
 }

@@ -32,3 +32,27 @@ Track answer correctness, escalation, reopens and latency without raw prompt log
 ## Future diesel and fleet examples
 
 Use DX01–08 and FX01–11 only within their approved simulation. A facilities manager asking for five branches gets an explicit coverage count, dated meter sources, exceptions and a possible refill review date. The assistant must withhold estimates for incomplete sites. A fleet manager asking whether a driver took cash gets available evidence, missing records and a private review option. Do not accuse a driver, change a limit, order fuel or create a financial entry from an answer.
+
+## M6 · Local policy
+
+See [the rehearsal](M6.md) and [EN04](ENTERPRISE.md). Explain only the records that the current role can read through the corresponding form. Keep the Abuja gas study outside discovery and support tools. Treat all AKK site access as unverified. Do not introduce contacts or quote planned products. An account summary cannot certify a payment, change an invoice or establish fault.
+
+This simulation stores canonical question summaries, typed plan fields, timestamps and permitted record links in PostgreSQL. Rebuild answers on read. Never store raw chat prompts in the transcript. Support has its own reviewed summary and approved evidence references. On role or grant revision the previous history is inaccessible. Keep demo data local and fictional. No automatic deletion or production retention policy has been activated. Approve retention, erasure procedures, service hours, qualified staff and provider data handling before launch.
+
+## Project 1.7 · Scope and controls
+
+If asked about AKK availability, explain that access is unverified for each site. Do not introduce or contact suppliers. Limit comparisons to authorised records and flag missing meter readings, fuel inputs and omitted costs. Do not disclose underlying demand, prices or hidden contacts. Drafts never change payments, roles or case status.
+
+## Gas examples · GS17–28
+
+Offer a matching form for each question. “Can I compare bulk LPG suppliers?” opens the private-first buyer example. “How can I reach new gas buyers?” opens the supplier review. “Can I manage several gas plants?” opens the branch view. In a later application, cite allowed source records with units, locations, freshness and uncertainty. Never reveal a rival bid, disclose a lead or turn a recurring suggestion into an invitation, approval or order.
+
+## Public Gas questions · v1.9.1
+
+The public Ask Litrava prompt list links to fictional offer, invitation, verification, stock, cost, delivery, research and payment examples. All responses are local. The link to Compare Energy Costs is an illustration for equal output. No prompt contacts anyone or approves a transaction. The authenticated M6 assistant retains its existing permission checks and contract.
+
+## Cost enquiries
+
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+
+Never count estimates or flags as realised benefits. Recheck current plan and scoped evidence before any future premium answer.

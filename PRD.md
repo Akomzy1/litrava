@@ -1,67 +1,68 @@
-# LitravaEnergies | Product requirements v0.17.1
+# LitravaEnergies | Product requirements v0.22
 
-14 December 2026 · Expanded Lagos State diesel and PMS fleet services, retaining the aviation roadmap. All 48 sections retained from the original project baseline. Tables and linked public sources are retained. One private background link is omitted. The last three sections govern activation. No live service has clearance in this package.
+21 December 2026 · Project 2.0 · 48 sections and 306 requirements. Proposed Lagos State prepaid diesel pilot and parallel Abuja research. All transactions are fictional. Sections 46–48 govern activation. Historical regulatory notes require fresh review before use.
 
-LitravaEnergies connects businesses and households with independent fuel suppliers. Buyers contract directly with suppliers. We provide matching, procurement and reporting software.
+LitravaEnergies connects businesses and households with independent fuel suppliers. Buyers can keep trusted suppliers and negotiated terms or discover new suppliers through LitravaEnergies. Only show alternatives with buyer permission and where agreements allow. Buyers contract directly with suppliers. We provide matching, procurement and reporting software.
 
 ## 1. Business strategy and product portfolio
 
-No physical supply or fleet, at any stage. We never buy, own, resell, store, transport, dispense or deliver fuel. We do not own, lease, hire or operate a fleet, employ delivery drivers or subcontract deliveries. Suppliers arrange and perform delivery themselves or through carriers they engage.
-
-### Seven service divisions
-
-Position LitravaEnergies as an AI-powered energy procurement, management and intelligence platform. Use [the service catalogue](docs/SERVICES.md) for scope and commercial tests. Ask LitravaEnergies is the shared assistant across the divisions. Keep each feature subject to its own permissions and rollout.
-
-| Business line | Customer need | Rollout |
-| --- | --- | --- |
-| LitravaEnergies Market | Find eligible suppliers, compare full costs, order privately and repeat purchases. | Diesel pilot |
-| LitravaEnergies Contracts | Invite existing partners, preserve terms and manage agreement changes and renewals. | Diesel pilot |
-| LitravaEnergies Fleet | Manage customer vehicles, petrol purchases, driver records, budgets and exceptions. | After diesel, existing cards first |
-| LitravaEnergies Aviation | Manage Jet A-1 costs, private purchasing and airport accounts. | Research only |
-| LitravaEnergies Verify | Check quantity, delivery evidence, quality concerns and transaction discrepancies. | Diesel evidence first |
-| LitravaEnergies Pay | Reconcile direct payments. Explore partner vouchers and bank-issued fuel cards later. | Records first |
-| LitravaEnergies Insights | Analyse prices, multi-site fuel spend, generator costs and forecasts. | Reporting first, advanced tools deferred |
-
-LitravaEnergies Finance and Credit remain partner-led service options under §12. Track existing payment terms independently of any financing decision. Explore additional energy products only under §21.
-
-### Operating model
-
-Pilot pending regulatory review. Use simulated orders until sections 46–48 are satisfied. Target prepaid diesel across Lagos State with eligibility checked per delivery site. Phase 1 targets Lagos State, Nigeria. Phase 2 covers Abuja and Port Harcourt. Phase 3 covers other commercially viable Nigerian cities. Each market requires independent local validation. No phase grants permission to trade.
-
-Payments. Buyers pay suppliers directly at launch. We bill for platform services only. We do not hold customer funds, lend, guarantee invoices or cover defaults.
-
-Progressive Web App. See sections 15–16 for installation and 27–30 for Ask LitravaEnergies.
-
-Fleet software. Sections 31–45 cover petrol and the required Bring Your Own Fuel Card feature.
-
-Background research and competitor comparison    Nigeria diesel marketplace brief (private background file omitted)
+Software only. Independent suppliers handle physical supply. Buyers retain their suppliers and control discovery.
 
 ## 2. Revenue model and release priorities
 
-Prioritise subscriptions for procurement and reporting software. Assess the supplier matching fee separately. Both need clearance under sections 46–47. Fuel and freight revenue belongs to independent providers. We earn no resale margin or haulage fee.
+See the [participation policy](docs/COMMERCIAL_MODEL.md).
 
-### What customers would pay for
+LEBM01   Zero supplier charges and no accrual in all paths.
 
-| Revenue source | Value and proposed payer | Commercial test |
-| --- | --- | --- |
-| Order fee | Charge suppliers only for accepted litres on orders sourced through the marketplace. Show the fee before bidding. | Proposed ₦10/L. Keep billing off until separately cleared. |
-| LitravaEnergies Contracts | Offer advanced renewal tracking, portfolio reporting and collections to suppliers and buyers. Keep basic agreement controls free. | Test paid subscriptions. Measure renewals and service costs. |
-| LitravaEnergies Business | Businesses and estates pay for multi-site approvals, consolidated statements and spend reports. | Compare willingness to pay per site and per organisation. |
-| Finance referral | A partner may pay a disclosed referral fee for eligible, completed transactions. | Only after legal and contract review. Exclude from pilot forecasts. |
+LEBM02   Free basic buyer and mutual invites retain existing rights.
 
-### Why an existing relationship belongs on LitravaEnergies
+LEBM03   Separate buyer subscription and optional services from fuel.
 
-Invitations and basic account management are free. In the pilot, a buyer and supplier who confirm a pre-existing relationship can trade without a per-litre matching fee. Test subscriptions for advanced reporting and collections. A competing bid alone never creates a charge. See section 7 for fee attribution.
+LEBM04   Organisation limits and server-side entitlements in simulation.
 
-### Release sequence
+LEBM05   Legacy jobs fail closed and historical postings preserved.
 
-P0, required for pilot. Build the PWA, drafts, alerts, invitations, agreements, three purchase modes, Ask LitravaEnergies, forms, supplier suggestions, approvals, supplier status updates, evidence, support, disputes, reports and payment tracking. Enable only cleared features.
+LEBM06   Commercial reporting excludes fuel services and trial amounts from MRR.
 
-P1, controlled trials. Test paid plans, LitravaEnergies Insights and a supplier’s shared delivery window. Trial supplier terms separately under section 12. LitravaEnergies Pay tracks receipts, LitravaEnergies Credit tracks supplier terms and LitravaEnergies Business is the multi-site plan.
+LEWEB01   Cost-control hero and supplier FAQ with availability preserved.
 
-Expansion. Test a per-vehicle Fleet subscription (sections 43–45). No matching fee applies to imported purchases. Exclude expansion income from the diesel pilot.
+LEWEB02   Private scenario estimate and break-even including all costs.
 
-Later releases. Assess sensors, voice input and refill forecasts separately. Sections 31–37 govern station access, vouchers and cards. The platform never operates vehicles or buys fuel.
+LEWEB03   Keyboard and responsive access without public price claims.
+
+LEPW01   Public shell update and opted-in safe drafts with purge.
+
+LEPW02   Recheck reconnect and single effect after lost response.
+
+LEPW03   Installation accessibility and opt-in simulated fallback.
+
+LEEN01   Multi-site grants budgets and separated approvals.
+
+LEEN02   Two-way invitations and private versioned terms.
+
+LEEN03   Imported records without marketplace purchase or supplier account.
+
+LEEN04   Reconcile accepted receipts invoices credits and payments.
+
+LEEN05   Cases statements ageing and signed close with reversals.
+
+LEEN06   Scoped AI explanations with sources and equivalent forms.
+
+LESV01   Frozen comparable baseline and coverage disclosures.
+
+LESV02   Independent signoff no overlap and linked reversals.
+
+LESV03   Net costs counted once with negative and incomplete states.
+
+LEEN07   Tank generator maintenance and consumption variance.
+
+LEEN08   Existing card data mileage review and independent evidence.
+
+LEEN09   Board pack and multi-site trends with data quality.
+
+LEEN10   Scoped ERP and sensor integration with idempotent imports.
+
+LEEN11   Contracted group permissions SSO and account support.
 
 ## 3. Who can request and approve diesel?
 
@@ -125,6 +126,28 @@ I07   Existing agreements. Ask whether the parties already trade under agreed te
 
 I08   Historical balances. A supplier can save private invoices before inviting a buyer. Share only selected items after acceptance and identity checks. The buyer may confirm or dispute each item. Accepting an invitation never acknowledges a debt.
 
+### Private trading network
+
+PN01   Reciprocal entry. Invite a supplier or buyer. Preserve sender, identity proof, sites, purpose, direction and each party’s decision. No supplier can grant its own access.
+
+PN02   Private by default. Require both parties’ consent by site. Block unsolicited listing, contact reuse, marketing, model training and cross-selling.
+
+PN03   Concurrent invitations. Resolve crossing requests to one verified pair. Retain both sources. Reject mismatched contacts, prior tokens and replay without exposing membership.
+
+PN04   Relationship origin. Record introduction separately from inviter. A later link cannot reset marketplace attribution. Refer conflicts for human decision without pricing effects.
+
+PN05   Buyer choice. Default to My Supplier for eligible pairs. Only buyers may explicitly change audience. Enforce exclusivity, including after silence.
+
+PN06   Negotiated terms. Version price formulas, effective dates, minimums, penalties, rebates, renewal, deposits, credit limits and 15/30/45/60/90-day or custom due rules. Unsupported terms stay records only.
+
+PN07   Management only. Outside transactions begin private. Require deliberate sharing and confirmation. No retroactive approval, order, fee, credit, payment or automated reminders.
+
+PN08   Free participation. Keep core statements, corrections, disputes and authorised exports accessible across plan changes.
+
+PN09   Disconnect safely. Revoke new sharing and active links. Retain narrowly scoped prior cases for authorised users. Require new consent on reconnection.
+
+PN10   Bulk invitations. Preview 200 accounts. Exclude duplicate, suppressed, invalid and connected rows. Confirm individual local messages once with separate outcomes.
+
 ## 5. LitravaEnergies Contracts and private trading agreements
 
 A buyer and supplier can keep their existing agreement. LitravaEnergies checks whether it can support the proposed order. Accepting an invitation or platform update does not rewrite their agreement, acknowledge a debt or release either party from an existing obligation.
@@ -135,7 +158,7 @@ Contracting parties. Show the buyer and independent seller on every quote, appro
 
 | Terms | How LitravaEnergies applies them |
 | --- | --- |
-| Platform rules | Require identity and supplier checks, safety and quality controls, data permissions and disclosed platform fees. Private terms cannot remove these conditions for using LitravaEnergies. |
+| Platform rules | Require identity and supplier checks, safety and quality controls, data permissions and buyer software access rules. Private terms cannot remove these conditions for using LitravaEnergies. |
 | Private agreement | Apply the confirmed price or formula, volumes, schedule, site restrictions, exclusivity, payment rules and dispute process to eligible orders within its scope. Preserve the original document and amendments. |
 | Standard terms | Use the standard purchase terms only when selected and compatible with existing commitments. New marketplace matches may agree specific terms before award. |
 | Financing terms | Keep any future lender agreement separate. Capture total cost, responsible parties, dates and approval. Never infer funding or a guarantee from an existing credit line. |
@@ -189,11 +212,11 @@ M02   Protect private requests. If the chosen supplier is ineligible, declines o
 
 M03   Compare fairly. Benchmark against the usual supplier only when requested. Use equivalent litres, site, delivery window and payment terms. Show differences separately when terms vary. Display on-time and in-full counts for the buyer’s own completed bookings with each supplier. Show “No history” when appropriate.
 
-### Which orders qualify once the fee is cleared?
+### Provenance and free participation
 
-M04   Record the relationship. A confirmed existing pair pays no matching fee in any mode. For matches made here, the fee can apply to repeat orders only when cleared and disclosed before bidding. Saving a favourite does not change the origin. Refer disputes to operations. Section 47 governs billing.
+M04   Record the relationship. Keep original attribution and independent conflict review across relinks, new and repeat orders. Provenance never changes pricing or ranking.
 
-M05   Test an award. With fee approval, a new marketplace match at ₦10/L earns ₦6,000 for 600 accepted litres. The usual supplier and losing bidder owe ₦0. If orders are cleared but the fee is pending, all three owe ₦0. Never backdate a fee.
+M05   Test an award. A new 600 L marketplace award, a private repeat order, a losing offer and a hybrid purchase each produce zero supplier liability. Even a historical approval creates no bill or accrual.
 
 ## 8. LitravaEnergies Market and supplier selection
 
@@ -217,7 +240,7 @@ Q01   Compare totals. Multiply litres by unit price, then add delivery and any a
 | B | 1,270 | ₦4,000 | ₦766,000 | 1 pm | Recommended |
 | C | 1,240 | ₦5,000 | ₦749,000 | 5 pm | Late. Exclude |
 
-Expected result    B saves ₦5,000 compared with A. C may appear as a late alternative only if the buyer can see why it is unavailable. Changing the deadline requires a new request version.
+Expected result    B quotes ₦5,000 less than A. This comparison alone establishes no realised saving. C may appear as a late alternative only if the buyer can see why it is unavailable. Changing the deadline requires a new request version.
 
 Q02   Rank eligible quotes. Reject expired, incomplete, over-budget or late offers. Sort by total, then on-time and in-full rate if both have at least ten resolved orders. Otherwise use earlier arrival, then submission time. Show history counts. Commission never affects rank.
 
@@ -251,7 +274,7 @@ O03   Replacement. Verify substitution rights and buyer consent before inviting 
 
 ## 10. LitravaEnergies Verify, delivery evidence and disputes
 
-Suppliers invoice buyers and receive payment directly under the terms shown before approval. LitravaEnergies records confirmations and separately invoices the supplier for its service fee. It does not hold customer funds or guarantee a refund.
+Independent suppliers invoice and receive payment directly under agreed terms. Buyer software stays separate. LitravaEnergies holds no funds and guarantees no refund.
 
 ### Payment records
 
@@ -264,15 +287,15 @@ P02   Reconcile payment. Store invoice due date, buyer-reported transfer, suppli
 | Case | Required evidence | System response |
 | --- | --- | --- |
 | Full delivery | Order ID, time, meter ticket, reported litres and named recipient’s authenticated acceptance. | Generate the receipt with agreed price and accepted litres. Retain the supplier invoice separately. |
-| Short delivery | For a 600 L order, the recipient records 570 L and attaches evidence. | Show a 30 L difference. Freeze the fee. Record any supplier top-up or revised invoice agreed by both parties. |
+| Short delivery | For a 600 L order, the recipient records 570 L and attaches evidence. | Show a 30 L difference. No commission applies. Record any supplier top-up or revised invoice agreed by both parties. |
 | Quality complaint | Record the complaint, supplier source reference and supporting documents. | Refer testing to an independent qualified provider. A photo or location cannot prove fuel quality. |
-| No confirmation | Evidence exists but the recipient has not responded. | Send a reminder and flag for staff review. Do not infer acceptance or issue the fee. |
+| No confirmation | Evidence exists but the recipient has not responded. | Send a reminder and flag for staff review. Do not infer acceptance or create a charge. |
 
-### Case ownership and fee rules
+### Case ownership and supplier protection
 
-D01   Resolve a case. Assign an owner, log both accounts and document the remedy, amounts, evidence and acknowledgements. Allow escalation if either party disagrees. A later complaint reopens review and flags any existing fee for adjustment.
+D01   Resolve a case. Assign an owner, log both accounts and document the remedy, amounts, evidence and acknowledgements. Allow escalation if either party disagrees. A later complaint reopens review without changing platform charges.
 
-D02   Bill once. Check sections 7 and 47 before billing. Use accepted litres and the fee agreed at award. At ₦10/L, a qualifying 570 L order earns ₦5,700. No matching fee applies to cancellations, external invoices or existing pairs. Track collections and credits separately.
+D02   Block supplier billing. For 570 L accepted of 600 L, dispute the 30 L. Preserve the supplier invoice and agreed credit. Replays, dispute closure and legacy jobs never post a commission, payable, deferred charge, payment link or zero-value document.
 
 D03   Notify both parties. Record booking, dispatch, dispute and closure alerts in the app. Follow the push, SMS and email rules in section 16. Require sign-in to view details. Exclude sensitive data from external messages.
 
@@ -303,6 +326,32 @@ F04   Follow up. For eligible, confirmed invoices, respect agreed notice dates a
 ### Private accounts and payment history
 
 Keep imported transactions separate from platform orders. Check for overlapping records before attaching an invoice. A second upload must never double the outstanding balance. Allow export only for the requesting user’s authorised accounts and sites.
+
+### Audit and reconciliation
+
+AU01   Purchase authority. Bind PO revision, cost centre, site, amount, currency, charges and approvals. Material changes invalidate authority. Flag missing approvals on imports.
+
+AU02   Independent receipt. Separate supplier tickets from independent site counts. Retain each drop, unit, actor, time, accepted and rejected quantity and proof.
+
+AU03   Four-way reconciliation. Compare approved PO, accepted receipts, invoices and confirmed allocations. Show pricing, volume, fees, taxes and evidence gaps separately.
+
+AU04   Split and partial events. Handle multiple drops, bills and payments without double use. Prepayments stay advances until allocated. Record excess separately.
+
+AU05   Case ownership. Assign affected lines, owner, amount, evidence, due date and escalation. Pause reminders on disputed amounts only.
+
+AU06   Adjustments. Link credit notes, refunds and reversals to original events. Prevent duplicate relief, retain history and require approval.
+
+AU07   Bilateral statements. Show opening, bills, confirmed allocations, adjustments, age and balances. Confirm the same digest on both sides or flag a difference.
+
+AU08   Evidence pack. Export permission-filtered IDs, timestamps, revisions, source hashes, decisions and missing evidence. Audit access.
+
+AU09   Period control. Require independent close approval. Carry disputes only with documented permission, owner and due date. Reopening creates a signed successor.
+
+AU10   Stock and usage. Separate commercial discrepancies from physical stock and generator consumption. Track transfers, readings, output and uncertainty.
+
+AU11   Audit room. Limit read-only access by entity, site, period, expiry and document. Revoke active links. Disable exports by default.
+
+AU12   Outcome measures. Distinguish amounts questioned, validated, avoided, applied as credits and returned as cash. Count each economic remedy once.
 
 ## 12. LitravaEnergies Credit and LitravaEnergies Finance
 
@@ -340,7 +389,7 @@ Assistant   “Do you mean 3 pm WAT tomorrow at your Lekki hotel? Should I ask o
 
 If hybrid bids are allowed and requested, confirm date, site, litres, recipients and terms before sending. Use the example in section 8.
 
-Assistant   “B offers 600 L for ₦766,000 delivered by 1 pm. That saves ₦5,000 against A. C costs less but arrives after 3 pm. Would you like to review B for approval?”
+Assistant   “B offers 600 L for ₦766,000 delivered by 1 pm. That is ₦5,000 below A’s quote. Finance has not confirmed a saving. C costs less but arrives after 3 pm. Would you like to review B for approval?”
 
 ### Tests for release
 
@@ -369,8 +418,8 @@ Launch with diesel only. Check product, permissions, contracts, prices and expir
 | --- | --- |
 | Access and sites | Organisation, member, role, site, location, contact consent and zone status. Check access on the server for every request, download and export. |
 | Supplier register | Business identity, verified payee, evidence, permit dates, service zones, order limits and decision history. Restrict access to verification documents. |
-| Trading records | Store link status, consent, contract version, sites, origin, mode, recipients, private bids, approval and fee version. Record amounts in kobo, times in UTC. Display WAT. |
-| Order ledger | Seller, booking, carrier if applicable, supplier dispatch, accepted volume, evidence, complaint and fee. Use unique identifiers to prevent duplicate awards. |
+| Trading records | Store link status, consent, contract version, sites, origin, mode, recipients, private bids, approval and commercial terms version. Record amounts in kobo, times in UTC. Display WAT. |
+| Order ledger | Seller, booking, carrier if applicable, supplier dispatch, accepted volume, evidence, complaint and remedy. Use unique identifiers to prevent duplicate awards. |
 | Finance records | Invoice source and verification status, due date, credit notes, receipt allocations, disputed amount, permissions, contact history and audit IDs. |
 | Audit history | Record actor, time, previous and new state, reason and request ID. Append corrections. Redact phone numbers, exact addresses and bank details before analytics or model calls. |
 
@@ -387,6 +436,28 @@ T04   Operations. Queue expired credentials, missed milestones, open requests, d
 T05   AI regression. Run 50 labelled pilot requests including ambiguous dates, units and hostile notes. Target at least 95% exact extraction on unambiguous cases and zero unauthorised actions or invented quotes. Disable chat if critical tests fail.
 
 T06   Platform role. In the app, API and chat, reject platform sales, fuel invoices in our name and dispatch by platform staff. Only the booked supplier can assign its driver. Apply section 47 to all channels.
+
+### Enterprise controls
+
+EN01   Scope. Model entity, region, site, asset and cost centre. Apply grants to records, exports, background work, AI and caches.
+
+EN02   Separation of duties. Apply budgets atomically. Block self-approval, split-order evasion, expired delegation and unauthorised overrides.
+
+EN03   Sourcing controls. Enforce sealed deadlines, approved opening, conflict declarations and documented exceptions. Never share competing bids.
+
+EN04   Assisted review. Cite permitted evidence and state gaps. Draft only. Never alter a balance, approve, accuse, pay or send.
+
+EN05   Audit integrity. Append attributable events with UTC time, WAT display, request IDs, source, roles and revision links. Test restore and tamper detection.
+
+EN06   Portfolio console. Limit roll-ups to granted sites. Suppliers see their own customers only. Prevent inference from totals.
+
+EN07   Identity and lifecycle. Test sign-on, MFA, delegated limits, revocation, retention, holds, limited support access and offboarding.
+
+EN08   Integration controls. Stage imports and journal previews by external key. Reconcile totals and quarantine conflicts. No external writes.
+
+EN09   Service readiness. Agree service and recovery targets before testing peak loads, outages, isolation and restoration.
+
+EN10   Historical trial. Rehearse a 90-day sample with synthetic data. Require approvals, baseline and control totals before a customer trial.
 
 ## 15. Progressive Web App design and installation
 
@@ -442,226 +513,169 @@ Test Android Chrome and iPhone Safari in browser and installed modes, plus deskt
 
 ## 17. How to judge the pilot
 
-Track draft recovery, failed alerts and records-only agreements by role and device. Require zero unauthorised overrides or invitations. Section 30 adds chat metrics.
-
-### Weekly scorecard
-
-| Measure | Definition | Pilot target |
-| --- | --- | --- |
-| Account usage | Suppliers reconciling receipts or reviewing balances for existing accounts outside matching in three of the last four weeks. | ≥ 2 of 3 |
-| Paid adoption | Distinct customers who paid for an account plan. Exclude order fees. | ≥ 1 paid trial |
-| Quote coverage | Share of open and hybrid requests receiving two eligible bids within 15 minutes. Include unanswered requests. Exclude My Supplier. | ≥ 80% |
-| Supplier delivery performance | Orders accepted in full within the original window divided by bookings due. Count post-booking cancellations and unresolved orders as misses. | ≥ 95% |
-| Repeat sites | Share of sites reordering within 14 days of their expected refill date. Include only sites observed through that deadline. | ≥ 50% |
-| Buyer savings | Median of (usual quote minus final bill) divided by usual quote. Match date, volume, terms, window and site. Exclude missing comparisons and report their count. | ≥ 20 matched pairs |
-| Contribution | Collected fees and subscriptions less support, messaging, payment, verification, claims and subsidy costs. Include failed jobs. Report each business line separately. | Positive overall and per segment |
-
-### Revenue and recovery
-
-Illustrative economics. With fee clearance, 500 accepted litres at ₦10/L yield ₦5,000. Less ₦1,500 in variable costs, contribution is ₦3,500. Without that fee, the same cost requires ₦1,500 of subscription revenue to break even. Report simulated results separately.
-
-Track subscription renewals and revenue separately from order fees. Show overdue value by age and the share of confirmed invoices paid by the due date. Separate existing accounts from prepaid orders. Never count customer invoice amounts as LitravaEnergies revenue.
-
-### Measurement rules
-
-Track invitations sent, accepted, verified and converted to orders by invitation direction. Count direct reorders and hybrid awards by supplier origin. Report overdue balances separately. Show sample sizes and label empty cohorts as insufficient data.
+Public requirement index. Internal planning and research omitted.
 
 ## 18. Rollout and decisions before launch
 
-The 90 days are a planning window. Begin with interviews and fictional orders. Sections 46–48 govern all live activity. If a decision is pending, continue simulations and move the affected dates. Simulated orders never count towards pilot targets.
-
-### Proposed launch sequence
-
-| Timing | Work | Exit condition |
-| --- | --- | --- |
-| Days 1–15 | Interview 20 buyers and eight suppliers. Review redacted invoices, late payments and collection workflows. | Seek ten interested repeat buyers and three qualified suppliers across Lagos State. Document actual coverage for each proposed zone. |
-| Days 16–30 | Build P0. Rehearse contract conflicts, first orders, chat, disputes and staff handoffs. | Pass sections 5–6, 13–16, 27–30 and 47 tests. Check privacy, sites and approvals. |
-| Days 31–60 | Once cleared, track 30 orders. Test reorders, hybrid bids and a paid plan only within scope. | Complete an order from each invitation direction. Reconcile payments or assign open cases. |
-| Days 61–90 | Reach 50 bookings. Test a supplier’s shared window. Review paid usage and ask about renewal. | Review the scorecard by segment and decide whether to expand, revise or pause. |
-
-### Decisions and proposed owners
-
-Founder and counsel. Seek written classification from the Nigerian Midstream and Downstream Petroleum Regulatory Authority (NMDPRA). Use section 48. Review contract execution, conflicts, privacy, retention, complaints and permits before activation.
-
-Operations lead. Assess each proposed Lagos State service zone, support hours, escalation contacts, entry criteria for household sites and service windows. Check supplier credentials, insurance and delivery procedures. Verify that suppliers control transport and handle physical remedies. Agree on incident and refund handling in writing.
-
-Commercial lead. Test disclosed subscriptions first. Keep the proposed ₦10/L fee off until separately cleared. Publish charges, billing cycles and cancellation rules before acceptance.
-
-Product lead. Pilot the PWA with push, SMS and email. Review device failures weekly. Confirm eligibility before integrating WhatsApp ordering. Repeat local checks and recruit three suppliers and ten buyers before opening each new city.
-
-Expansion decision. Require both invitation flows, section 17 targets and resolution of material issues. Review aviation research at day 90. Prioritise the fleet trial before live aviation trading. Credit requires section 12 approval.
-
-Pre-launch references     [Petroleum Industry Act, section 174](<https://pia.gov.ng/wp-content/uploads/2022/08/PIA-2021_compressed-1.pdf#page=128>)       [NMDPRA](<https://www.nmdpra.gov.ng/>)       [WhatsApp Business policy](<https://whatsappbusiness.com/policy/>)
+Public requirement index. Internal planning and research omitted.
 
 ## 19. LitravaEnergies Aviation — Jet A-1 procurement and financial management
 
-**Aviation fuel. Intelligently managed.** Begin with reconciliation and operator reporting. Expand to private procurement and, subject to separate decisions, multi-airport accounts and partner finance. See [Aviation service plan](docs/AVIATION.md).
-
-During the diesel pilot, test invoice review with a charter operator at one Lagos airport. Track each query through supplier response and any applied credit. Keep Jet A-1 contracting, bidding, orders, dispatch and credit disabled. See sections 22–26 for research and tests.
-
-### Why test the idea in Lagos?
-
-NMDPRA reported national aviation fuel consumption of 3.0 million litres per day in September 2026, measured by domestic truck-out. That figure covers Nigeria and cannot establish LitravaEnergies’s addressable demand. Ardova reports aviation operations in Lagos, Abuja and Port Harcourt. Treat it as a potential interview candidate only.
-
-Market evidence     [NMDPRA September 2026, p. 9](<https://alps.blob.core.windows.net/nmdprawebsite/Statistics/Upload-0a18c214-cb11-487f-9753-f7798dbaa1d1.pdf#page=9>)       [Ardova company profile](<https://www.ardovaplc.com/about/>)
-
-### Proposed test for a paid subscription
-
-| Stage | Work and decision criteria |
-| --- | --- |
-| Discovery | Interview three operators and two existing aviation suppliers. Ask who checks contract pricing, airport charges, taxes and payment dates. Use fictional or authorised, redacted records. |
-| Offline trial | Compare 20 historical invoices with contract versions and supplier delivery records. Flag duplicate charges, currency, unit and rate differences. Route all exceptions to a person. Compare review time against the current process. |
-| Go or pause | Use the criteria in section 26, including 25% faster median review and a written price commitment. A successful study allows commercial review only. |
-
-### Requirements before any live service
-
-Nigeria’s Civil Aviation Regulations, Part 18, cover aviation fuel suppliers and other aviation-related services. Obtain a written classification of the proposed platform role from the Nigeria Civil Aviation Authority (NCAA). Confirm petroleum and airport requirements with NMDPRA and the Federal Airports Authority of Nigeria (FAAN) or relevant airport operator.
-
-Check each partner’s credentials, airport permissions, insurance and quality approvals. Maintain separate product access and supplier records. Reject diesel credentials as proof of aviation eligibility. Leave physical supply, quality release and aircraft refuelling with authorised operators. Require a separate launch decision for each airport.
-
-Test for separation. Reject Jet A-1 requests through diesel forms, chat and APIs. Send no invitations, create no bookings and never substitute diesel.
-
-Regulatory references     [NCAA Part 18, §18.12 and implementing standards](<https://ncaa.gov.ng/media/kpjldhy3/nigcars-part-18-air-transport-economics.pdf#page=38>)       [NCAA supplier guidelines](<https://ncaa.gov.ng/services/general/guidelines-and-requirements-for-registration-of-aviation-fuel-suppliers/>)
+Public requirement index. Internal planning and research omitted.
 
 ## 20. Aviation marketplace and financing requirements
 
-Start with charter finance teams. Compare their workflow with regional airlines and later interview private jet, helicopter and corporate flight operators. Sections 24–25 extend these tests. The study gives no permission to arrange fuel supply.
+Public requirement index. Internal planning and research omitted.
 
-### Stage 1 output for an operator
+AV01   Review a statement.
 
-AV01   Review a statement. Show each contract rate, invoiced rate, recorded quantity, airport fee, tax, currency and due date beside its source. Compare authorised prices and total spend by airport. A reviewer confirms or dismisses each discrepancy and records a reason.
+AV16   Digital fuel tickets.
 
-Example. If an invoice shows 10,000 L and the delivery record shows 9,800 L, flag the 200 L difference. Link both records and request review. Do not change the payable balance. Time the same review tasks with and without LitravaEnergies and report the median time per invoice.
+AV17   Flight cost reporting.
 
-### Stage 1 reporting candidates after the initial 20-invoice test
+AV18   Anomaly review.
 
-AV16   Digital fuel tickets. Preserve original ticket references and revisions. Link several tickets to an uplift or invoice, prevent duplicate counts across card and supplier records and route conflicts to a reviewer.
+AV19   Contract renewal reminders.
 
-AV17   Flight cost reporting. Assign supported charges to the correct flight, aircraft, route and airport. Show fuel cost, additional charges and unsupported amounts separately. Keep unresolved allocations visible. Do not infer consumption from litres purchased.
+AV20   Accounting exports.
 
-AV18   Anomaly review. Flag duplicate and unusual charges with their source records, reason, owner and review outcome. Require human confirmation before changing any balance or sharing evidence.
+AV02   Access.
 
-AV19   Contract renewal reminders. Show the current contract version, expiry, notice date and responsible reviewer. Flag approaching deadlines locally. Do not renew, solicit alternatives or change commercial terms automatically.
+AV03   Quotes.
 
-AV20   Accounting exports. Export reviewer-approved line items, credits and unresolved differences with stable IDs. Reconcile totals and prevent duplicate posting. Start with spreadsheets. Direct accounting connectors need separate partner testing and permission.
+AV04   Award.
 
-### Stage 2 — Private Jet A-1 marketplace
+AV05   Review.
 
-| Requirement | Acceptance test |
-| --- | --- |
-| AV02   Access | After section 19 clearance, operations activates one airport for named organisations. Check product, airport, partner documents and expiry at invitation and award. Deny access if any check fails. |
-| AV03   Quotes | An authorised buyer chooses approved suppliers. Respect exclusivity. Show quantity, units, airport, service window, currency, fees, taxes, expiry and payment terms. Hide each offer from competing suppliers. |
-| AV04   Award | If a permission expires after a quote arrives, block award and notify operations. Otherwise require buyer approval and supplier confirmation. The authorised supplier handles all physical operations. |
-| AV05   Review | Match supplier records and invoices to the agreed version. Send discrepancies to a reviewer. Test one private order through reconciliation before considering a second airport. |
+AV21   Aircraft budgets and approvals.
 
-AV21   Aircraft budgets and approvals. Allow budgets by aircraft and department. Show actual and committed amounts without double counting. Route above-limit requests for approval and invalidate the approval if the terms change.
+AV22   Fuel availability enquiries.
 
-AV22   Fuel availability enquiries. Capture airport, service window, volume and unit. Record the eligible supplier response, time and expiry. Distinguish unknown, unavailable, expired and confirmed availability. Confirmation alone never creates a booking.
+AV23   Private price intelligence.
 
-AV23   Private price intelligence. Compare dated rates and all-in costs using only permitted data. Keep source, units, tax treatment, currency and time visible. Suppress non-comparable offers and never disclose another customer’s rates.
+AV24   AI procurement assistance.
 
-AV24   AI procurement assistance. Explain which approved suppliers can meet an operator’s airport, timing, quantity, contract and payment constraints. Ask for missing details, cite sources and prepare a draft. Never invite, select, book or pay automatically.
+AV25   Multi-airport reporting.
 
-### Stage 3 — Partner finance and multi-airport accounts
+AV06   Finance.
 
-AV25   Multi-airport reporting. Consolidate authorised sites by operator with per-airport drill-downs. Preserve separate creditors, currencies, credit limits and outstanding obligations. Removing an airport permission must also restrict its exports.
-
-AV06   Finance. After a successful stage 2 review, apply section 12 and obtain aviation-specific partner approval. Show procurement credit to buyers and invoice financing to suppliers only when eligible. Show the lender, fees, repayment date, settlement terms and default responsibility before consent.
-
-AV07   Exposure. Check pending and funded amounts across authorised airports for the same facility. Reject duplicate financing requests for the same invoice. If financing is unavailable, keep authorised account reports accessible and preserve the original payment terms.
-
-Commercial decisions are separate. Test an operator subscription with free supplier responses. Review any partner compensation before stage 3. No aviation revenue is assumed.
+AV07   Exposure.
 
 ## 21. LitravaEnergies Insights and expansion beyond diesel
 
-Prioritise fleet reporting and station-based petrol purchasing after diesel. Test aviation in parallel. Solar is a planned long-term expansion for LitravaEnergies. Its scope and timing remain open. The founder will decide when to start a separate discovery brief. The current roadmap covers diesel, petrol and aviation only. LPG, CNG and other renewable energy services remain exploratory candidates.
+Public requirement index. Internal planning and research omitted.
 
-### LitravaEnergies Insights — first paid trial
+IN01   Spend.
 
-| Capability | Required behaviour |
-| --- | --- |
-| IN01   Spend | Compare authorised sites over the same period. Divide total accepted invoice value by accepted litres for a weighted price. Show coverage and exclude disputed amounts and their associated volumes until resolved. |
-| IN02   Usage | Separate purchases from consumption. Calculate use only with reliable opening and closing stock and complete movements. If readings are missing, label the report “Deliveries only” and suppress the consumption forecast. |
-| IN03   Alerts | Show the comparison period, source records, difference and reason for each flag. Allow a reviewer to correct inputs or dismiss the alert. An alert cannot order fuel, change terms or suspend a supplier. |
-| IN04   Privacy | Restrict exports and comparisons to permitted sites and suppliers. Do not use one customer’s private contract rates to advise another customer. |
+IN02   Usage.
 
-Trial decision. Invite three recurring buyers to review a monthly report. Track corrections, review time and repeat use. A proposed threshold for wider testing is two buyers returning for a second period and one paying for the reporting feature. Track this separately from basic account subscriptions.
+IN03   Alerts.
 
-### G1 · Diesel monitoring, planning and controls
+IN04   Privacy.
 
-These extensions follow the basic diesel controls. Apply [the diesel service plan](docs/DIESEL.md) and require separate approval for new integrations.
+DX01   Tank monitoring.
 
-DX01   Tank monitoring. Import readings from compatible third-party sensors with site, tank, unit, calibration, time and freshness. Keep manual records available. A stale or failed feed must display its last reliable time and suppress live estimates.
+DX02   Predictive replenishment.
 
-DX02   Predictive replenishment. Estimate time to reserve from reliable stock and positive daily usage. Subtract supplier lead time for the suggested review date. Show assumptions and uncertainty. With insufficient history or stale stock suppress the forecast. A reminder may open a draft only.
+DX03   Generator efficiency.
 
-DX03   Generator efficiency. For one generator and interval, divide supported litres consumed by verified runtime hours. Account for deliveries, returns, transfers and other equipment. Withhold the result for zero runtime or unresolved allocation.
+DX04   Diesel cost per kWh.
 
-DX04   Diesel cost per kWh. Divide supported fuel cost by metered generator output over the same period. Identify the inventory valuation basis and exclusions. Do not substitute generator nameplate capacity, grid consumption or total facility usage. Require positive output.
+DX05   Unexplained losses.
 
-DX05   Unexplained losses. Compare change in stock with deliveries, transfers and independently evidenced usage. Flag residuals beyond documented measurement tolerance. Review possible theft, leakage, corrections and meter faults without accusing anyone. Preserve the reviewer decision and evidence.
+DX06   Price history.
 
-DX06   Price history. Show dated authorised delivered rates by site, quantity band and terms. Distinguish quotes from accepted invoices, isolate disputed lines and explain missing fees. No private prices may be shared across organisations.
+DX07   Group purchasing.
 
-DX07   Group purchasing. Allow an eligible independent supplier to propose a shared delivery window for consenting buyers. Confirm each buyer separately with its own volume, price, allocation, evidence and invoice. Recalculate and obtain fresh consent if participation changes. The supplier alone controls routes and transport.
+DX08   Departmental approvals.
 
-DX08   Departmental approvals. Evaluate per-order and period limits using outstanding commitments and confirmed spend. Automatically route to the authorised reviewer. Prevent double counting, self-approval where restricted and stale approvals after price or volume changes. No autonomous award.
+GS01   Discovery.
 
-### Other energy products — how a new product qualifies
+GS02   Private LPG records.
 
-Commercial lead. Select one additional product or service based on recurring buyer requests. Interview buyers and suppliers, identify the current cost of the problem and secure a willing pilot customer. Estimate revenue after verification, support and dispute costs.
+GS03   Unit integrity.
 
-Operations and counsel. Reject any proposal requiring us to supply goods or operate vehicles. Document the independent seller’s role, territory, permissions, insurance, quality evidence and complaints process. Assign a named owner to approve launch or record why it must wait.
+GS04   Receipt evidence.
 
-Engineering. Reuse identity, contracts, approvals and reporting. Configure units, pricing, supplier eligibility and delivery evidence separately. Keep each product disabled until approved. Test that a diesel supplier cannot quote for a new product automatically.
+GS05   Weight review.
 
-Release review. Compare repeat use, contribution and unresolved disputes by business line. Pause orders for one product while keeping other services and past invoices accessible.
+GS06   Statements.
+
+GS07   Stock control.
+
+GS08   Reorder review.
+
+GS09   Branch accounts.
+
+GS10   Supplier controls.
+
+GS11   Price comparison.
+
+GS12   Optional sourcing.
+
+GS13   Free gas participation.
+
+GS14   CNG comparisons.
+
+GS15   Power comparison.
+
+GS16   Industrial scope.
+
+GS17   Two-sided discovery.
+
+GS18   Buyer onboarding.
+
+GS19   Supplier onboarding.
+
+GS20   Partner invitations.
+
+GS21   Sourcing modes.
+
+GS22   Private negotiation.
+
+GS23   Recurring purchases.
+
+GS24   Multi-branch planning.
+
+GS25   Supplier accounts.
+
+GS26   Operating reports.
+
+GS27   Commercial controls.
+
+GS28   Interest and registration.
+
+AK01   Parallel discovery.
+
+AK02   Product and route.
+
+AK03   Site evidence.
+
+AK04   Consent and withdrawal.
+
+AK05   Comparable demand.
+
+AK06   Disclosure controls.
+
+AK07   Fleet baseline.
+
+AK08   Power baseline.
+
+AK09   Commercial review.
+
+AK10   Supplier review.
+
+AK11   Decision record.
+
+AK12   Corridor expansion.
 
 ## 22. Where to compete in Nigeria
 
-Start with a Lagos charter operator’s finance team. Offer to review a month of fuel bills across existing suppliers, explain each disputed charge and trace credits to the statement. Test whether this is worth paying for before asking the operator to change how it buys fuel.
-
-### Existing routes to fuel and credit
-
-| Alternative | What the provider reports | Implication for LitravaEnergies |
-| --- | --- | --- |
-| Ardova [1] | Supplies aviation fuel in Lagos, Abuja, Port Harcourt and Kano. | Treat fuel sellers as potential partners. Let customers import existing terms without opening an auction. |
-| TotalEnergies Nigeria [2] | Offers Jet A-1, refuelling cards and aviation support services. | Accept card statements and supplier invoices. Flag the same purchase appearing in both records. |
-| AAES [3] | Coordinates Jet A-1, handling and permits in Lagos, subject to confirmation. | Let operators retain their service desk. Separate fuel from non-fuel fees on a single bill. |
-| Aerocraft [4] | Advertises 21-day terms with a 6% disbursement fee for approved recurring accounts covering permits, handling and fuel coordination. | Itemise credit costs and due dates. Confirm what the fee applies to. Do not assume the facility finances the entire fuel purchase. |
-| AFRAA [5] | Its 2026–27 joint tender covered 15 airlines, 114 airports and 2.36 billion litres across the programme. | Allow import of an existing award. Defer pooled purchasing. This regional volume is not a Nigerian sales forecast. |
-
-### Why focus on the bill?
-
-Reuters reported government action on Nigerian jet fuel prices and credit in April 2026 [6]. A dated announcement cannot determine today’s invoice price. Check the terms and authorised pricing evidence applicable on the transaction date.
-
-Research limits. Public materials reviewed on 13 December 2026 describe advertised capabilities. Availability, licences, fees and service quality require direct verification. No interviews, supplier commitments or measured customer savings are claimed.
-
-[[1] Ardova](<https://www.ardovaplc.com/>)        [[2] TotalEnergies](<https://services.totalenergies.ng/aviation>)        [[3] AAES Lagos](<https://aaes.aero/blog/murtala-muhammed-international-airport-los-dnmm-lagos-operator-guide/>)        [[4] Aerocraft terms](<https://aerocraftservices.com/aerocraft/credit-facility.html>)
-
-[[5] AFRAA annual report, fuel tender](<https://www.afraa.org/wp-content/uploads/2026/11/AFRAA_AR_2026_%E2%88%9A.pdf#page=40>)        [[6] Reuters, 28 April 2026](<https://www.reuters.com/business/energy/nigeria-caps-jet-fuel-prices-avert-airline-disruptions-2026-04-28/>)
+Public requirement index. Internal planning and research omitted.
 
 ## 23. Which software capabilities already exist?
 
-International platforms already compare quotes, check invoices and manage credit. These are useful benchmarks. Their public pages do not establish which services a specific Nigerian operator can obtain or at what price.
-
-| Provider | Published capabilities | Decision for LitravaEnergies |
-| --- | --- | --- |
-| FuelerLinx [7, 8] | Checks invoices against quotes and posts reconciled charges against aircraft and trips. | Keep aircraft and trip references. Give finance staff a file they can use in their existing accounts system. |
-| Skymetrix [9] | Imports flight events and fuel tickets, matches multiple records, manages indexed contracts and connects to enterprise systems. | Start with spreadsheets and PDFs. Show which source explains each charge. Defer custom integrations until buyers request them. |
-| Jet Fuel Tenders [10] | Compares bids with existing contracts, converts currencies and units, and factors in payment terms. The first airline tender and supplier responses are free. | Make supplier replies free. Test an operator subscription. Show how fees, timing and exchange rates affect rankings. |
-| JetFuel Direct [11] | Markets live quotes, a unified statement and a single credit facility. | Give operators one view of multiple suppliers. Keep each original creditor, due date, facility and currency visible. |
-| AEG Fuels [12] | Offers mobile quotes, orders and searchable invoice history. | Let authorised staff review exceptions in the PWA. Keep live approvals online and separate from offline drafts. |
-
-### Pricing benchmark and product choice
-
-Jet Fuel Tenders lists Pro at US$12,000 per year and Enterprise from US$36,000 per year [10]. These are airline tender plans. They do not establish what a Lagos charter operator would pay for a monthly invoice review.
-
-What to test. Can an operator keep its suppliers and resolve billing questions faster using the documents it already receives? Compare this with its current process, including any software it already owns. An unadvertised capability may still exist.
-
-[[7] FuelerLinx audit](<https://www.fuelerlinx.com/landing/features-reporting.html>)        [[8] Integrations](<https://www.fuelerlinx.com/site/integrations/>)        [[9] Skymetrix](<https://skymetrix.com/airtelligent/fuel/>)
-
-[[10] Jet Fuel Tenders pricing](<https://www.jetfueltenders.com/pricing/>)        [[11] JetFuel Direct](<https://jetfueldirect.com/operators>)        [[12] AEG Fuels](<https://www.aegfuels.com/mobile-app>)
+Public requirement index. Internal planning and research omitted.
 
 ## 24. From a disputed invoice to an applied credit
 
@@ -719,24 +733,7 @@ IATA publishes separate standards for tenders, operations, transactions and invo
 
 ## 26. Lagos aviation research and pricing test
 
-Decision. Fund a limited invoice study alongside the diesel launch. Use one airport and one recurring charter operator. A positive result allows review of a paid reporting service. Airport ordering, fuel handling, lending and live payment processing remain outside the study.
-
-| Owner and time | Test | Evidence to collect |
-| --- | --- | --- |
-| Product, week 1 | Interview three operators and two suppliers. Ask each to reconstruct its latest disputed bill and show how a credit reached the buyer. | Identify the decision maker, current tools, time spent, number of follow-ups, invoice volume and contract restrictions. |
-| Finance, week 2 | Select 20 authorised, redacted historical invoices. Agree materiality and expected results in advance with a reviewer. | Use 10 clean test cases and 10 altered copies covering duplicate charges, volume, fees, exchange rates and contract dates. Use two of each error type. |
-| Engineering, week 3 | Compare equivalent manual and assisted reviews. Alternate review order and use different reviewers where possible. Replay partial credits and missing tickets. | Record median minutes per invoice including corrections, false alarms, missed errors and time spent by LitravaEnergies staff. Use original invoices for timing. Score test copies separately. |
-| Commercial, week 4 | Show the operator a sample statement and a draft paid offer. Ask the supplier to review a sample case. | Seek written willingness to pay at a stated price and a supplier response. Record objections and implementation costs. |
-
-### Proposed commercial offer
-
-Offer one 20-invoice review at no charge. Quote a monthly fee in naira for one operator, one airport and an agreed invoice allowance. Supplier replies are free. Exclude per-litre fees and percentages of disputed amounts. Test extra airports only after separate approval.
-
-Illustrative economics. At ₦100,000 per month and ₦60,000 in review, support and processing costs, contribution is ₦40,000 before fixed costs. At ₦110,000 in costs, it is negative ₦10,000. Replace both assumptions with actual costs and buyer feedback.
-
-### Proceed, revise or stop
-
-Proceed to commercial review only if median time falls at least 25%, all seeded material errors are caught, no more than one in ten clean cases is flagged, no unauthorised data is exposed and one operator accepts a price above measured variable cost in writing. Otherwise revise and repeat, or stop if existing tools solve the problem at lower cost.
+Public requirement index. Internal planning and research omitted.
 
 ## 27. Ask LitravaEnergies for buyers and suppliers
 
@@ -758,7 +755,7 @@ CH03   Answer directly. Give the answer first, then the source, last update and 
 | Buyer | “Why is my bill higher than the quote?” | Compare the accepted quote, delivery record and invoice line by line. Show any unexplained difference and offer review. |
 | Supplier | “Why can’t I bid on this order?” | Explain an applicable restriction the user may see. Link to the relevant profile correction or review request. Keep rival bids private. |
 | Supplier finance | “Who still owes us money? Which invoices are disputed?” | List only permitted balances by due date. Separate pending transfers, disputed sums and confirmed payments. Offer an invoice view. |
-| Either role | “Can I bring my own trading partner? What fees apply?” | Explain invitations and the applicable fee policy. Link to the relevant agreement or help article. Start a draft only on request. |
+| Either role | “What does it cost to keep our suppliers?” | Explain mutual confirmation, free basic buying and free suppliers in all modes. Describe optional buyer plans without quoting internal assumptions. |
 
 CH04   Scope. Answer questions about fuel procurement, LitravaEnergies features, delivery, billing and support. Label estimates and dated information. During the diesel pilot, explain that petrol orders, fuel cards and Jet A-1 trading are unavailable. Never invent a live price or approval.
 
@@ -853,29 +850,11 @@ Track resolutions, reopens, abandoned chats and reply times by role. Track new b
 
 ## 31. LitravaEnergies Fleet and petrol procurement
 
-Fleet is software for customer vehicles. Each business controls its own vehicles, drivers and routes. LitravaEnergies has no fleet or delivery drivers. Bring Your Own Fuel Card replaces paper logs and helps finance teams reconcile purchases while keeping existing cards, stations and terms.
+Public requirement index. Internal planning and research omitted.
 
-### Release sequence after the diesel pilot
+FL01   Find a station.
 
-| Fleet stage | Offer | Condition to proceed |
-| --- | --- | --- |
-| 1   Reporting | Import existing statements, digitise mileage logs and reconcile bills. Start with a Lagos fleet. | Pass sections 32–34, 40 and 44–45. Run the trial in sections 37 and 43. Keep payments disabled. |
-| 2   Vouchers | Offer station discovery and single-use fuel approvals through selected licensed retailers. | Confirm voucher terms and retailer contracts. Pass the station and recovery tests in sections 41–42. |
-| 3   Prepaid cards | Offer bank-issued LitravaEnergies Fleet cards. Start with named vehicles and participating stations. | Meet section 35 approvals and pass sections 36 and 41–42 for each station. |
-| 4   Verification | Connect compatible pump records, location and vehicle fuel readings. | Validate each integration and measure false alarms before expanding coverage. |
-| 5   Credit | Let eligible businesses request a separately approved partner facility. | Apply section 12. The partner sets terms and bears agreed credit risk. Retain prepaid access. |
-
-### Station access and existing relationships
-
-FL01   Find a station. Let an authorised manager add an existing station or compare partners by fuel grade, location, price, data timestamp and accepted payment method. Show stale prices and unknown availability explicitly. Recheck eligibility before approval.
-
-FL02   Set coverage. Prioritise recurring routes in Lagos. Add Abuja or Port Harcourt only after local partner checks. Independent retailers sell and dispense petrol, including for vouchers and branded cards. Exclude residential petrol delivery. Recording a purchase cannot activate petrol ordering or change a diesel agreement.
-
-### Market context
-
-NMDPRA reported 44.4 million litres of petrol and 14.5 million litres of diesel per day in September 2026, based on domestic truck-out. These national figures cannot establish fleet demand. Verify station permits and platform clearance under sections 46–47 before activation.
-
-[NMDPRA, September 2026, p. 9](<https://alps.blob.core.windows.net/nmdprawebsite/Statistics/Upload-0a18c214-cb11-487f-9753-f7798dbaa1d1.pdf#page=9>)        [Petroleum Industry Act, sections 201–203](<https://pia.gov.ng/wp-content/uploads/2022/08/PIA-2021_compressed-1.pdf>)
+FL02   Set coverage.
 
 ## 32. Digital fuel logbook and card reconciliation
 
@@ -1040,53 +1019,11 @@ The issuer may approve a transaction before pump or tank records arrive. Keep pa
 
 ## 37. Fleet pilot, pricing and release decision
 
-Proposed trial. After the diesel pilot review, recruit one Lagos employer with 20 vehicles for four weeks. Retain existing cards and stations. Compare with the prior month’s manual process. This reporting trial cannot issue cards, move funds or approve a credit line.
-
-| Owner | Work and evidence |
-| --- | --- |
-| Week 1   Finance | Agree the test dataset, matching rules and baseline time per 100 transactions. Map one existing card statement and a second source to vehicles and departments. Redact sensitive card data before import. |
-| Week 2   Drivers | Capture receipts and odometer readings in the PWA. Test partial refills, changed drivers and unreadable photographs. Record time spent and missing evidence. |
-| Week 3   Operations | Reconcile a statement. Test duplicate imports, cash purchases, reversals and a disputed charge. Replay the section 34 example with simulated readings and again with no sensor evidence. |
-| Week 4   Product | Compare the finance export with the source statement. Review every exception and measure reconciliation time. Show the customer the report and request a paid renewal at a disclosed price. |
-
-### Proposed acceptance criteria
-
-Accuracy. Account for every statement line as matched or explicitly unresolved. Reconcile posted monetary totals to the kobo. Require zero duplicate charges, cross-company data leaks or automated accusations. A missing sensor reading must never be reported as a zero-litre refill.
-
-Value. Target at least 90% correct automatic matches across all eligible purchases and 30% less staff time per 100 transactions, including corrections. Agree eligibility before testing. Report counts and errors. Continue only with a paying customer and positive contribution.
-
-### Monthly subscription hypotheses
-
-Test ₦1,000 per active vehicle for logbooks, ₦2,500 for reconciliation and exception reporting, and ₦5,000 for enterprise integrations. Quote hardware and connectivity separately. For 20 vehicles at ₦2,500, monthly revenue is ₦50,000 before support and processing costs.
-
-Track potential card fees, agreed revenue sharing, hardware services and partner referrals separately. Count only earned fees. Customer balances, voucher values and fuel spend are excluded from revenue. A successful reporting trial does not clear later payment stages.
-
-Sections 38–43 compare existing services and add tests against the customer’s current tools. Complete the existing-card tests in sections 44–45 before paid rollout.
-
-[FillUp fuel cards](<https://fillup.ng/>)
+Public requirement index. Internal planning and research omitted.
 
 ## 38. Where LitravaEnergies can compete
 
-Sell the first service to fleet finance teams. Let companies keep their current cards and filling stations. Give them one month-end report that explains every charge, identifies missing evidence and shows which refunds actually arrived. Test that offer before funding a card rollout.
-
-### Retail cards and station networks
-
-| Provider | Published offer or constraint | LitravaEnergies response |
-| --- | --- | --- |
-| TotalEnergies TemC+ [1] | Offers mileage controls, spending limits, eTags and consolidated invoices. Connected features vary by station. | Show what each branch can verify today. Accept an approved statement even when live pump data is unavailable. |
-| 11PLC Mobil Card [2] | Participating Mobil and Nipco stations accept the card. The FAQ routes disputes to Verve and describes an in-person form for lost-card balance transfers. | Keep one case record through the issuer handoff. Show the required documents, status and accountable party. |
-| NNPC Retail NR Fuel App [3, 4] | Buy in the app and collect at a specified station. One December 2025 reviewer reported conflicting payment results and no fuel. Other reviews were positive. | Give driver and station the same transaction reference. Track payment, dispensing and refund separately. Rehearse this failure before live use. |
-| AgileFlex PetrolKaart [5] | Lists tracking and reporting with its card. Published monthly tiers are 5% for 1–10 vehicles, 4% for 11–49 and 3% for 50 or more. | Publish a worked monthly bill. Confirm the percentage base and fees in writing before claiming a price advantage. |
-
-### How to read the evidence
-
-Reviewed 13 December 2026. The ten offerings in this review serve different parts of the petrol market. Public pages describe what providers advertise. One customer report suggests a failure to test and gives no estimate of its frequency. No live accounts, purchases, interviews or local coverage tests were used.
-
-The proposed improvements are hypotheses. A feature missing from a public page may still be available. Reconfirm current terms and branch acceptance before a buying decision.
-
-[[1] TotalEnergies Nigeria](<https://services.totalenergies.ng/totalenergies-cards/our-cards/totalenergies-mobility-card-plus-temc>)        [[2] 11PLC card FAQ](<https://11plc.com/mobil-card/>)        [[3] NR Fuel App](<https://apps.apple.com/ng/app/nr-fuel-app/id6449194237>)
-
-[[4] NR customer reviews](<https://apps.apple.com/ng/app/nr-fuel-app/id6449194237?platform=iphone&see-all=reviews>)        [[5] AgileFlex plans](<https://www.fuelingagilenigeria.com/solutions/fuel-cards>)
+Public requirement index. Internal planning and research omitted.
 
 ## 39. Fleet software, vouchers and petrol discovery
 
@@ -1196,30 +1133,7 @@ Release test. Replay a timeout, a duplicate callback, a delayed station response
 
 ## 43. What must improve before expansion?
 
-Commercial test. Run the four-week trial in section 37 with one Lagos employer and 20 vehicles. Compare Bring Your Own Fuel Card with existing card reports and manual work. Test access and privacy using section 45.
-
-### Run the same work twice
-
-Finance selects an authorised, redacted sample from two payment sources. Agree what counts as a match before the trial. Compare equivalent batches in both workflows, alternate their order and count all correction time. Keep simulated errors separate from live results.
-
-| Decision | How to measure | Proposed threshold |
-| --- | --- | --- |
-| Reporting value | Staff minutes per 100 transactions, including imports, reconciliation, corrections and exports. | At least 30% faster than the existing process. |
-| Accuracy | Reviewer-confirmed automatic matches divided by all eligible purchases. Account separately for excluded records. | At least 90% correct automatic matches. Every posted naira reconciled. |
-| Reliable controls | Replay mixed sources, duplicate claims, missing evidence, disrupted payments and partial refunds using test data. | Zero duplicate postings, false refund closures or automatic accusations. |
-| Willingness to pay | Ask finance to renew at a disclosed price. Deduct review, support and provider costs. | One paying employer with positive contribution. No dependence on card income. |
-
-### Pricing test for 20 vehicles
-
-At a proposed ₦2,500 per active vehicle, the monthly fee is ₦50,000. At an illustrative staff cost of ₦5,000 per hour, the software needs to save 10 hours a month to cover that fee through time alone. Exclude unverified fraud savings. Reprice or stop if buyers see insufficient value.
-
-### Station expansion is a separate decision
-
-Check two regular customer routes per city in Lagos, Abuja and Port Harcourt. Check two independent branches per route at different times. Record price accuracy, failed acceptance, support response and evidence availability. Publish only verified capabilities. Recheck after changes. No branch partnership or live payment access is assumed.
-
-Proposed route threshold. Before listing a route as supported, require a confirmed primary and backup station, a tested support contact and a successful rehearsal of a payment dispute. Open each city independently. A national card claim cannot satisfy this test.
-
-Rollout order. Keep diesel first. Validate fleet reporting next. Test petrol stations and vouchers only after approval, then consider bank-issued cards and compatible vehicle integrations.
+Public requirement index. Internal planning and research omitted.
 
 ## 44. Bring Your Own Fuel Card
 
@@ -1271,28 +1185,7 @@ BC10   Release decision. The finance lead signs off the source totals and except
 
 ## 46. Nigerian licensing review
 
-Decision for the pilot. Continue development and demonstrations with fictional data. All live services are pending review. These controls apply to every release, including free trials, private invitations and features described as available at launch elsewhere in this PRD.
-
-### What needs a decision
-
-The Nigerian Midstream and Downstream Petroleum Regulatory Authority (NMDPRA) regulates several distinct activities. Owning no fuel or vehicles limits our role. It does not establish an exemption for software, referrals or supplier services.
-
-| Activity | Regulatory basis | Decision needed before launch |
-| --- | --- | --- |
-| Services to suppliers | Regulation 10 requires a permit for companies providing services in the sector. Licence and permit holders must engage appropriately permitted providers. | Plan for a Midstream and Downstream Oil and Gas Industry Service Permit (MDOGISP). Ask which category covers each service and whether any falls outside scope. |
-| Supplier discovery and orders | Section 174(2)(c) of the Petroleum Industry Act and regulation 9(1)(b) cover distribution, marketing and retail trading. | Ask whether recommending sellers, inviting quotes or recording buyer acceptance constitutes regulated marketing or trading. Assess households and businesses separately. |
-| Matching fees | The proposed fee depends on accepted litres. The fee structure alone cannot settle how the platform should be classified. | Compare a flat software subscription with the proposed ₦10/L supplier fee. Obtain a decision on each before charging it. |
-| Exchange or clearing | Regulation 132 requires a trading licence for operating a petroleum liquids commodities exchange and separate authority to act as its clearing house. | Describe private quotes and buyer selection. Confirm their classification. Do not operate an exchange, clear trades or settle fuel payments. |
-
-### Who does what
-
-Independent suppliers quote, sell, invoice and arrange delivery. Buyers pay suppliers directly. Service fees appear on separate platform invoices. Supplier permits cannot stand in for a review of LitravaEnergies. An approved platform service cannot qualify a supplier either.
-
-Reviewed 13 December 2026. The legal references identify the issues for Nigerian counsel and NMDPRA. The launch controls in sections 47–48 are internal policy. No official determination is recorded here.
-
-Primary sources     [Petroleum Industry Act 2021, s. 174](<https://pia.gov.ng/wp-content/uploads/2022/08/PIA-2021_compressed-1.pdf#page=128>)
-
-Midstream and Downstream Petroleum Operations Regulations 2025     [Regs. 9–10](<https://faolex.fao.org/docs/pdf/nig241187.pdf#page=15>)       [Reg. 132](<https://faolex.fao.org/docs/pdf/nig241187.pdf#page=56>)
+No live operation without verified external review and approval.
 
 ## 47. Controls for live services and fees
 
@@ -1307,46 +1200,18 @@ RG03   Authorise narrowly. Product enables only the reviewed scope after founder
 | Test case | Required behaviour |
 | --- | --- |
 | RG04   Reporting only | If only reporting is cleared, let authorised users reconcile historical invoices. Block live introductions, supplier ranking, invitations, quotes and awards. Check paid subscriptions separately. |
-| RG05   Fee pending | With matching and ordering cleared but no fee approval, record a new 600 L order at a ₦0 matching fee. Never accrue a hidden fee. Later approval cannot change the original order. |
+| RG05   Stale approval | Rehearse a previously approved charge after 600 L ordered and 570 L accepted. | Deny all supplier billing, accruals and replays. Preserve evidence. Review buyer software independently. |
 | RG06   Bypass attempt | Repeat a blocked action through the PWA, chat, API, staff console and scheduled tasks. Reject it on the server, explain the restriction and log the attempt. Do not replay it after approval. |
 | RG07   Expiry during a booking | Recheck before invitation, bid, award, supplier dispatch update and billing. On expiry or suspension, stop affected actions, alert both parties and escalate open obligations. Preserve permitted records, support and complaints. Never cancel a contract automatically. |
-| RG08   Expansion | A decision for one Lagos location cannot automatically open the rest of Lagos State, another territory, petrol, Jet A-1, cards or finance. Check documented scope and the additional requirements in sections 12, 19–20 and 31–36. |
+| RG08   Expansion | A decision for one Lagos location cannot automatically open the rest of Lagos State, another territory, gas, petrol, Jet A-1, cards or finance. Check documented scope and the additional requirements in sections 12, 19–20 and 31–36. |
 | RG09   Restore access | Test a renewed permit with a narrower scope. Require fresh review and approval. Restore only covered actions and retain the previous decision, actor, timestamp and reason in the audit history. |
 
 Release evidence. Engineering saves test results with the decision record. Operations tracks expiry dates and pauses affected features if permission changes. Review any change to fees, contracts or payment flows before enabling it.
 
+### Additional scope decision for gas
+
+Before sharing demand or starting any transaction, obtain a documented review of the exact data use, supplier introduction, combined request, pricing, fee, geography and gas product. Address competition and confidentiality risks separately. A pipeline announcement, an interested customer or a prior fuel permission cannot activate a site. Ask for the applicable determination without implying an approval. No platform resale, title, capacity booking, custody, fleet or physical delivery.
+
 ## 48. Request for written regulatory guidance
 
-Draft for founder and counsel review. Send the final request to NMDPRA before the live pilot. Record the reference, response and follow-up questions under RG02. No enquiry has been submitted as part of this draft.
-
-### Proposed enquiry
-
-Subject — Classification of LitravaEnergies procurement software and supplier matching in Nigeria
-
-Dear NMDPRA team,
-
-We are developing LitravaEnergies, a platform for businesses and households to compare independent fuel suppliers and manage purchase records. We propose to begin with prepaid diesel orders in eligible service zones across Lagos State.
-
-A buyer may invite an existing supplier or ask the software to suggest eligible suppliers. Each supplier sets its own price and sends a private quote. The buyer selects an offer and contracts directly with the supplier. The supplier invoices the buyer and arranges delivery. The buyer pays the supplier directly.
-
-We would not own, store, resell, transport or dispense fuel. We would have no fleet or delivery drivers. We would neither hold customer funds nor clear trades. We propose separate platform invoices for software subscriptions and, if permitted, a fee to suppliers of ₦10 per accepted litre on qualifying marketplace orders.
-
-Please advise in writing on the following questions.
-
-1. Which services require an MDOGISP under regulation 10? Which category, documents and application route apply to record keeping, supplier introductions and order management?
-
-2. Would supplier recommendations, private competitive quotations or recording a buyer’s acceptance require marketing, trading or other authorisation? Does the answer differ for an existing supplier, a new match, a household or a business?
-
-3. Would either proposed fee change the classification? Could subscriptions for reporting operate independently while matching or per-litre charges remain disabled?
-
-4. Would this quotation process fall within regulation 132? Please identify any further approvals, operating conditions or appropriate referral before we begin live service.
-
-Thank you for your guidance.
-
-LitravaEnergies founding team
-
-### Before sending
-
-Include the registered company name and contact details, a buyer-to-supplier transaction diagram, sample quotes, separate invoices, draft terms and screenshots using fictional data.
-
-Service permit enquiries    mdogisp@nmdpra.gov.ng      [Official contact](<https://mdogisp.nmdpra.gov.ng/Home/Contact/Contact>)       [Permit portal](<https://mdogisp.nmdpra.gov.ng/>)
+No external contact or submission.

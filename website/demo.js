@@ -6,23 +6,115 @@ const money=n=>'₦'+n.toLocaleString('en-US');
 const action=(text,name)=>'<button class="primary" data-dialog="'+name+'">'+text+arrow+'</button>';
 const explain=(heading,body)=>'<div class="note"><strong>'+heading+'</strong><p>'+body+'</p></div>';
 const menu=(text,attr)=>'<button class="menu-link" '+attr+'>'+text+arrow+'</button>';
+ServiceMenus.mount(panel);
+window.addEventListener('pagehide',()=>{if(panel.open)panel.close();content.replaceChildren()});
 const questions=[
+ ['Can gas buyers and suppliers join today?','The planned service would support both sides. Explore a fictional example or prepare a local note. No account is created and no invitation is sent.'],
+ ['Would I pay to bring an existing gas partner?','No. Supplier participation and basic buying are free at launch for all relationships. Gas trading remains planned.'],
+ ['Can I register for gas supply?','Gas services are being studied. You can prepare a private interest note locally. No personal details, orders or registrations are sent or stored by the site.'],
  ['Can I place a fuel order today?','No. This is an interactive preview of the proposed Lagos State pilot. All figures and suppliers here are fictional. No orders, messages or payments leave your device.'],
  ['Who sells and delivers the diesel?','The independent supplier would quote, invoice and arrange delivery. The buyer pays that supplier directly. LitravaEnergies would own no stock, fleet or stations.'],
- ['Can I keep my current supplier?','Yes. The plan supports private invitations and existing agreements. Comparing other suppliers would require your consent and compatible contract terms.'],
+ ['Can I keep my current supplier?','Yes. Invite your current supplier privately and keep your agreed terms. If you want more options, LitravaEnergies can help you discover eligible suppliers serving your site where your agreement allows.'],
  ['Can a buyer pay on credit?','New pilot orders would require prepayment. Existing credit terms could be recorded without changing them. Later credit options depend on separate supplier or finance partner approval.'],
  ['How would quality issues be handled?','Keep the supplier invoice, meter ticket and delivery evidence together. A buyer can flag a discrepancy for review. A qualified independent provider would assess fuel quality.'],
  ['Where would this be available?','Lagos State is the first market. Each site depends on eligible local suppliers, volume and timing. Abuja and Port Harcourt would follow separate reviews. Other commercially viable Nigerian cities are planned for Phase 3. No location is live.'],
  ['Can I use a company fuel card?','The planned first fleet trial would import supported statements from existing issuers. LitravaEnergies would never ask for your PIN or full card number. New branded cards and vouchers would require separate partner approvals.'],
  ['Does a card charge prove a refill?','A charge records a payment. The company would review receipts, vehicle capacity and independent evidence where available. A discrepancy needs investigation before any conclusion.'],
  ['Would you offer Jet A-1 services?','The first study would check invoices and credits at one Lagos airport. Private procurement, multi-airport reporting and partner financing would each need separate approval. Authorised suppliers handle all physical operations.'],
- ['What would it cost?','Pricing is still under review. Software subscriptions and a possible matching fee for suppliers are separate proposals. The demo has no charges.']
+ ['What does it cost?','Suppliers join and trade free at launch. Basic buying is free for households and businesses. Companies can subscribe to additional tools for approvals, invoice checks, audit and reporting. Implementation is agreed separately.'],
+ ['Can we keep our supplier?','Yes. Either party can send a private invitation and keep negotiated terms. You can record outside purchases or choose to discover new suppliers where your contract permits.'],
+ ['How much will we save?','Try your own assumptions. Results depend on your costs, supplier terms and records. Only finance can confirm a saving against evidence.'],
+ ['Who sells the fuel?','Independent suppliers sell, arrange delivery and invoice buyers. Buyers pay them directly.']
 ];
+const privateTerms=()=>explain('Keep your terms','Existing prices, credit terms and exclusivity stay private. Unsupported terms remain records only. All suppliers participate free. No invitation is sent here.')+menu('Explore Gas','data-dialog="gas"');
 const pages={
- menu:['Navigation','Explore',()=>[['The platform','about'],['For suppliers','suppliers'],['FAQs','faq'],['Explore Diesel','diesel'],['Explore Fleet','petrol'],['Explore Aviation','aviation']].map(([text,target])=>menu(text,'data-dialog="'+target+'"')).join('')],
- about:['Platform preview','How it works',()=>'<p>LitravaEnergies is a proposed fuel procurement platform for Nigerian businesses and households. The proposed pilot covers prepaid diesel in eligible zones across Lagos State. Availability depends on the delivery site.</p>'+explain('01   ·   Choose who to invite','Keep your usual supplier or request private quotes from eligible alternatives where your contract allows.')+explain('02   ·   Compare the full cost','Review the price per litre, delivery charge and arrival time together. You decide which offer to accept.')+explain('03   ·   Keep a record','Pay the independent supplier directly. Match delivery evidence with the invoice and flag discrepancies for review.')+menu('Explore Diesel','data-dialog="diesel"')+menu('Explore Fleet','data-dialog="petrol"')+menu('Explore Aviation','data-dialog="aviation"')],
- suppliers:['For independent suppliers','Keep control of your quotes.',()=>'<p>In the proposed pilot, you propose service areas, minimum quantities and delivery fees for each area. You set the price and delivery window, invoice your customer and arrange transport.</p>'+explain('Bring existing customers','Invite a buyer to keep records under agreed terms. Existing relationships would carry no per-litre matching charge.')+explain('Quote privately','Choose whether to appear in discovery. Other suppliers cannot see your bid. The buyer chooses on cost, timing and eligibility.')+explain('Reconcile your invoices','Confirm payments and track disputed amounts separately. The platform would never guarantee a buyer’s debt.')+action('See the buyer’s view','quotes')],
- faq:['LitravaEnergies','Common questions',()=>questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')],
+ ...GasRoles.pages(),
+ ...Object.fromEntries(Object.entries(GasRoles.roles).map(([id,role])=>[id+'Note',['Local draft • '+role,'Prepare an interest note',()=>GasPreview.note(role)+menu('Back to the example','data-dialog="'+id+'"')]])),
+ gasInviteBuyer:['Supplier • Private network','Invite my buyer',()=>explain('Proposed invitation','Choose the buyer and the relevant LPG agreement. The buyer independently confirms its sites and authorised signatory. No other customer, price or balance is shared.')+privateTerms()+menu('Back to supplier preview','data-dialog="gasSell"')],
+ gasInviteSupplier:['Buyer • Private network','Invite my supplier',()=>explain('Proposed invitation','Choose an LPG site and the existing supplier. Both businesses confirm their authority and the agreement before sharing any records.')+privateTerms()+menu('Back to buyer preview','data-dialog="gasBuy"')],
+ buyerInvite:['Private network  /  Preview','Invite an existing buyer',()=>'<p>This is a fictional invitation. No message will be sent.</p>'+
+  explain('Choose the relationship','The supplier would identify a known buyer. Neither side sees other customers, balances or prices.')+
+  explain('Confirm sites and terms','Buyer and supplier must independently confirm the sites, existing agreement and what to share. Existing contracts remain private. Every supplier participates free.')+
+  menu('Compare both invitation directions','data-dialog="network"')+menu('Supplier guide','data-dialog="suppliers"')],
+ menu:['Navigation','Explore',()=>ServiceMenus.mobile()+
+  '<div class="chapter-links" role="group" aria-label="Go to a chapter">'+['Diesel','Gas','Fleet','Aviation'].map((label,i)=>'<button data-go="'+i+'">'+label+'</button>').join('')+'</div>'+
+  [['Ask Litrava','ask'],['Get Started','start'],['The platform','about'],['Private network','network'],['Explore Gas','gas'],['FAQs','faq']].map(([text,target])=>menu(text,'data-dialog="'+target+'"')).join('')],
+ start:['Explore the preview','Where would you like to start?',()=>'<p>Suppliers and basic buyers participate free at launch. Try inviting a supplier you trust or discovering new suppliers for your site. These examples create no account, order or payment.</p>'+
+  menu('Compare diesel quotes','data-dialog="quotes"')+menu('Explore Gas','data-dialog="gas"')+menu('Check a fleet report','data-dialog="fleet"')+menu('Review an aviation invoice','data-dialog="air"')+menu('Invite an existing partner','data-dialog="network"')+menu('For suppliers','data-dialog="suppliers"')],
+ savings:['Private illustration   /   12 months','What would it take to break even?',()=>`<div class="savings">
+<p>Compare your assumptions over 12 months. Setup is counted once. Changes stay on this page.</p>
+<div class="grid"><div>
+<div class="inputs">
+<label>Eligible fuel spend per month (₦)<input id="spend" inputmode="numeric" value="20000000" autocomplete="off"></label>
+<label>Assumed reduction (%)<input id="rate" inputmode="decimal" value="1" autocomplete="off"></label>
+<label>Monthly software cost (₦)<input id="software" inputmode="numeric" value="100000" autocomplete="off"></label>
+<label>Other monthly costs (₦)<input id="other" inputmode="numeric" value="20000" autocomplete="off"></label>
+<label>One-off setup cost (₦)<input id="setup" inputmode="numeric" value="120000" autocomplete="off"></label>
+</div>
+<p id="hint">Use whole naira up to ₦1 trillion per field. Use 0–100% with up to two decimal places. Setup is spread over 12 months.</p>
+<div class="actions"><button id="reset">Reset example</button><button id="clear">Clear amounts</button></div>
+</div>
+<aside aria-live="polite" aria-atomic="true"><small>ILLUSTRATION ONLY</small><div id="msg"></div>
+<div id="results"><p>Estimated monthly net benefit</p><strong id="net"></strong>
+<dl><div><dt>Gross opportunity / month</dt><dd id="gross"></dd></div><div><dt>Total costs / month</dt><dd id="cost"></dd></div><div><dt>Break-even reduction</dt><dd id="be"></dd></div><div><dt>First-year net benefit</dt><dd id="year"></dd></div></dl>
+<p id="detail"></p></div></aside></div>
+<p class="note">This is an illustration, not a guaranteed result or a price offer. Figures stay in this page and are never sent to LitravaEnergies. Monthly amounts are rounded to the nearest kobo. Break-even rounds up to the next 0.01%.</p>
+</div>`+menu('Explore Enterprise','data-dialog="enterprise"')],
+ enterprise:['Enterprise  /  Coming Soon','Know what you ordered, received and paid for.',()=>'<p>Keep the suppliers you trust and your agreed terms. Where your contracts allow, discover new suppliers through LitravaEnergies and compare delivered prices for each site.</p>'+
+  action('Estimate savings','savings')+
+  explain('01   ·   Before ordering','Include freight and taxes when comparing quotes. Check site budgets and approval limits against your existing terms.')+
+  explain('02   ·   At delivery','Record the litres accepted at each site and keep independent evidence of any shortfall.')+
+  explain('03   ·   Before payment','Match invoices to receipts. Flag duplicates and follow credits through to finance sign-off. A flag alone proves neither fraud nor savings.')+
+  explain('Planned buyer subscriptions','Business, Enterprise and Enterprise Plus would add controls and reporting. Basic buying stays free. Implementation and training are separate.')+
+  menu('Review an invoice','data-dialog="audit"')+menu('Private network','data-dialog="network"')+menu('Compare energy costs','data-dialog="energy"')],
+ about:['Platform preview','How it works',()=>'<p>LitravaEnergies is a proposed fuel procurement platform for Nigerian businesses and households. The proposed pilot covers prepaid diesel in eligible zones across Lagos State. Availability depends on the delivery site.</p>'+menu('Private network','data-dialog="network"')+menu('Gas roadmap','data-dialog="gas"')+explain('01   ·   Choose who to invite','Keep your usual supplier or request private quotes from eligible alternatives where your contract allows.')+explain('02   ·   Compare the full cost','Review the price per litre, delivery charge and arrival time together. You decide which offer to accept.')+explain('03   ·   Keep a record','Pay the independent supplier directly. Match delivery evidence with the invoice and flag discrepancies for review.')+menu('Explore Diesel','data-dialog="diesel"')+menu('Explore Fleet','data-dialog="petrol"')+menu('Explore Aviation','data-dialog="aviation"')],
+ suppliers:['For independent suppliers','Bring your buyers. Join free at launch.',()=>'<p>Join free at launch. Bring your buyers, quote for eligible requests and keep your agreed terms. LitravaEnergies takes no commission.</p><p>Supplier checks still apply. Your customer pays you directly. In the proposed pilot, you propose service areas, minimum quantities and delivery fees for each area. You set the price and delivery window, invoice your customer and arrange transport.</p>'+explain('Bring existing customers','Invite a buyer to keep records under agreed terms. There is no fee for new or repeat business.')+explain('Quote privately','Choose whether to appear in discovery. Other suppliers cannot see your bid. The buyer chooses on cost, timing and eligibility.')+explain('Reconcile your invoices','Confirm payments and track disputed amounts separately. The platform would never guarantee a buyer’s debt.')+menu('Private network','data-dialog="network"')+menu('Become a Gas Supplier · Coming Soon','data-dialog="gasSell"')+menu('Explore Gas','data-dialog="gas"')+action('See the buyer’s view','quotes')],
+ network:['Private accounts   /   Preview','Who would you bring?',()=>'<label class="demo-location">Choose a role<select id="direction"><option>Buyer inviting a supplier</option><option>Supplier inviting a buyer</option></select></label><div id="pathInfo" aria-live="polite"></div>'+
+  explain('Private by default','Both sides confirm the relationship and choose what to share. Keep existing terms. All suppliers participate free. No invitations are sent here.')+
+  explain('Management only','Record a purchase made elsewhere for reconciliation. This creates no new order. Only the buyer can request alternatives where the contract permits.')+menu('Review an invoice','data-dialog="audit"')],
+ audit:['Enterprise   /   Fictional example','Where is the difference?',()=>'<p>10,000 L at ₦1,300/L. The supplier bills ₦13,000,000. Site receipts show 5,000 L and 4,500 L. Tax and delivery are excluded.</p><label class="demo-location">Evidence available<select id="relief"><option>Receipts and invoice</option><option>Direct payment confirmed</option><option>Credit applied after payment</option></select></label><div id="caseInfo" aria-live="polite"></div>'+menu('Private network','data-dialog="network"')],
+ gas:['Gas   /   Service previews','Explore Gas',()=>'<p>Compare energy costs now. Commercial Gas services are planned and unavailable. No gas orders or introductions are possible. Independent suppliers would supply, deliver and invoice buyers directly. Try their fictional examples below. No registration or order is sent.</p>'+
+  GasRoles.routes()+
+  '<h3 class="group-label">Six proposed services</h3>'+
+  [
+  [
+    "Bulk LPG Procurement",
+    "Discover eligible suppliers and verified profiles. Invite an existing supplier or request private quotes. Compare delivered cost per kilogram, plan recurring purchases and reconcile deliveries with invoices."
+  ],
+  [
+    "Gas Plant Management",
+    "Review opening and closing stock across branches, detect discrepancies and reconcile daily sales with cash, payments and credit. Forecast stock depletion, review reorder timing and check profitability by plant."
+  ],
+  [
+    "CNG Fleet Management",
+    "Find eligible suppliers and stations, monitor consumption and compare petrol and CNG cost per kilometre for equivalent trips. Check refuelling evidence and reconcile fleet expenses."
+  ],
+  [
+    "Industrial Gas Procurement",
+    "Discover suppliers, manage contracts and compare tariffs with metered consumption for each billing period. Reconcile supplier invoices and report on purchasing and expenditure."
+  ],
+  [
+    "Gas-to-Power",
+    "Compare diesel and gas generator operating costs per measured kWh. Monitor consumption and explore independent providers for conversion feasibility assessments."
+  ],
+  [
+    "Gas Demand Aggregation",
+    "Voluntarily register compatible purchasing needs across sites. With specific, revocable consent, shared demand could inform supplier forecasts and collective purchasing. This preview collects nothing."
+  ]
+]
+    .map(([label,detail])=>'<details><summary>'+label+'</summary><p>'+detail+'</p></details>').join('')+
+  menu('Check a sample LPG invoice','data-dialog="gasCase"')+menu('Abuja natural gas research','data-dialog="abuja"')+menu('Prepare an interest note','data-dialog="interest"')+menu('Ask Litrava about gas','data-dialog="ask"')],
+ abuja:['Abuja   /   Research only','Could gas work for your site?',()=>'<p>The AKK corridor is a research opportunity. Site connections, capacity, commercial access and an NNPC partnership are unconfirmed.</p>'+
+  explain('Start with the supply route','Check whether a provider can serve a site by pipeline or delivered CNG. Distinguish metered pipeline gas, compressed natural gas (CNG), liquefied natural gas (LNG) and liquefied petroleum gas (LPG). Study industrial and commercial demand, fleet routes, independent providers and gas-to-power economics separately.')+
+  explain('Assess the costs','Measure the same energy output or comparable vehicle trips. Include reliability, backup and conversion costs in a separate decision.')+
+  explain('Control what you share','Participating in a study would not authorise introductions, demand sharing or purchases. No gas orders or supplier connections are available here.')+
+  menu('Compare energy costs','data-dialog="energy"')+menu('Prepare an interest note','data-dialog="interest"')+menu('Gas roadmap','data-dialog="gas"')],
+ interest:['Local draft   /   Gas research','Prepare an interest note',()=>GasPreview.note()],
+ energy:['Energy comparison   /   Illustration','Compare energy costs',()=>GasPreview.calculator()+menu('Try the fleet and power examples','data-dialog="examples"')+menu('Gas roadmap','data-dialog="gas"')],
+ gasCase:['LPG   /   Fictional example','Do the weights agree?',GasRoles.audit],
+ examples:['Abuja   /   Research only','Energy examples',()=>'<p>Explore fictional figures. Prices and supply are unconfirmed for any specific site.</p><label class="demo-location">Choose an example<select id="analysisType"><option>Generator fuel cost per kWh</option><option>Fleet fuel cost per km</option><option>Missing meter reading</option></select></label><div id="energyResult" aria-live="polite"></div>'+
+  explain('Before making a switch','Confirm availability, tariffs and reliability. Include conversion, financing, maintenance and backup costs in a separate investment review.')+menu('Gas roadmap','data-dialog="gas"')],
+ faq:['LitravaEnergies' ,'Common questions',()=>questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')],
  diesel:['Lagos State  /  Pilot preview','Diesel services',()=>
   '<p>Plan a purchase for your home, business or estate. The proposed pilot starts with prepaid orders in eligible areas.</p>'+
   explain('01   /   Find suppliers or invite your own','Ask for a shortlist by location, volume, timing and budget. Keep existing contracts and renewal dates. Compare private offers only where your terms allow.')+
@@ -77,23 +169,59 @@ function renderQuotes(){
    document.getElementById('offers').innerHTML='<p class="result">'+why+'</p>';return
  }
  const usual=quotes.find(q=>q.name==='A'), sorted=quotes.sort((a,b)=>a.late-b.late||a.total-b.total||a.h-b.h), best=sorted[0];
- const outcome=best.late?'No offer meets the deadline. Try a later time.': 'Supplier '+best.name+' has the lowest on-time total.'+(usual&&!usual.late&&usual.total>best.total?' You save '+money(usual.total-best.total)+' against your usual supplier.':'');
+ const outcome=best.late?'No offer meets the deadline. Try a later time.': 'Supplier '+best.name+' has the lowest on-time total.'+(usual&&!usual.late&&usual.total>best.total?' Potential price difference of '+money(usual.total-best.total)+' against your usual supplier.':'');
  document.getElementById('offers').innerHTML=sorted.map(q=>`<div class="offer ${q===best&&!q.late?'win':''}"><div><strong>Supplier ${q.name}${q.name==='A'?' · Usual':''}</strong><small>${money(q.unit)}/L + ${money(q.fee)} delivery</small></div><div><strong>${money(q.total)}</strong><small>${q.h-12} pm · ${q.late?'Too late':q===best?'Best fit':'On time'}</small></div></div>`).join('')+'<p class="result">'+outcome+'</p>';
 }
 const samples=[
- ['Who can supply me?','Start with your area, litres, deadline and payment needs. In this example Supplier B can deliver 600 L in Lekki by 1 pm. No suppliers have been contacted.','Compare quotes','quotes'],
+ ["Can you help me find a bulk LPG supplier?","Commercial matching is coming soon. Compare the fictional 20 t offers with the same delivery and measurement basis. You decide who to invite.","Compare sample offers","gasBuy"],
+ ["Can I bring my existing gas supplier?","A proposed private invitation needs two confirmations. The existing agreement stays in place with no matching fee.","Review a supplier invitation","gasInviteSupplier"],
+ ["Can I invite my existing gas customers?","The buyer would confirm its sites independently. An invitation shares no balance or customer list.","Review a buyer invitation","gasInviteBuyer"],
+ ["How can I become a gas supplier?","Registration is unavailable. Review the proposed company, document, territory and product checks.","Explore supplier checks","gasSell"],
+ ["How can I manage multiple LPG plants?","Review stock and target gaps for five fictional plants. Transfers and pending deliveries have different effects.","Explore branch reporting","gasManage"],
+ ["When should I reorder gas?","The example at Ikeja suggests a review in 1.5 days. Confirm measured stock, reserve and lead time before deciding. No purchase is created.","Review Ikeja","gasManage"],
+ ["Can you compare diesel and gas costs?","Use independent fuel inputs for the same measured electricity output. Include recurring costs on both sides.","Compare Energy Costs","energy"],
+ ["Would CNG reduce my fleet expenditure?","Compare similar vehicles, loads and distances. Include detours, queues and backup fuel. Without route evidence the difference is unknown.","Review the fleet example","examples"],
+ ["Can you review my gas invoice?","This preview accepts no uploads. Compare the fictional purchase order with independent weights, payments and the invoice.","Review the sample invoice","gasCase"],
+ ["Can you identify delivery discrepancies?","The example shows 350 kg to investigate. Confirm records and tolerance before agreeing any adjustment.","Check the weight","gasCase"],
+ ["Can my business access natural gas in Abuja?","Access is unconfirmed. A qualified provider would need to check the exact site and supply route.","Explore Abuja research","abuja"],
+ ["How do I track outstanding customer payments?","Review direct payments against each customer invoice. Track agreed credit separately from overdue and disputed balances.","Review supplier accounts","gasSell"],
+ ['How do I compare CNG with petrol?','Compare all fuel costs on similar routes and loads, divided by reliable distance readings.','Compare examples','examples'],
+ ['Who can supply me?','Invite a trusted supplier or discover eligible alternatives by area, volume, deadline and payment terms where your contract allows. In this example Supplier B can deliver 600 L in Lekki by 1 pm. No suppliers have been contacted.','Compare quotes','quotes'],
  ['I received 570 L instead of 600 L.','That leaves 30 L to review. Keep the meter ticket and invoice together, then ask the supplier to check the difference. This preview cannot submit a case.','Read the FAQs','faq'],
  ['Can I bring my own customers?','Yes. A supplier could invite existing buyers to keep their agreed terms and record deliveries without a per-litre matching fee.','Supplier guide','suppliers'],
  ['Can you find Jet A-1 suppliers?','Private matching is a future option. The operator would specify an airport, volume, timing and payment terms. Only eligible suppliers allowed by its agreement could be considered. No enquiry has been sent.','Explore aviation','aviation'],
  ['When should we reorder diesel?','A forecast needs complete readings and a delivery lead time. Explore how changing the daily use affects the reserve date. No order is placed.','Try the estimate','generator'],
  ['Did Vehicle 07 receive the petrol?','A card charge alone cannot establish a refill. Review independent evidence and ask the driver and station for clarification.','Review evidence','evidence'],
- ['Can I keep my fuel cards?','The planned fleet service would accept existing statements and match them with mileage records. It would not control your cards.','Open sample report','fleet']
+ ['Can I keep my fuel cards?','The planned fleet service would accept existing statements and match them with mileage records. It would not control your cards.','Open sample report','fleet'],
+ ['What does it cost?','Suppliers participate free with no commission. Basic buying is free. Companies can choose additional software for approvals, audit and reporting.','Explore Enterprise','enterprise'],
+ ['How much will we save?','Test the cost of software, setup and operations against your own assumptions. Only finance can confirm realised benefits.','Estimate savings','savings']
 ];
 function open(name){
  const [group,title,body]=pages[name];
  document.getElementById('category').textContent=group;document.getElementById('panel-title').textContent=title;
  content.innerHTML=body(); if(!panel.open)panel.showModal();
+ panel.dataset.view=name;
+ if(name==='savings') mountSavings();
  panel.scrollTop=0;document.getElementById('panel-title').focus({preventScroll:true});
+ const compare=(id,element,states)=>{
+  const choice=document.getElementById(id);
+  choice.onchange=()=>{document.getElementById(element).innerHTML=explain(...states[choice.selectedIndex])};choice.onchange()
+ };
+ if(name==='network')compare('direction','pathInfo',[
+  ['Invite my supplier','Select a site and verify the contact. Both parties must agree before sharing.'],
+  ['Invite my customer','The buyer chooses the sites. No balances, other customers or prices appear in an invitation.']]);
+ if(name==='audit')compare('relief','caseInfo',[
+  ['₦650,000 under review','Check the 500 L difference with the site and supplier. No payment has been confirmed.'],
+  ['₦650,000 under review','₦12,350,000 paid directly. Keep the remaining amount in dispute and pause reminders on it.'],
+  ['₦0 outstanding','Both parties applied a ₦650,000 credit to the remaining balance. No cash refund was made.']]);
+ if(name==='gasCase') GasRoles.mountAudit(content);
+ if(name==='energy') GasPreview.mountCalculator(content);
+ if(Object.hasOwn(GasRoles.roles,name)) GasRoles.mount(name,content);
+ if(name==='interest'||name.endsWith('Note')) GasPreview.mountNote(content);
+ if(name==='examples')compare('analysisType','energyResult',[
+  ['₦300 vs ₦186.67 per kWh','For the same 150,000 kWh, diesel at ₦45m and gas at ₦28m differ by ₦17m in fuel expense alone. This is an illustration, not a savings forecast.'],
+  ['₦150 vs ₦120 per km','Two comparable 400 km trips cost ₦60,000 in petrol and ₦48,000 in CNG. Check that routes, loads and fuel records match.'],
+  ['More evidence needed','Without metered output for the same period, cost per kWh cannot be compared.']]);
  if(name==='delivery'){
   const input=document.getElementById('received');
   input.onchange=()=>{const gap=600-Number(input.value);document.getElementById('variance').textContent=gap?gap+' L short. Keep the ticket and invoice together and ask the supplier to review the difference.':'The recorded quantity matches the order. Review the invoice and quality evidence separately.'};input.onchange()
@@ -136,12 +264,13 @@ function open(name){
  if(name==='ask'){
   samples.forEach(([q,a,cta,d])=>{
    const button=document.createElement('button');button.textContent=q;button.className='suggest';
-   button.onclick=()=>{document.getElementById('conversation').innerHTML=explain(q,a)+action(cta,d);panel.scrollTo(0,0)};
+   button.onclick=()=>{const answer=document.getElementById('conversation');answer.innerHTML=explain(q,a)+action(cta,d);answer.tabIndex=-1;answer.focus({preventScroll:true});panel.scrollTo(0,0)};
    document.getElementById('prompts').append(button)
   })
  }
 }
 document.addEventListener('click',e=>{const name=e.target.closest('[data-dialog]')?.dataset.dialog;if(name) open(name)});
+panel.addEventListener('close',()=>{if(panel.open)return;content.replaceChildren();delete panel.dataset.view});
 panel.querySelector('.close').onclick=()=>panel.close();
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
 })();

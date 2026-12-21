@@ -40,13 +40,14 @@ async def preview(b, url, version=2):
 
 
 async def begin(b, s):
-    plan = await plan_for(b)
+    plan = await plan_for(b, 17)
     url = "requests/" + await draft(b, plan)
     await write(b, url + "/rounds", await reviewed(b, plan), 1, 201)
     await login(s, 11)
     row = (await desk(s))["inbox"][0]
     path = f"rounds/{row['round_id']}/quotes"
     await write(s, path, quote(1), status=201)
+    await plan_for(b)
     return plan, url, path, await preview(b, url)
 
 
@@ -114,7 +115,8 @@ async def test_fulfilment(client, monkeypatch, accepted):
         await write(r, path, reply, 7)
         row = (await jobs(b))[0]
         assert row["payment"] == "cleared" and row["short_l"] == 600 - accepted
-        assert row["fee_frozen"] == (accepted == 570)
+        assert not row["fee_frozen"]
+        assert (row["status"] == "disputed") == (accepted == 570)
         assert row["status"] == ("disputed" if accepted == 570 else "delivered")
         assert ("receipt" in row["details"]) == (accepted == 600)
         assert "reference" not in (await jobs(r))[0]["details"]
@@ -129,6 +131,7 @@ async def test_expiry_and_fresh_consent(client, monkeypatch):
         await write(s, job + "/confirm", stock, 1, 409)
         assert (await jobs(b))[0]["status"] == "expired"
         assert (await jobs(b))[0]["alerts"].count("Confirmation expired") == 1
+        await plan_for(b, 17)
         choice = await reviewed(b, dict(plan, mode="private"))
         await write(b, url + "/rounds", choice, 3, 409)
         await write(b, url + "/rounds", dict(choice, replacement=True), 3, 201)
@@ -136,6 +139,7 @@ async def test_expiry_and_fresh_consent(client, monkeypatch):
         await login(a, 5)
         row = (await desk(a))["inbox"][0]
         await write(a, f"rounds/{row['round_id']}/quotes", quote(0), status=201)
+        await plan_for(b)
         approval = await preview(b, url, 4)
         assert approval["total_kobo"] == 77100000
         await write(b, url + "/awards", dict(approval, replacement=False), 4, 409)
@@ -201,6 +205,7 @@ async def test_parallel_awards(isolated, monkeypatch):
     db = database(isolated)
     schema = "race_" + uuid4().hex
     tables = (
+        "pair_origins",
         "access_audit",
         "commands",
         "sessions",
