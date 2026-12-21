@@ -11,6 +11,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import text
 
+from app import journal
+
 LOGIN = "le_challenge"
 SESSION = "le_session"
 ORIGINS = {"http://127.0.0.1:3000", "http://localhost:3000"}
@@ -90,6 +92,14 @@ def actor(conn, request):
     )
     if not row:
         raise HTTPException(401, "Access ended. Sign in again or ask your administrator.")
+    if row["role"] == "zone_reviewer":
+        path = request.url.path
+        if row["kind"] != "operations" or not (
+            path in ("/api/v1/me", "/api/v1/operations", "/api/v1/operations/audit")
+            or path.startswith(("/api/v1/operations/zones/", "/api/v1/commands/"))
+        ):
+            raise HTTPException(403, "This reviewer can only manage assigned coverage.")
+    conn.info["evidence_key"] = journal.evidence_key(request.app.state.journal_key)
     expected = request.headers.get("x-workspace-scope")
     if expected and expected != digest(f"{row['digest']}/{row['version']}/{row['site_id']}"):
         raise HTTPException(409, "Your workspace changed. Refresh and review again.")
@@ -277,6 +287,16 @@ def command(conn, request, a, operation, subject, version, body, apply):
         text("""INSERT INTO commands(member_id,key,fingerprint,operation,result_version)
             VALUES (:member,:key,:fingerprint,:operation,:version)"""),
         dict(**params, fingerprint=fingerprint, operation=operation, version=version + 1),
+    )
+    journal.record(
+        conn,
+        request,
+        a,
+        operation,
+        subject,
+        version + 1,
+        key,
+        body.model_dump() if operation.startswith("desk.") else None,
     )
     audit(conn, a["member"], operation, subject)
     return Receipt(operation=operation, version=version + 1)

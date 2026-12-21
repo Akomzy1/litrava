@@ -143,3 +143,9 @@ An allocation with `reverses` now **proposes** a correction. The response acknow
 Trial exits use the current WAT month, `confirmed=true` and version 1. Origin decisions require the referral version, outcome, corresponding reason, fictional proof and explicit confirmation. Both use the existing command key and audit path. Decisions preserve the original trial or introduction. No charges or outbound operations.
 
 `GET /reports/buyer/{version}/{feature}` rechecks membership, site, scoped finance access and current buyer plan before reading the site's current case totals. It is a local entitlement exercise. Retired fee fields always project zero or false. Browser writes include X-Workspace-Scope for stale-tab protection. Never log or persist the session-bound draft key from /me.
+
+## M8 simulation
+
+GET /operations returns a market-scoped desk with a default 30-day period. The API also accepts days=7 or days=90. GET /operations/audit verifies the zone histories before returning signed events. POST /operations/zones/{identifier} uses If-Match and Idempotency-Key. Supply an action, fictional evidence reference, reason and confirmation. Creation also requires a unique name and [west, south, east, north] inside the referenced area. Newly created areas have their own revision sequence. See [review roles](M8.md).
+
+POST /operations/tickets/{identifier} is restricted to full operations reviewers with MFA and assigned markets. Use the current history length as the revision with If-Match, an Idempotency-Key, a permitted step, a fictional DEMO- proof reference and confirmed=true. The steps are claim, escalate, close, reopen and a single retry for a simulated notification. Retry has no external effect. Queue counts reflect source records. Case history and the pilot scorecard are withheld from area-only reviewers. Export checks the command journal before returning role-scoped records.

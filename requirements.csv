@@ -59,10 +59,10 @@ AI05,13,Buyer requests an automatic purchase every Friday,M6,verified,apps/api/t
 AI06,13,A supplier asks whether to extend credit,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
 R01,13,Site history,M5,verified,apps/api/tests/test_finance.py::test_short_delivery_and_quality
 R02,13,Reminders,M5,in_progress,apps/api/tests/test_finance.py::test_scope_history_and_calendar
-T01,14,Low bandwidth,M8,planned,tools/measure_m7.mjs + tools/test_procurement.mjs --m7-network (M7 signed-in rehearsal only)
-T02,14,Recovery,M8,planned,
-T03,14,Security,M8,planned,
-T04,14,Operations,M8,planned,
+T01,14,Low bandwidth,M8,verified,tools/test_procurement.mjs --m7-network --delivery --split + tools/measure_m7.mjs (360 px Chrome)
+T02,14,Recovery,M8,verified,apps/api/tests/test_oversight.py::test_lost_approval_retry_and_suspended_booking
+T03,14,Security,M8,in_progress,apps/api/tests/test_access.py + apps/api/tests/test_oversight.py (trusted transport open)
+T04,14,Operations,M8,in_progress,apps/api/tests/test_operations.py + apps/api/tests/test_oversight.py + docs/M8.md (local queues and recovery)
 T05,14,AI regression,M6,verified,apps/api/tests/test_assistant.py::test_extraction
 T06,14,Platform role,M4,verified,apps/api/tests/test_bookings.py::test_fulfilment
 W01,15,Launch from a link,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
@@ -168,16 +168,16 @@ BC10,45,Release decision,F1,deferred,
 RG01,47,Start disabled,M0,verified,apps/api/tests/test_foundation.py::test_simulation_only
 RG02,47,Record the decision,M1,verified,apps/api/tests/test_access.py::test_mfa_register_eligibility_and_immutable_decisions
 RG03,47,Authorise narrowly,M1,verified,apps/api/tests/test_access.py::test_clearance_matrix
-RG04,47,Reporting only,M8,planned,
-RG05,47,Reject legacy billing,M8,planned,apps/api/tests/test_buyer_policy.py
-RG06,47,Bypass attempt,M8,planned,
-RG07,47,Expiry during a booking,M8,planned,
-RG08,47,Expansion,M8,planned,
-RG09,47,Restore access,M8,planned,
+RG04,47,Reporting only,M8,verified,apps/api/tests/test_release.py + apps/api/tests/test_access.py (reporting scope simulation)
+RG05,47,Reject legacy billing,M8,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_release.py (no supplier fees)
+RG06,47,Bypass attempt,M8,in_progress,apps/api/tests/test_release.py (five simulated channels only)
+RG07,47,Expiry during a booking,M8,in_progress,apps/api/tests/test_oversight.py + apps/api/tests/test_release.py (booking hold and simulated expiry)
+RG08,47,Expansion,M8,verified,apps/api/tests/test_access.py::test_clearance_matrix + apps/api/tests/test_release.py (scope isolation)
+RG09,47,Restore access,M8,in_progress,apps/api/tests/test_release.py + apps/api/tests/test_operations.py (narrow renewal rehearsal)
 ZN01,3,Model Lagos State coverage,M1,verified,apps/api/tests/test_access.py::test_scoped_sites_invite_switch_and_revocation
 ZN02,3,Check delivery eligibility,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
 ZN03,3,Explain unavailable coverage,M3,in_progress,apps/api/tests/test_procurement.py::test_coverage
-ZN04,3,Manage zones and demand,M8,planned,
+ZN04,3,Manage zones and demand,M8,verified,apps/api/tests/test_operations.py + tools/test_operations.mjs + docs/M8.md (local simulation)
 AV16,20,Digital fuel tickets,A1,deferred,
 AV17,20,Flight cost reporting,A1,deferred,
 AV18,20,Anomaly review,A1,deferred,
@@ -233,7 +233,7 @@ EN01,14,Scope,M1,verified,apps/api/tests/test_controls.py::test_independent_asse
 EN02,14,Separation of duties,M4,verified,apps/api/tests/test_controls.py::test_split_order
 EN03,14,Sourcing controls,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
 EN04,14,Assisted review,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
-EN05,14,Audit integrity,M8,planned,
+EN05,14,Audit integrity,M8,in_progress,apps/api/tests/test_oversight.py + apps/api/app/recovery.py + docs/M8.md (local journals and restore)
 EN06,14,Portfolio console,E1,deferred,
 EN07,14,Identity and lifecycle,E1,deferred,
 EN08,14,Integration controls,E2,deferred,

@@ -28,7 +28,7 @@ def test_idempotent_organisations_and_geometry(isolated):
     owner = database(isolated, owner=True)
     fixture = json.loads((ROOT / "fixtures/lagos.json").read_text(encoding="utf8"))
     assert seed(owner) == seed(owner) == {
-        "organisations": 8, "users": 17, "sites": 10, "memberships": 17, "zones": 1 + len(fixture["zones"]),
+        "organisations": 8, "users": 18, "sites": 10, "memberships": 18, "zones": 1 + len(fixture["zones"]),
         "demo_suppliers": len(fixture["suppliers"]),
         "rules": sum(len(s["rules"]) for s in fixture["suppliers"]),
     }
@@ -106,6 +106,10 @@ async def test_simulation_only(isolated):
     assert {path: set(methods) for path, methods in schema["paths"].items()} == {
         "/api/v1/health": {"get"}, "/api/v1/ready": {"get"},
         "/api/v1/coverage": {"get", "post"},
+        "/api/v1/operations": {"get"},
+        "/api/v1/operations/audit": {"get"},
+        "/api/v1/operations/zones/{identifier}": {"post"},
+        "/api/v1/operations/tickets/{identifier}": {"post"},
         **{"/api/v1/"+path:{"get"} for path in (
             "origin-reviews","ask","ask/{identifier}","finance/{month}","files/{identifier}","reports/fee-trial","reports/buyer/{version}/{feature}","bookings","booking-alerts","procurement","requests/{identifier}/comparison","reconciliation","relationships","auth/inbox","me","sites","credentials/{credential_id}/evidence","suppliers/{supplier_id}",
             "suppliers/{supplier_id}/eligibility/{zone_id}","policy/records","commands/{key}")},

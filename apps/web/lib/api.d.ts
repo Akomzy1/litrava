@@ -715,6 +715,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Desk */
+        get: operations["desk_api_v1_operations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operations/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export */
+        get: operations["export_api_v1_operations_audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operations/tickets/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Update Ticket */
+        post: operations["update_ticket_api_v1_operations_tickets__identifier__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/operations/zones/{identifier}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide */
+        post: operations["decide_api_v1_operations_zones__identifier__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/origin-reviews": {
         parameters: {
             query?: never;
@@ -1334,6 +1402,32 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** Activity */
+        Activity: {
+            /**
+             * At Time
+             * Format: date-time
+             */
+            at_time: string;
+            /** Next Update */
+            next_update: string | null;
+            /**
+             * Owner
+             * Format: uuid
+             */
+            owner: string;
+            /** Proof */
+            proof: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revision */
+            revision: number;
+            /** Step */
+            step: string;
+        };
         /** Allocate */
         Allocate: {
             /** Invoice */
@@ -1870,6 +1964,46 @@ export interface components {
             /** Site */
             site: string | null;
         };
+        /** DeskTicket */
+        DeskTicket: {
+            /**
+             * Actions
+             * @default []
+             */
+            actions: string[];
+            /** Category */
+            category: string;
+            /**
+             * History
+             * @default []
+             */
+            history: components["schemas"]["Activity"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Late
+             * @default false
+             */
+            late: boolean;
+            /**
+             * Opened
+             * Format: date-time
+             */
+            opened: string;
+            /**
+             * Source Open
+             * @default true
+             */
+            source_open: boolean;
+            /**
+             * Zone
+             * Format: uuid
+             */
+            zone: string;
+        };
         /** Dialog */
         Dialog: {
             /**
@@ -2049,6 +2183,35 @@ export interface components {
             month: string;
             /** Site */
             site: string;
+        };
+        /** FollowUp */
+        FollowUp: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Proof */
+            proof: string;
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "claim" | "escalate" | "close" | "reopen" | "retry";
+        };
+        /** Gap */
+        Gap: {
+            /** Outcome */
+            outcome: string;
+            /** Searches */
+            searches: number;
+            /** Segment */
+            segment: string;
+            /**
+             * Zone Id
+             * Format: uuid
+             */
+            zone_id: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2401,6 +2564,40 @@ export interface components {
              */
             rationale: "first introduction verified" | "prior agreement verified";
         };
+        /** Overview */
+        Overview: {
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /** Days */
+            days: number;
+            /** Due */
+            due: number;
+            /** Gaps */
+            gaps: components["schemas"]["Gap"][];
+            /** Metrics */
+            metrics: {
+                [key: string]: string;
+            };
+            /**
+             * Mode
+             * @default simulation
+             * @constant
+             */
+            mode: "simulation";
+            /** On Time */
+            on_time: number;
+            /** Queues */
+            queues: {
+                [key: string]: number;
+            };
+            /** Tickets */
+            tickets: components["schemas"]["DeskTicket"][];
+            /** Zones */
+            zones: components["schemas"]["ReviewedZone"][];
+        };
         /** Plan */
         Plan: {
             /**
@@ -2720,6 +2917,35 @@ export interface components {
             /** Options */
             options: string[];
         };
+        /** ReviewedZone */
+        ReviewedZone: {
+            /** Bounds */
+            bounds: number[];
+            /** Can Activate */
+            can_activate: boolean;
+            /** Can Create */
+            can_create: boolean;
+            /** Capacity L */
+            capacity_l: number;
+            /** Enabled */
+            enabled: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            last: components["schemas"]["Signed"] | null;
+            /** Lga */
+            lga: string;
+            /** Market */
+            market: string;
+            /** Name */
+            name: string;
+            /** Suppliers */
+            suppliers: number;
+            /** Version */
+            version: number;
+        };
         /** Search */
         Search: {
             /** Latitude */
@@ -2775,6 +3001,60 @@ export interface components {
             confirmed: true;
             /** Fingerprint */
             fingerprint: string;
+        };
+        /** Signed */
+        Signed: {
+            /** Action */
+            action: string;
+            /** Evidence */
+            evidence: string;
+            /** Footprint */
+            footprint: string;
+            /**
+             * Member
+             * Format: uuid
+             */
+            member: string;
+            /** Previous */
+            previous: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "reviewer" | "zone_reviewer";
+            /**
+             * Scope
+             * @default AGO/supply/simulation
+             * @constant
+             */
+            scope: "AGO/supply/simulation";
+            /** Seal */
+            seal: string;
+            /**
+             * Source
+             * @default operations
+             * @constant
+             */
+            source: "operations";
+            /**
+             * Zone Id
+             * Format: uuid
+             */
+            zone_id: string;
         };
         /** Signing */
         Signing: {
@@ -3209,6 +3489,43 @@ export interface components {
             neighbourhood: string;
             /** State */
             state: string;
+        };
+        /** ZoneDecision */
+        ZoneDecision: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "activate" | "suspend" | "create";
+            /** Bounds */
+            bounds?: number[] | null;
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Evidence */
+            evidence: string;
+            /** Name */
+            name?: string | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "Boundary checked" | "Coverage reviewed" | "Safety review" | "Evidence expired";
+        };
+        /** ZoneHistory */
+        ZoneHistory: {
+            /** Events */
+            events: components["schemas"]["Signed"][];
+            /** Follow Up */
+            follow_up: components["schemas"]["DeskTicket"][];
+            /**
+             * Mode
+             * @default simulation
+             * @constant
+             */
+            mode: "simulation";
         };
         /** Share */
         app__assistant__Share: {
@@ -4580,6 +4897,127 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["Change"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    desk_api_v1_operations_get: {
+        parameters: {
+            query?: {
+                days?: "7" | "30" | "90";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_api_v1_operations_audit_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ZoneHistory"];
+                };
+            };
+        };
+    };
+    update_ticket_api_v1_operations_tickets__identifier__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FollowUp"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_api_v1_operations_zones__identifier__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                identifier: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ZoneDecision"];
             };
         };
         responses: {

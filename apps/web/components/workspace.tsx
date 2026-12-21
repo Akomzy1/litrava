@@ -9,6 +9,7 @@ import type { components } from "../lib/api";
 import { Assistant } from "./assistant";
 import { Finance } from "./finance";
 import { Jobs } from "./jobs";
+import { Operations } from "./operations";
 import { Procurement } from "./procurement";
 import { Reconciliation } from "./reconciliation";
 import { type Action, Register } from "./register";
@@ -19,6 +20,7 @@ type Schema = components["schemas"];
 type Account = Schema["Account"];
 type Stage = Schema["Step"]["stage"] | "loading";
 type Data = {
+  operations: Schema["Overview"] | null;
   ledger: Schema["Ledger"] | null;
   account: Account;
   profiles: Schema["Profile"][];
@@ -43,6 +45,7 @@ const numbers = [
   "Palm Yard finance",
   "Hotel recipient",
   "Hotel requester",
+  "Zone reviewer",
 ];
 
 class Failure extends Error {
@@ -125,9 +128,18 @@ async function readWorkspace(): Promise<Data> {
   const profiles = await Promise.all(
     account.suppliers.map((s) => query<Schema["Profile"]>(`suppliers/${s.id}`)),
   );
-  const records = account.kind === "operations" ? await query<Schema["Simulation"][]>("policy/records") : [];
+  const records = account.kind === "operations" && account.role === "reviewer" ? await query<Schema["Simulation"][]>("policy/records") : [];
   const ledger = account.signer ? await query<Schema["Ledger"]>("relationships") : null;
-  return { account, profiles, records, ledger };
+  let operations: Data["operations"] = null;
+  if (account.kind === "operations" && ["reviewer", "zone_reviewer"].includes(account.role)) {
+    try {
+      operations = await query<Schema["Overview"]>("operations");
+    } catch (error) {
+      // Never keep a stale report or suppress auth and scope errors.
+      if (!(error instanceof Failure) || error.status < 500) throw error;
+    }
+  }
+  return { account, profiles, records, ledger, operations };
 }
 
 export function Workspace(){
@@ -277,6 +289,17 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
 
   const act: Action = (path, body, version, message) =>
     void run(async () => {
+      if (path === "operations/audit") {
+        const history = await query<Schema["ZoneHistory"]>(path);
+        const file = new Blob([JSON.stringify(history, null, 2)], { type: "application/json" });
+        const anchor = document.createElement("a");
+        anchor.href = URL.createObjectURL(file);
+        anchor.download = "simulated-zone-audit.json";
+        anchor.click();
+        URL.revokeObjectURL(anchor.href);
+        setNote(message);
+        return;
+      }
       if (body && path.endsWith("/export")) {
         const approved = await query<Schema["Link"]>(path, body, {
           "If-Match": String(version),
@@ -498,11 +521,20 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
         {account.kind === "buyer" &&
           " Invite a supplier you trust or discover new suppliers through LitravaEnergies where your terms allow."}
       </p>
-      <Assistant
+      {data.operations && <Operations report={data.operations} act={act} busy={busy} />}
+      {!data.operations && account.kind === "operations" && ["reviewer", "zone_reviewer"].includes(account.role) && (
+        <section className="paper" aria-label="Coverage report unavailable">
+          <p role="status">The coverage report is temporarily unavailable. You’re still signed in.</p>
+          <button type="button" disabled={busy} onClick={() => recheck(n => n + 1)}>
+            Retry coverage report
+          </button>
+        </section>
+      )}
+      {account.role !== "zone_reviewer" && <Assistant
         key={`ask/${account.company}/${account.role}/${account.site_id}`}
         account={account}
         query={query}
-      />
+      />}
       {status}
       <fieldset disabled={busy}>
         {active && (
@@ -548,7 +580,7 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
           (account.kind === "supplier" && account.role === "dispatcher")) && (
           <Procurement key={`quotes/${account.company}/${account.site_id}`} account={account} query={query} />
         )}
-        <Jobs key={`jobs/${account.company}/${account.site_id}`} account={account} query={query} />
+        {account.role !== "zone_reviewer" && <Jobs key={`jobs/${account.company}/${account.site_id}`} account={account} query={query} />}
         {(["finance", "admin", "reviewer", "household"].includes(account.role) ||
           active?.role === "approver") && (
           <Finance key={`finance/${account.company}/${account.site_id}`} account={account} query={query} />

@@ -13,11 +13,13 @@ REVOKE ALL ON DATABASE litrava_demo, litrava_test FROM PUBLIC;
 GRANT CONNECT ON DATABASE litrava_demo, litrava_test TO litrava_owner, litrava_api;
 \connect litrava_demo
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE, CREATE ON SCHEMA public TO litrava_owner;
 GRANT USAGE ON SCHEMA public TO litrava_api;
 \connect litrava_test
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE, CREATE ON SCHEMA public TO litrava_owner;
 GRANT USAGE ON SCHEMA public TO litrava_api;

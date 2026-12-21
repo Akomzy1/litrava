@@ -215,8 +215,34 @@ def context(conn, buyer, site, day, *, related=True):
     return connected, terms, blocked, exclusive
 
 
-def shortlist(conn, buyer, plan, anchor, secret):
+def record_gap(conn, a, plan, when, secret, reason):
+    # One failed search per distinct plan, site and WAT day. No pin, customer,
+    # price, recipient, raw plan or selected supplier in the observation table.
+    def token(value):
+        return hmac.digest(secret.encode(), ("coverage/v1/" + value).encode(), "sha256").hex()
+
+    day = when.astimezone(WAT).date()
+    sample = plan.model_dump_json(exclude={"recipient", "benchmark"})
+    run(
+        conn,
+        """INSERT INTO coverage_samples(token,cohort,zone_id,day,segment,outcome)
+        SELECT :token,:cohort,e.zone_id,:day,:segment,:reason FROM sites s
+        JOIN simulation_zones e ON e.zone_id=s.zone_id WHERE s.id=:site AND s.organisation_id=:org
+        ON CONFLICT DO NOTHING""",
+        token=token(str(day) + "/" + sample),
+        cohort=token(plan.site),
+        day=day,
+        segment=a["kind"],
+        reason=reason,
+        site=plan.site,
+        org=a["org"],
+    )
+
+
+def shortlist(conn, buyer, plan, anchor, secret, gaps=None):
     """Also used for eligibility rechecks. Never project the whole result to a supplier."""
+    run(conn, "SELECT pg_advisory_xact_lock_shared(281501)")
+    failures = []
     site = UUID(plan.site)
     start, end = map(instant, (plan.earliest, plan.deadline))
     day = start.astimezone(WAT).date()
@@ -227,6 +253,8 @@ def shortlist(conn, buyer, plan, anchor, secret):
     scopes = {}
 
     def finish():
+        if gaps is not None and not choices:
+            gaps.append(failures[0] if failures else "No eligible supplier")
         if not choices and not messages:
             messages.append(
                 "No eligible coverage for this pin and access type. Check the site or access needs. No one was contacted."
@@ -243,25 +271,32 @@ def shortlist(conn, buyer, plan, anchor, secret):
             review=signature, options=choices, messages=list(dict.fromkeys(messages))
         ), scopes
 
-    enabled = run(
+    revisions = dict(
+        run(conn, "SELECT zone_id,max(revision) FROM zone_history GROUP BY zone_id").all()
+    )
+    enabled, home_zone = run(
         conn,
-        """SELECT e.enabled AND z.preview AND m.preview FROM sites s
+        """SELECT coalesce(e.enabled,false) AND z.preview AND m.preview,z.id FROM sites s
         JOIN service_zones z ON z.id=s.zone_id JOIN markets m ON m.code=z.market
         LEFT JOIN simulation_zones e ON e.zone_id=z.id WHERE s.id=:site AND s.organisation_id=:buyer""",
         site=site,
         buyer=buyer,
-    ).scalar()
+    ).one()
     if not enabled:
+        failures.append("Service paused or unmapped")
         messages.append("Service is paused or unmapped here. Choose another assigned site.")
     if plan.payment != "prepaid":
+        failures.append("Payment terms")
         messages.append(
             "Credit is unavailable. Review payment requirements without changing existing terms."
         )
     if plan.budget_kobo and plan.budget_unit == "month":
+        failures.append("Budget basis")
         messages.append(
             "Set a per-delivery limit before inviting suppliers. The monthly cap is not a delivery budget."
         )
     if exclusive and (len(exclusive) > 1 or plan.mode != "private"):
+        failures.append("Agreement restrictions")
         messages.append(
             "Exclusive site. Only a private request to the contracted supplier is permitted."
         )
@@ -296,10 +331,12 @@ def shortlist(conn, buyer, plan, anchor, secret):
         if not first["verified"] or not first["eligible"] or first["payment"] != plan.payment:
             continue
         if plan.access == "compact" and not first["compact_access"]:
+            failures.append("Site access")
             continue
         doc = terms.get(seller)
         t = doc.terms if doc else None
         if t and plan.litres < t.minimum_l:
+            failures.append("Volume")
             messages.append(f"Agreement minimum is {t.minimum_l:,} L. Check the quantity.")
             continue
         current = {
@@ -319,23 +356,28 @@ def shortlist(conn, buyer, plan, anchor, secret):
         if not valid:
             permitted = [r for r in lanes if (r["zone_id"], r["revision"]) in current]
             if not permitted:
+                failures.append("Eligibility")
                 unavailable.append(
                     "No verified service here through the delivery deadline. Try a nearer date."
                 )
             elif not any(r["min_l"] <= plan.litres <= r["capacity_l"] for r in permitted):
+                failures.append("Volume")
                 unavailable.append(
                     "The quantity falls outside available minimums or capacity. Review litres."
                 )
             else:
+                failures.append("Delivery window")
                 unavailable.append("Check the delivery date, service hours and minimum lead time.")
             continue
         if len({r["delivery_kobo"] for r in valid}) > 1:
+            failures.append("Price conflict")
             messages.append(
                 "Overlapping delivery charges need clarification. The affected supplier is withheld."
             )
             continue
         lane = min(valid, key=lambda r: (r["lead_minutes"], r["metres"], str(r["zone_id"])))
         if t and t.delivery_kobo != lane["delivery_kobo"]:
+            failures.append("Price conflict")
             messages.append(
                 "The agreement and service area charges differ. Clarify the delivery fee."
             )
@@ -364,6 +406,9 @@ def shortlist(conn, buyer, plan, anchor, secret):
             choice.model_dump_json(exclude={"preferred"})
             + str(doc.id if doc else "")
             + str((lane["zone_id"], lane["revision"], lane["site_version"], lane["zone_version"]))
+            + "".join(
+                f"/{z}/{revisions[z]}" for z in (home_zone, lane["zone_id"]) if z in revisions
+            )
         )
         scopes[seller] = (stamp, doc.id if doc else None, lane)
     if not choices:
@@ -654,7 +699,11 @@ def procurement(api, engine, secret):
             site_access(conn, a, body.site, True)
             now = clock()
             validate_window(body, now)
-            return shortlist(conn, a["org"], body, now, secret)[0]
+            gaps = []
+            result = shortlist(conn, a["org"], body, now, secret, gaps)[0]
+            if gaps:
+                record_gap(conn, a, body, now, secret, gaps[0])
+            return result
 
     @api.post("/requests", status_code=201)
     def save(body: Plan, request: Request) -> Receipt:

@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 
 const allowed = [
+  /^operations(\/audit|\/(zones|tickets)\/[a-f0-9-]+)?$/,
   /^origin-reviews(\/[a-f0-9-]+)?$/,
   /^subscriptions\/(downgrade|enable)$/,
   /^reports\/buyer\/\d+\/[a-z_]+$/,

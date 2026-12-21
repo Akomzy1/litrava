@@ -1,8 +1,8 @@
 # Engineering handoff
 
-**Current stage** - Enterprise v2.0 and PRD v0.22. See [M7 acceptance evidence](#m7-acceptance-update--21-december-2026) and [review instructions](docs/M7.md). See [service navigation and tests](#17-december-2026--v192-service-navigation). See [website upgrade and validation](docs/UPGRADE_1_9_1.md) and [previous reconciliation](docs/UPGRADE_1_7.md). SITE and M0 now include the Lagos State coverage simulation. See the [geography change list](docs/GEOGRAPHY_CHANGES.md) and [coverage guide](docs/COVERAGE.md). See [Windows startup and checks](docs/LOCAL.md).
+**Current stage** - Enterprise v2.0 and PRD v0.22. [M8 local rehearsal](docs/M8.md) is in acceptance testing. See [M7 acceptance evidence](#m7-acceptance-update--21-december-2026) and [review instructions](docs/M7.md). See [service navigation and tests](#17-december-2026--v192-service-navigation). See [website upgrade and validation](docs/UPGRADE_1_9_1.md) and [previous reconciliation](docs/UPGRADE_1_7.md). SITE and M0 now include the Lagos State coverage simulation. See the [geography change list](docs/GEOGRAPHY_CHANGES.md) and [coverage guide](docs/COVERAGE.md). See [Windows startup and checks](docs/LOCAL.md).
 
-**Next application task** - The [pre-M7 diesel checks](docs/DIESEL_CONTROLS.md) passed in simulation. Complete the physical device and accessibility review for M7 before opening M8. See [M6](docs/M6.md). See [M5](docs/M5.md). See [M4](docs/M4.md). See the [M3 hotel rehearsal](docs/M3.md). See the [M2 rehearsal](docs/M2.md). M1 walkthrough and fictional accounts are in [Access rehearsal](docs/M1.md).
+**Next application task** - The [pre-M7 diesel checks](docs/DIESEL_CONTROLS.md) passed in simulation. Review [M8 evidence and remaining gates](docs/M8.md) and finish M7 physical installation and assistive technology acceptance before founder review. See [M6](docs/M6.md). See [M5](docs/M5.md). See [M4](docs/M4.md). See the [M3 hotel rehearsal](docs/M3.md). See the [M2 rehearsal](docs/M2.md). M1 walkthrough and fictional accounts are in [Access rehearsal](docs/M1.md).
 
 Milestone results below describe the scope at the time of each rehearsal. The 20 additional v1.7 rows assigned to M1–M5 have been reviewed. All 20 now have local simulation evidence. See the 17 December closeout below. The [tracker](requirements.csv) records individual results.
 
@@ -17,7 +17,8 @@ Milestone results below describe the scope at the time of each rehearsal. The 20
 | M5 | Implemented locally | Simulated invoices, evidence, reconciliation, cases and reporting. See the M5 handoff below. |
 | M6 | Implemented locally | Ask LitravaEnergies, scoped evidence, unsent drafts and simulated support. See [the rehearsal](docs/M6.md). |
 | M7 | Implemented locally, device acceptance open | Chrome, Edge, WebKit, offline revocation, safe updates and 200 measured screen refreshes. See [remaining checks](docs/M7.md#real-device-sign-off). |
-| M8–M9 | Planned | Operations and founder acceptance remain gated |
+| M8 | Local rehearsal · acceptance open | [Zone controls and remaining gates](docs/M8.md) |
+| M9 | Planned | Founder acceptance remains gated |
 | ENT1–ENT3 | Deferred | See [Enterprise roadmap](BUILD_PLAN.md) |
 | A1, A2, A3, F1, F2, F3, G1, E1–2, GAS0–4, AB0–2 | Deferred | Require a separate product decision |
 | Live operations in all territories | Disabled | No documented clearance |
@@ -389,7 +390,7 @@ Run from the repository root unless specified. For browser tests set PLAYWRIGHT_
 
 M7 local implementation and browser simulation are in place. Keep device acceptance open for Android installation, iPhone Safari/Home Screen, native screen-reader and touch review, supported HTTPS update behaviour and shared-device testing. Browser emulation does not establish those results. Push, SMS and email remain simulated. Pending retry keys are in memory only. No independent database stress run. The T01 95-of-100 low-bandwidth gate belongs to M8.
 
-Finish M7 device acceptance first. M8 operations and M9 founder review retain their separate gates. After a separate decision, ENT1 covers a signed monthly finance close with existing suppliers, ENT2 adds consumption, tank and fleet checks and board reporting, and ENT3 adds scoped ERP, sensor, SSO and group integration. See [dependencies](BUILD_PLAN.md) and [acceptance](docs/ACCEPTANCE.md). No future sector, commercial operation or live integration has been enabled. No deployment, commit or push.
+M7 device acceptance and local M8 engineering can now proceed in parallel by founder decision. Keep M9 gated. After a separate decision, ENT1 covers a signed monthly finance close with existing suppliers, ENT2 adds consumption, tank and fleet checks and board reporting, and ENT3 adds scoped ERP, sensor, SSO and group integration. See [dependencies](BUILD_PLAN.md) and [acceptance](docs/ACCEPTANCE.md). No future sector, commercial operation or live integration has been enabled. No deployment, commit or push.
 
 ### Source export
 
@@ -403,7 +404,7 @@ Passed `python website/tools/portable.py`, `python tools/build_site.py`, `python
 
 ## M7 acceptance update · 21 December 2026
 
-M7 installation and reliability controls are implemented in the local simulation. W04–W10 and LEPW01–02 have local browser evidence. W01–03 and LEPW03 still need device sign-off. No physical mobile device was available. M8 and all later milestones remain unopened. No migrations, authentication, billing, commercial or release settings changed.
+M7 installation and reliability controls are implemented in the local simulation. W04–W10 and LEPW01–02 have local browser evidence. W01–03 and LEPW03 still need device sign-off. No physical mobile device was available. At this M7 checkpoint M8 had not yet started. See the subsequent M8 entry below. No migrations, authentication, billing, commercial or release settings changed.
 
 ### Changes
 
@@ -425,3 +426,31 @@ M7 installation and reliability controls are implemented in the local simulation
 Initial overlapping rehearsals saw a database timeout and a 503 at sign-in. Fresh serial runs passed. The performance numbers cover authenticated task refreshes with real API reads, excluding startup and OTP. Chrome rejected the disposable certificate for service-worker registration. Its unavailable warning was visible. Worker installation and replacement were verified separately on the normal loopback origin. The TLS fixture did not add a trusted certificate or alter browser security settings outside its isolated test process.
 
 [Next acceptance steps](docs/M7.md#real-device-sign-off) require a trusted device test origin, Android Chrome and iPhone Safari in browser and installed modes, TalkBack and VoiceOver, and shared-device retests. Accessibility tree assertions do not establish spoken output. No public launch approval.
+
+## M8 started locally · 21 December 2026
+
+The founder explicitly authorised starting M8 while keeping W01–03 and LEPW03 open for physical M7 acceptance. The starting GitHub revision is 6d11886. This entry records the initial local slice. See [the desk walkthrough, owners and gaps](docs/M8.md). M9, hosted deployment and live activity remain closed.
+
+- Added MFA-protected coverage operations, independent area review, private PostGIS zone creation and versioned suspension and activation. A zone change invalidates earlier reviews. The service continues to use existing supplier and agreement checks. The public M0 examples remain separate.
+- Signed per-zone events link the reviewer and role, UTC time, reason, evidence, request ID and prior revision. Exports verify the sequence first. This work covers zone history only. Dashboard counts include qualified coverage, suppressed failed searches, current queues and a first rolling delivery measure.
+- Local migrations through 0016_zone_reviewer, application-role readiness and two seed runs passed on the demo database. Counts agreed at eight organisations, 18 memberships, ten sites and 22 zone records, including the legacy example.
+- API regression across ten modules initially passed 161 of 162. The route inventory correctly detected three new endpoints. Updated its exact allowlist and reran `python -m pytest tests/test_foundation.py tests/test_operations.py -q`. All 24 passed. Permission checks covered the second factor, denial of customer and supplier requests, restricted second reviewer, self-approval, stale and duplicate commands, out-of-bounds zones, stale offers, signature verification and small-group suppression.
+- `python -m ruff check .` passed. Generated OpenAPI and TypeScript refreshed. A direct comparison with 6d11886 found all 74 prior paths and 98 prior schemas unchanged. New models have distinct names to preserve the M0 coverage types. The web type check and all three component tests passed. No physical phone was connected. The disposable certificate remained untrusted for Chrome worker installation.
+- Biome lint passed across 33 files. `npm.cmd run build` completed with all four static pages. The local web service runs the rebuilt application. On a fresh isolated rollback API, `node tools/test_operations.mjs` passed in Chrome at 360 and 1440 px. The script checked both MFA steps, keyboard submission, no horizontal overflow, two separate reviewers, self-activation prevention, suspension, activation, audit download with linked events and creation of a paused zone. No scheduled jobs, fees or external messages were enabled.
+- Project and brand checks passed with 48 PRD sections and 306 requirement IDs. The first slice left ZN04, EN05 and T04 open. See subsequent rehearsal evidence below.
+
+## M8 local rehearsal · 21 December 2026
+
+The desktop and mobile reviewer desk now includes staff case ownership, escalation, closure, reopening and an independent simulated notice retry. Existing bookings remain visible during a zone pause. A reviewer can inspect delivery and payment flags without changing a financial record. The scorecard separates measured simulation counts from unavailable commercial outcomes. See [runbook, evidence and owners](docs/M8.md).
+
+- Applied 0017_rehearsal locally. Two seed runs matched at eight organisations, 18 users, 18 memberships, ten sites, 22 zones, four demo suppliers and 14 rules.
+- API contracts gained four operations paths and nine new schemas. Compared with 6d11886, all 74 original paths and 98 original schemas were unchanged. OpenAPI generation and type checks, Biome across 35 files, all three component tests, Python dependency checks and the four-page Next build passed.
+- The kit, Double L brand, menu, Gas, savings, schema, lock metadata and credential-pattern checks passed locally. The manual CI template remains inactive. No remote automation ran.
+- Encrypted in-memory backup and restore reconciled 69 table counts, evidence hashes, journal links, role restrictions and a 50,000 kobo outstanding balance. Two replays and a rollback of write permissions followed by forward repair preserved the snapshot. Both isolated databases were released.
+- Chrome at 360 and 1440 px passed MFA, keyboard operation, overflow, follow-up history, two-reviewer zone changes, restricted and full audit downloads and paused zone creation on the rollback server. The first cold request to the desk returned HTTP 503 and the rerun passed.
+- T01 passed in Chrome 158.0.8127.38 at 360×800, 1.5 Mbps and 150 ms latency. After fixing a test selector that ran before the approval preview opened, all 100 authenticated request editor refreshes and all 100 quote comparisons met 3 s. Median, p95 and maximum were 233/281/417 ms and 233/330/862 ms respectively. These are warm workspace screens. Total review and approval passed with throttling and no horizontal scrolling. Three private bids, payment confirmation by the supplier's finance user and split delivery of 570 of 600 L produced a 30 L case with no supplier charge.
+- Ruff and all 166 API tests passed after the per-receipt volume comparison and signed follow-up checks. Altering a case projection or a journal signature blocked audit export. The channel matrix uses simulated PWA, assistant, API, operations and scheduler entry points. It grants no live authority.
+- The first standard browser suite passed nine of ten. A temporary operations report failure could obscure a successful second-factor check. The workspace now withholds the report while unavailable, keeps the verified session and offers a read-only retry. Authentication and authorisation errors still fail closed.
+- After rebuilding, all ten Playwright checks passed on mobile and desktop, including a forced report 503 followed by successful retrieval. The website, workspace and normal simulation readiness routes returned HTTP 200. No rollback server remains active.
+
+The local rehearsal is complete. M7 physical testing, trusted transport, independent release controls and the clean CI run remain open. Product and compliance must review the [remaining gaps](docs/M8.md) before M9. No live service, fee, deployment or future milestone was activated.

@@ -92,11 +92,12 @@ def evidence(conn, r, member, content):
     content = json.dumps(content, sort_keys=True, separators=(",", ":"))
     run(
         conn,
-        """INSERT INTO review_files VALUES (:id,:bill,:actor,:content,:hash,:now)
+        """INSERT INTO review_files VALUES (:id,:bill,:actor,'v1.' || encode(pgp_sym_encrypt(:content,:key,'cipher-algo=aes256'),'base64'),:hash,:now)
         ON CONFLICT DO NOTHING""",
         id=uuid4(),
         bill=r["id"],
         actor=member,
+        key=conn.info["evidence_key"],
         content=content,
         hash=digest(content),
         now=p.clock(),
@@ -738,9 +739,11 @@ def finance(api, engine):
             if not row:
                 fail()
             bill(conn, a, who, row["bill"], False)
-            check(digest(row["content"]) == row["checksum"], "The evidence needs review.")
+            content=run(conn,"SELECT pgp_sym_decrypt(decode(:cipher,'base64'),:key)",
+                cipher=row["content"][3:],key=conn.info["evidence_key"]).scalar_one()
+            check(digest(content) == row["checksum"], "The evidence needs review.")
             audit(conn, a["member"], "finance.evidence", identifier)
-            return dict(content=row["content"], checksum=row["checksum"])
+            return dict(content=content, checksum=row["checksum"])
 
     @api.post("/invoices", status_code=201)
     def capture_bill(body: f.ImportBill, request: Request) -> Receipt:

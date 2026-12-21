@@ -12,6 +12,7 @@ from app.assistant import assistant
 from app.bookings import bookings
 from app.finance import finance
 from app.identity import Input, Receipt, actor, authentication, command, protect, require
+from app.operations import operations
 from app.procurement import procurement
 from app.reconciliation import reconciliation
 from app.register import Supplier, register, suppliers
@@ -109,6 +110,7 @@ def router(engine, secret):
     api = APIRouter(prefix="/api/v1", dependencies=[Depends(protect)], tags=["workspace"])
     authentication(api, engine, secret)
     register(api, engine)
+    operations(api, engine, secret)
     relationships(api, engine, secret)
     procurement(api, engine, secret)
     bookings(api, engine, secret)

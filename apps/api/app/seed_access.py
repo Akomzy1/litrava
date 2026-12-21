@@ -123,6 +123,7 @@ def seed_access(conn, key):
             ("yard-finance", "yard", "finance", []),
             ("hotel-recipient", "hotel", "staff", ["hotel-main", "hotel-annex"]),
             ("hotel-requester", "hotel", "staff", ["hotel-main", "hotel-annex"]),
+            ("area-reviewer", "ops", "zone_reviewer", []),
         ],
         1,
     ):
@@ -150,6 +151,8 @@ def seed_access(conn, key):
             guest=alias == "guest",
         ).scalar()
         if created:
+            if org == "ops":
+                run("INSERT INTO ops_markets(member,market) VALUES (:member,'ng-la') ON CONFLICT DO NOTHING",member=member)
             for site in sites:
                 run(
                     """INSERT INTO site_grants(organisation_id,member_id,site_id,role,created_by)

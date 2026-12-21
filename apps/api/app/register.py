@@ -100,6 +100,8 @@ class Check(BaseModel):
 
 
 def suppliers(conn, a):
+    if a["role"] == "zone_reviewer":
+        return []
     if a["kind"] == "operations":
         require(a, "operations", "reviewer")
     elif a["kind"] != "supplier" or a["role"] not in ("dispatcher", "finance"):
@@ -137,10 +139,11 @@ def credential_snapshot(conn, org, through=None):
             text("""
         SELECT DISTINCT ON (z.id) z.id AS zone_id,z.name AS zone,s.revision,s.radius_m,
            s.min_l,s.capacity_l,s.delivery_kobo,s.product,s.activity,s.valid_from,s.valid_to,
-           p.suspended,(z.preview AND m.preview AND s.verified AND s.zone_version=z.version
+           p.suspended,(z.preview AND m.preview AND e.enabled IS TRUE AND s.verified AND s.zone_version=z.version
            AND s.product='AGO' AND s.activity='supply') AS enabled
         FROM service_areas s JOIN supplier_profiles p USING(organisation_id)
         JOIN service_zones z ON s.zone_id=z.id JOIN markets m ON z.market=m.code
+        LEFT JOIN simulation_zones e ON e.zone_id=z.id
         WHERE s.organisation_id=:org AND s.valid_from<=now()
         ORDER BY z.id,s.revision DESC
     """),

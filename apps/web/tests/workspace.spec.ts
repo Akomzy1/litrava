@@ -107,7 +107,18 @@ test("Admin and household have independent sessions and scoped site access", asy
 test("Operations needs a second code and dispatcher cannot clear expired credentials", async ({
   page,
 }, info) => {
+  const report = "**/api/v1/access/operations";
+  if (info.project.name === "mobile") {
+    await page.route(report, route => route.fulfill({status: 503, json: {detail: "Report unavailable"}}));
+  }
   await login(page, 8);
+  if (info.project.name === "mobile") {
+    await expect(page.getByRole("region", {name: "Coverage operations"})).toHaveCount(0);
+    await expect(page.getByText(/still signed in/)).toBeVisible();
+    await page.unroute(report);
+    await page.getByRole("button", {name: "Retry coverage report"}).click();
+  }
+  await expect(page.getByRole("region", {name: "Coverage operations"})).toBeVisible({timeout: 45000});
   await expect(page.getByRole("heading", { name: "Release decisions" })).toBeVisible();
   await page
     .locator("summary")

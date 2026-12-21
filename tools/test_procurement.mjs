@@ -51,11 +51,26 @@ async function shot(page,name){
  await jobs(page).screenshot({path:out+"/"+name+".png",animations:"disabled"});
 }
 async function throughDelivery(){
-  await b.setViewportSize({width:1440,height:920});
+  const network=measure?await b.context().newCDPSession(b):null;
+  await b.setViewportSize(measure?{width:360,height:800}:{width:1440,height:920});
+  if(network){
+    await network.send("Network.enable");
+    await network.send("Network.emulateNetworkConditions",{offline:false,latency:150,downloadThroughput:187500,uploadThroughput:187500});
+  }
   await button(b,"Preview Tide House Demo").click();
+  if(measure){
+   await visible(panel(b).getByText(/Approval preview/));
+   assert.match(await panel(b).locator(".deal").filter({hasText:"Approval preview"}).locator(".grand").innerText(),/766,000/);
+   assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
   await panel(b).locator(".approval input[type=checkbox]").check();
   await button(b,"Approve simulated booking").click();
   await visible(jobs(b).getByText("Awaiting supplier",{exact:true}));
+  if(network){
+    assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await network.detach();
+    console.log("PASS T01 approval at 360 px under throttling");
+  }
   await openJobs(tide);
   await jobs(tide).getByLabel(/We have the stock/).check();
   await button(tide,"Confirm booking").click();

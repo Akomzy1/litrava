@@ -1,0 +1,61 @@
+# Manual CI template for a fresh disposable runner. Intentionally outside .github/workflows.
+name: Local simulation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          python -m venv apps/api/.venv
+          apps/api/.venv/bin/python -m pip install -r apps/api/requirements.lock
+          apps/api/.venv/bin/python -m pip check
+          npx --no-install playwright install --with-deps chromium
+      - name: Create isolated databases
+        run: |
+          python tools/setup_local.py
+          docker compose --env-file .env up -d --wait db
+          cd apps/api
+          .venv/bin/python -m alembic upgrade head
+          .venv/bin/python -m app.seed
+          .venv/bin/python -m app.seed
+          .venv/bin/python -m ruff check .
+          .venv/bin/python -m pytest -q
+      - name: Contracts, lint and build
+        run: |
+          python tools/quality_m8.py
+          npm run lint
+          npm run typecheck
+          npm run test:web
+          npm run build
+      - name: Browser rehearsals
+        run: |
+          npm run start:web &
+          (cd apps/api && exec .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log) &
+          api=$!
+          curl -fsS --retry 45 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/workspace -o /dev/null
+          curl -fsS --retry 45 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/v1/ready
+          npm run test:e2e
+          kill "$api"
+          wait "$api" || true
+          (cd apps/api && exec .venv/bin/python -m tests.browser_server) &
+          curl -fsS --retry 45 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/v1/ready
+          node tools/test_operations.mjs
+      - if: always()
+        run: docker compose --env-file .env stop db

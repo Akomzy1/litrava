@@ -52,7 +52,7 @@ The independent website adds Ikeja, Yaba, Epe and Badagry to its fictional Lekki
 
 Operations must manage zone revisions and activation with named reviewers, timestamps, effective dates, evidence and audit records. Suspension removes the affected lane from new comparisons and requires revalidation before any later transaction. Supplier users may propose their own zones, origin, limits, coverage radius and charges. Independent reviewers verify scope and operating capacity. Owners cannot self-approve. Show added, changed, paused and unverified rules separately.
 
-Monitor per-zone eligible supplier counts, capacity, unmet demand and gaps by reason, time window and customer type. Deduplicate requests crossing zone boundaries. Separate unmapped pins, disabled service, absent suppliers, eligibility, price, access, volume and payment conflicts. Restrict staff access and aggregate small cohorts to protect sites. The simulation collects no demand records. Staff dashboards, verified boundaries, real routing, live inventory and real identity verification remain outside the simulation.
+Monitor per-zone eligible supplier counts, capacity, unmet demand and gaps by reason, time window and customer type. Deduplicate requests crossing zone boundaries. Separate unmapped pins, disabled service, absent suppliers, eligibility, price, access, volume and payment conflicts. Restrict staff access and aggregate small cohorts to protect sites. The [M8 desk](M8.md) records deduplicated fictional shortlist failures and suppresses small groups. Verified real boundaries, routing, live inventory and real identity verification remain outside the simulation.
 
 ## Private M3 matching
 

@@ -114,6 +114,9 @@ async def test_fulfilment(client, monkeypatch, accepted):
             reply["evidence"] = "DEMO-SHORT30"
         await write(r, path, reply, 7)
         row = (await jobs(b))[0]
+        queues = (await ops.get("operations")).json()["queues"]
+        assert queues["Payment or volume anomaly"] == int(accepted != 600)
+        assert queues["Delivery disputes"] == int(accepted != 600)
         assert row["payment"] == "cleared" and row["short_l"] == 600 - accepted
         assert not row["fee_frozen"]
         assert (row["status"] == "disputed") == (accepted == 570)

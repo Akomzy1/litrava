@@ -751,7 +751,18 @@ def bookings(api, engine, secret):
                 org=a["org"],
                 site=a["site_id"],
             ).mappings()
-            return [project(conn, a, j, who, now) for j in rows if (who := role(conn, a, j))]
+            visible=[]
+            for j in rows:
+                who=role(conn,a,j)
+                if not who:
+                    continue
+                if j["status"] in ("awaiting_supplier","booked"):
+                    _,choice,_=p.scope_for(conn,j,j["supplier"],secret)
+                    if not choice:
+                        notify(conn,j["id"],"Eligibility changed · review before dispatch",now,
+                            "buyer","supplier","support","recipient")
+                visible.append(project(conn,a,j,who,now))
+            return visible
 
     @api.get("/booking-alerts")
     def support(request: Request) -> list[str]:

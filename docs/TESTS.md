@@ -117,3 +117,10 @@ Run [M7](M7.md) and [the acceptance matrix](ACCEPTANCE.md) for the selected scop
 Stop the ordinary localhost API first. From apps/api set `$env:DB_PORT='55433'` and run `.\.venv\Scripts\python.exe -m tests.browser_server` with the prepared local test database. Keep the Next build running on port 3000. In a second terminal at the root set `$env:PLAYWRIGHT_CHANNEL='chrome'` and run one browser script at a time. Restart the rollback server between suites. Check that /api/v1/health includes X-Local-Rehearsal set to rollback before writing any test records. Stop the server with Ctrl+C. Restore the normal [local API](LOCAL.md).
 
 The [M7 evidence guide](M7.md#completing-device-acceptance) covers the separate loopback, temporary HTTPS, low-bandwidth and native-device checks. Keep the ordinary API stopped when using the isolated browser server.
+
+## M8 rehearsal
+
+- From the root run `python -X utf8 tools/quality_m8.py` with installed dependencies. The manual clean-run template in ci/quality.yml is inactive. No deployment step is defined.
+- In apps/api with the virtual environment active, run `python -m ruff check .` and `python -m pytest -q` against the isolated local test database. Stop any rollback browser server first.
+- With matching PostgreSQL tools and pgcrypto, run `python -m app.recovery` after tests. Use only the marked local test database with the configured local admin. The drill creates two unique databases, encrypts a dump in memory, restores, reconciles, replays and tests permission rollback before dropping only those temporary databases. Do not interrupt cleanup. No permanent backup is produced.
+- Build and start the web workspace. Use separate fresh rollback sessions for `node tools/test_operations.mjs` and `node tools/test_procurement.mjs --m7-network --delivery --split`. Restore the ordinary simulation API before `npm run test:e2e`. See [the reviewer walkthrough](M8.md).

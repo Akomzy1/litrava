@@ -70,7 +70,7 @@ CANDIDATES = text("""
         SELECT COALESCE(z.sample_point, ST_SetSRID(ST_Point(:longitude,:latitude),4326)) AS pin,
                t.supplier AS usual, t.exclusive
         FROM markets m
-        LEFT JOIN service_zones z ON z.id=:zone AND z.market=m.code AND z.preview
+        LEFT JOIN service_zones z ON z.id=:zone AND z.market=m.code AND z.preview AND z.ops_parent IS NULL
         LEFT JOIN demo_terms t ON t.zone_id=z.id
         WHERE m.code=:market AND m.preview
     )
@@ -78,7 +78,7 @@ CANDIDATES = text("""
            :litres * d.unit_kobo::bigint + r.delivery_kobo AS total_kobo,
            round(ST_Distance(d.origin::geography,t.pin::geography))::int AS distance_m,
            r.eta_minutes, COALESCE(d.code=t.usual,false) AS usual, d.otif, d.resolved
-    FROM target t JOIN service_zones a ON a.market=:market AND a.preview
+    FROM target t JOIN service_zones a ON a.market=:market AND a.preview AND a.ops_parent IS NULL
         AND ST_Covers(a.boundary,t.pin)
     JOIN demo_delivery_rules r ON r.zone_id=a.id AND r.verified
     JOIN demo_suppliers d ON d.code=r.supplier
@@ -98,12 +98,12 @@ def compare(conn, search: Search) -> Comparison:
     if search.zone:
         enabled = conn.scalar(text("""
             SELECT z.preview FROM service_zones z JOIN markets m ON m.code=z.market
-            WHERE z.id=:zone AND z.market=:market AND m.preview
+            WHERE z.id=:zone AND z.market=:market AND m.preview AND z.ops_parent IS NULL
         """), params)
     else:
         enabled = conn.scalar(text("""
             SELECT bool_or(z.preview) FROM service_zones z JOIN markets m ON m.code=z.market
-            WHERE z.market=:market AND m.preview
+            WHERE z.market=:market AND m.preview AND z.ops_parent IS NULL
               AND ST_Covers(z.boundary,ST_SetSRID(ST_Point(:longitude,:latitude),4326))
         """), params)
     if enabled is None:
@@ -144,7 +144,7 @@ def router(engine: Engine):
                 rows = conn.execute(text("""
                     SELECT z.id,z.name,z.neighbourhood,z.lga,z.market,m.label,m.state
                     FROM service_zones z JOIN markets m ON m.code=z.market
-                    WHERE m.preview AND z.sample_point IS NOT NULL ORDER BY m.phase,m.label,z.name
+                    WHERE m.preview AND z.ops_parent IS NULL AND z.sample_point IS NOT NULL ORDER BY m.phase,m.label,z.name
                 """)).mappings()
                 return Catalogue(zones=[Zone.model_validate(row) for row in rows])
         except SQLAlchemyError:

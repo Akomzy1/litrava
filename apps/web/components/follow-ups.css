@@ -1,0 +1,26 @@
+.ops-extra {
+	margin: 22px 0;
+	border-bottom: 1px solid #dce1de;
+}
+.ops-extra dl > div {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 14px 0;
+	border-top: 1px solid #dce1de;
+	flex-wrap: wrap;
+}
+.ops-extra dd {
+	margin: 0;
+	font-weight: 700;
+}
+.ops-extra details details {
+	padding-inline: clamp(8px, 2vw, 24px);
+	background: var(--le-paper);
+}
+.ops-extra summary span {
+	font-weight: 400;
+}
+.ops-extra form {
+	padding-bottom: 14px;
+}

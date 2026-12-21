@@ -143,3 +143,11 @@ Use one public catalogue and the existing dialog renderer. Render unavailable se
 All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
 
 Original v1.x handoffs are historical. The 26 delta IDs had no collisions. Use fixtures/buyer_policy.json for the catalogue and retain fixtures/policy.json for denial cases. Supersede any previous claim that an introduction is chargeable. Scope enabled seats to distinct internal people and physical sites to avoid double counting tanks. Buyer plan access is additional to core M0–6 rights.
+
+## 21 December 2026 · Parallel local review
+
+The founder authorised starting M8 locally while M7 physical acceptance stays open. Keep the [coverage desk](M8.md) isolated from public sample matching and live permissions. A second, area-only reviewer can check a creation or restore coverage without gaining financial or supplier-review authority. Suppress groups with fewer than three distinct fictional sites. Keep M9 and all external services gated.
+
+## 21 December 2026 · Operational review and recovery
+
+Separate source conditions from staff follow-up. Closing a review never mutates a payment, agreement or supplier status. A secondary simulated alert has its own retry key. Require role-scoped exports, local encrypted evidence and a restore into disposable databases. Keep the existing secret for verification. A permission-only rollback avoids decrypting stored evidence in place. Retain the [acceptance gaps](M8.md) until independent checks are available.

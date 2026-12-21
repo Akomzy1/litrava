@@ -184,6 +184,60 @@
         "title": "AccountReview",
         "type": "object"
       },
+      "Activity": {
+        "properties": {
+          "at_time": {
+            "format": "date-time",
+            "title": "At Time",
+            "type": "string"
+          },
+          "next_update": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Update"
+          },
+          "owner": {
+            "format": "uuid",
+            "title": "Owner",
+            "type": "string"
+          },
+          "proof": {
+            "title": "Proof",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "step": {
+            "title": "Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "proof",
+          "at_time",
+          "next_update",
+          "owner",
+          "request_id",
+          "revision"
+        ],
+        "title": "Activity",
+        "type": "object"
+      },
       "Allocate": {
         "additionalProperties": false,
         "properties": {
@@ -1503,6 +1557,63 @@
         "title": "Desk",
         "type": "object"
       },
+      "DeskTicket": {
+        "properties": {
+          "actions": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "history": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Activity"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "late": {
+            "default": false,
+            "title": "Late",
+            "type": "boolean"
+          },
+          "opened": {
+            "format": "date-time",
+            "title": "Opened",
+            "type": "string"
+          },
+          "source_open": {
+            "default": true,
+            "title": "Source Open",
+            "type": "boolean"
+          },
+          "zone": {
+            "format": "uuid",
+            "title": "Zone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "zone",
+          "category",
+          "opened"
+        ],
+        "title": "DeskTicket",
+        "type": "object"
+      },
       "Dialog": {
         "properties": {
           "id": {
@@ -1919,6 +2030,68 @@
           "confirmed"
         ],
         "title": "Export",
+        "type": "object"
+      },
+      "FollowUp": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "proof": {
+            "pattern": "^DEMO-[A-Z0-9-]{3,32}$",
+            "title": "Proof",
+            "type": "string"
+          },
+          "step": {
+            "enum": [
+              "claim",
+              "escalate",
+              "close",
+              "reopen",
+              "retry"
+            ],
+            "title": "Step",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "proof",
+          "confirmed"
+        ],
+        "title": "FollowUp",
+        "type": "object"
+      },
+      "Gap": {
+        "properties": {
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "searches": {
+            "title": "Searches",
+            "type": "integer"
+          },
+          "segment": {
+            "title": "Segment",
+            "type": "string"
+          },
+          "zone_id": {
+            "format": "uuid",
+            "title": "Zone Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone_id",
+          "segment",
+          "outcome",
+          "searches"
+        ],
+        "title": "Gap",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -2817,6 +2990,81 @@
         "title": "OriginReview",
         "type": "object"
       },
+      "Overview": {
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "due": {
+            "title": "Due",
+            "type": "integer"
+          },
+          "gaps": {
+            "items": {
+              "$ref": "#/components/schemas/Gap"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Metrics",
+            "type": "object"
+          },
+          "mode": {
+            "const": "simulation",
+            "default": "simulation",
+            "title": "Mode",
+            "type": "string"
+          },
+          "on_time": {
+            "title": "On Time",
+            "type": "integer"
+          },
+          "queues": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Queues",
+            "type": "object"
+          },
+          "tickets": {
+            "items": {
+              "$ref": "#/components/schemas/DeskTicket"
+            },
+            "title": "Tickets",
+            "type": "array"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedZone"
+            },
+            "title": "Zones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "zones",
+          "gaps",
+          "queues",
+          "tickets",
+          "metrics",
+          "as_of",
+          "days",
+          "due",
+          "on_time"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
       "Plan": {
         "additionalProperties": false,
         "properties": {
@@ -3631,6 +3879,84 @@
         "title": "ReviewLine",
         "type": "object"
       },
+      "ReviewedZone": {
+        "properties": {
+          "bounds": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Bounds",
+            "type": "array"
+          },
+          "can_activate": {
+            "title": "Can Activate",
+            "type": "boolean"
+          },
+          "can_create": {
+            "title": "Can Create",
+            "type": "boolean"
+          },
+          "capacity_l": {
+            "title": "Capacity L",
+            "type": "integer"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Signed"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lga": {
+            "title": "Lga",
+            "type": "string"
+          },
+          "market": {
+            "title": "Market",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "suppliers": {
+            "title": "Suppliers",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "market",
+          "name",
+          "lga",
+          "bounds",
+          "enabled",
+          "version",
+          "suppliers",
+          "capacity_l",
+          "can_activate",
+          "can_create",
+          "last"
+        ],
+        "title": "ReviewedZone",
+        "type": "object"
+      },
       "Search": {
         "additionalProperties": false,
         "properties": {
@@ -3787,6 +4113,94 @@
           "fingerprint"
         ],
         "title": "Signature",
+        "type": "object"
+      },
+      "Signed": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "footprint": {
+            "title": "Footprint",
+            "type": "string"
+          },
+          "member": {
+            "format": "uuid",
+            "title": "Member",
+            "type": "string"
+          },
+          "previous": {
+            "title": "Previous",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "reviewer",
+              "zone_reviewer"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "scope": {
+            "const": "AGO/supply/simulation",
+            "default": "AGO/supply/simulation",
+            "title": "Scope",
+            "type": "string"
+          },
+          "seal": {
+            "title": "Seal",
+            "type": "string"
+          },
+          "source": {
+            "const": "operations",
+            "default": "operations",
+            "title": "Source",
+            "type": "string"
+          },
+          "zone_id": {
+            "format": "uuid",
+            "title": "Zone Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone_id",
+          "revision",
+          "member",
+          "action",
+          "recorded_at",
+          "request_id",
+          "evidence",
+          "reason",
+          "previous",
+          "role",
+          "footprint",
+          "seal"
+        ],
+        "title": "Signed",
         "type": "object"
       },
       "Signing": {
@@ -4827,6 +5241,106 @@
           "state"
         ],
         "title": "Zone",
+        "type": "object"
+      },
+      "ZoneDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "activate",
+              "suspend",
+              "create"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bounds"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "evidence": {
+            "pattern": "^DEMO-[A-Z0-9-]{3,32}$",
+            "title": "Evidence",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z][A-Za-z -]{2,39}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "reason": {
+            "enum": [
+              "Boundary checked",
+              "Coverage reviewed",
+              "Safety review",
+              "Evidence expired"
+            ],
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "evidence",
+          "reason",
+          "confirmed"
+        ],
+        "title": "ZoneDecision",
+        "type": "object"
+      },
+      "ZoneHistory": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Signed"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "follow_up": {
+            "items": {
+              "$ref": "#/components/schemas/DeskTicket"
+            },
+            "title": "Follow Up",
+            "type": "array"
+          },
+          "mode": {
+            "const": "simulation",
+            "default": "simulation",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "events",
+          "follow_up"
+        ],
+        "title": "ZoneHistory",
         "type": "object"
       },
       "app__assistant__Share": {
@@ -6828,6 +7342,181 @@
           }
         },
         "summary": "Assign",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/operations": {
+      "get": {
+        "operationId": "desk_api_v1_operations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": "30",
+              "enum": [
+                "7",
+                "30",
+                "90"
+              ],
+              "title": "Days",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Desk",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/operations/audit": {
+      "get": {
+        "operationId": "export_api_v1_operations_audit_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZoneHistory"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Export",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/operations/tickets/{identifier}": {
+      "post": {
+        "operationId": "update_ticket_api_v1_operations_tickets__identifier__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Ticket",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/operations/zones/{identifier}": {
+      "post": {
+        "operationId": "decide_api_v1_operations_zones__identifier__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZoneDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide",
         "tags": [
           "workspace"
         ]

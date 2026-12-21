@@ -48,3 +48,9 @@ The site_controls table supplies the current region, asset, cost centre, sourcin
 link_sources records the direction, actor, purpose, scoped sites and keyed proof. pair_origins preserves the initial attribution on conflict. reconciliation_events is append-only for the application role. It enforces unique references and revisions per site and supplier. Statements are reconstructed from permitted bills, finance and booking history, evidence checksums, confirmed allocations and reconciliation events. Confirmations name the exact digest and remain outside the signed content. No current statement implies a formal period close.
 
 Legacy match_entries, plan_trials and trial_exits are read-only for the API from 0014. No charge scheduler. See [the new contracts](ARCHITECTURE_AND_CONTROLS.md).
+
+## M8 simulation
+
+0015 adds explicit ops_markets grants, private simulation zone ancestry, append-only zone_history and deduplicated coverage_samples. It leaves physical service activation disabled. 0016 preserves the reviewing role in each signed event and separates area review from general operations. The API cannot edit or delete audit entries. See [scope and limitations](M8.md).
+
+0017 adds case_steps (ticket and revision) and command_journal (membership and sequence). The API can append and read. Successful commands link to a preceding HMAC, request, UTC timestamp, role, revision, source and command key. The export verifies command and zone histories. It does not certify records predating these journals. review_files content uses versioned pgcrypto encryption with a dedicated key derived from the local session secret. Downgrade revokes insert grants and preserves encrypted content and history for forward repair. Never run older readers against this database.

@@ -31,6 +31,7 @@ def create_app(config: Settings) -> FastAPI:
         title="LitravaEnergies Simulation", version="1.0.0",
         openapi_url="/api/v1/openapi.json", docs_url=None, redoc_url=None,
     )
+    service.state.journal_key = config.session_secret
     engine = database(config)
     head = current_head()
     service.include_router(router(engine))
@@ -46,9 +47,10 @@ def create_app(config: Settings) -> FastAPI:
 
     @service.middleware("http")
     async def headers(request: Request, call_next):
+        request.state.request_id = uuid4()
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
-        response.headers["X-Request-ID"] = str(uuid4())
+        response.headers["X-Request-ID"] = str(request.state.request_id)
         return response
 
     @service.get("/api/v1/health")
