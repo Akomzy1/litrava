@@ -28,8 +28,8 @@ Coming Soon — Find a Jet A-1 Supplier, Request Private Quotes, Track Flight Co
 Interactive previews — Reconcile a Jet A-1 Invoice, Compare Jet A-1 Offers.
 
 Enterprise
-Coming Soon — Purchase Approvals, Multi-site Reporting, Auditor Access, ERP Integration.
-Interactive previews — Enterprise Overview, Review an Invoice, Explore Private Accounts.
+Coming Soon — Audit & Financial Controls, Fuel Consumption Monitoring, Fraud Detection, AI & Business Intelligence, Integrations, Book a Demo.
+Interactive previews — Enterprise Overview, Procurement Management, Invoice Reconciliation, Estimate Your Savings.
 
 For suppliers
 Coming Soon — Become a Supplier, Invite My Buyers, Submit Private Quotes, Track Receivables.
@@ -39,7 +39,7 @@ Open one dropdown at a time. Support click, touch, Enter, Space, arrow navigatio
 
 This task is marketing navigation only. No account creation, real invitations, registration, data collection, trading, credit, payments, dispatch, external calls or deferred application work. Independent suppliers sell and arrange delivery. Keep the Lagos prepaid diesel pilot proposed, Gas and Fleet planned, Aviation and Abuja gas research separate, and Solar out of the navigation.
 
-Update relevant docs, tests and public asset manifests. Run the appropriate build, lint and tests for the current project. For the supplied static structure run python website/tools/portable.py, node tools/verify_service_menus.cjs, node tools/verify_gas_site.cjs, python tools/verify_kit.py and python tools/verify_brand.py. Test desktop, small phones, landscape and tablet. Verify every menu row and destination on both layouts, status parity, dismissal, keyboard controls and the existing samples. In the reference there are 23 Coming Soon rows and 14 working links across six menus.
+Update relevant docs, tests and public asset manifests. Run the appropriate build, lint and tests for the current project. For the supplied static structure run python website/tools/portable.py, node tools/verify_service_menus.cjs, node tools/verify_gas_site.cjs, python tools/verify_kit.py and python tools/verify_brand.py. Test desktop, small phones, landscape and tablet. Verify every menu row and destination on both layouts, status parity, dismissal, keyboard controls and the existing samples. Version 2.1 has 25 Coming Soon rows and 15 working links across six service menus, plus separate Pricing navigation.
 
 Complete the edits and report changed files, verified checks, gaps, the local preview URL or command and screenshots where possible. Do not change milestone completion or start another milestone.
 ```
@@ -47,3 +47,7 @@ Complete the edits and report changed files, verified checks, gaps, the local pr
 ## Quick review
 
 Open **Fleet → Investigate a Card Charge**. Change the tank reading and review the explanation. **Connect Existing Fuel Cards** must remain an informational row. On mobile, open **Menu → Aviation → Reconcile a Jet A-1 Invoice** and include the third ticket. Return to **Gas → Compare Energy Costs** and check that the calculator still works.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.

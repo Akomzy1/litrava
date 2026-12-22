@@ -8,7 +8,32 @@ const explain=(heading,body)=>'<div class="note"><strong>'+heading+'</strong><p>
 const menu=(text,attr)=>'<button class="menu-link" '+attr+'>'+text+arrow+'</button>';
 ServiceMenus.mount(panel);
 window.addEventListener('pagehide',()=>{if(panel.open)panel.close();content.replaceChildren()});
+const plans=[["Free","₦0","Households and businesses buying fuel","Get Started Free"],["Business","Request pricing","Growing teams managing several sites","Request Access"],["Enterprise","Request pricing","Organisations with finance and audit teams","Book a Demo"],["Enterprise Plus","Custom pricing","Groups with bespoke controls and integrations","Contact Sales"]];
+const matrix=[["Find and invite suppliers, compare quotes","Included","Included","Included","Included"],["Orders and transaction records","Basic","Included","Included","Included"],["Sites and buyer users","Basic access","3 sites, 10 users","15 sites, 50 users","Agreed limits"],["Approvals and budget controls","—","Basic","Advanced","Custom"],["Invoice matching and savings tracking","—","Included","Included","Included"],["Consumption analytics","—","Standard","Advanced","Custom"],["Exception detection and AI analysis","—","Basic, limited AI","Advanced","Custom"],["Internal audit and board reports","—","—","Included","Included"],["ERP integration","—","—","Optional","Custom"],["Dedicated account manager","—","—","—","Included"]];
+const pricingFAQ=[["Will we lose our supplier or credit terms if the subscription ends?","No. Your agreement stays between you and your supplier. Your software plan does not change supplier invoices, payments or due dates."],["Can we still download last month’s report?","Authorised users can retrieve retained reports. Generating a new premium analysis requires active access."],["Can we pay by invoice?","Corporate purchase orders and invoicing are planned. A billing request alone does not activate premium tools. Your confirmed service dates determine access."]];
+function pricing(){
+ const cards=plans.map(([name,price,who,label],i)=>`<article class="plan${i===2?' recommended':''}">
+ <small>${i===2?'Recommended · Multi-site':'0'+(i+1)+' / Buyer plan'}</small>
+ <h3>${name}</h3><strong>${price}</strong>
+ <p>${who}</p><span>${matrix[2][i+1]}</span>
+ <p>${['Compare quotes and keep transaction records.','Add invoice matching and basic approvals.','Add advanced controls and board reporting.','Agree custom workflows and integration scope.'][i]}</p>
+ <div class="plan-state">${label} <small>Coming Soon</small></div></article>`).join('');
+ const table=matrix.map(([label,...values])=>`<tr><th scope="row">${label}</th>${values.map((v,i)=>'<td data-name="'+plans[i][0]+'">'+v+'</td>').join('')}</tr>`).join('');
+ return `<div class="pricing">
+ <p class="intro">Compare what suppliers charge, check what your sites receive and follow corrections through to your accounts. Start free and add more controls as your company grows.</p>
+ <div class="price-actions">${action('Calculate Your Potential Savings','savings')}<button id="compare-plans">Compare Plans ↓</button></div>
+ <p class="availability">Pre-launch preview · Proposed features only. Registration, paid plans and live trials are unavailable.</p>
+ <div class="plan-grid">${cards}</div>
+ <h3 tabindex="-1" id="compare-heading">Compare plans</h3>
+ <table role="table"><caption>Proposed buyer capabilities · A dash means the feature is excluded.</caption><thead role="rowgroup"><tr role="row"><th scope="col">Capability</th>${plans.map(([p])=>'<th scope="col">'+p+'</th>').join('')}</tr></thead><tbody role="rowgroup">${table}</tbody></table>
+ <div class="supplier-band"><h3>Free for suppliers. Zero commission.</h3><p>Bring your existing buyers or meet new customers. Quote for eligible orders, share delivery records and receive payment from your customers. Supplier checks still apply.</p>${action('Supplier Guide','suppliers')}</div>
+ <h3>Questions about access</h3>
+ ${pricingFAQ.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}
+ <details><summary>What happens when my plan ends?</summary><p>Premium tools stop at the exact end time in WAT unless a confirmed renewal is effective. Business and Enterprise trials are planned for 14 and 30 days. Enterprise Plus pilots have a fixed end. No card or automatic trial conversion.</p></details>
+ ${menu('Preview invoice reconciliation','data-dialog="audit"')}${menu('Continue Free','data-dialog="start"')}</div>`;
+}
 const questions=[
+ ...pricingFAQ,
  ['Can gas buyers and suppliers join today?','The planned service would support both sides. Explore a fictional example or prepare a local note. No account is created and no invitation is sent.'],
  ['Would I pay to bring an existing gas partner?','No. Supplier participation and basic buying are free at launch for all relationships. Gas trading remains planned.'],
  ['Can I register for gas supply?','Gas services are being studied. You can prepare a private interest note locally. No personal details, orders or registrations are sent or stored by the site.'],
@@ -36,9 +61,11 @@ const pages={
   explain('Choose the relationship','The supplier would identify a known buyer. Neither side sees other customers, balances or prices.')+
   explain('Confirm sites and terms','Buyer and supplier must independently confirm the sites, existing agreement and what to share. Existing contracts remain private. Every supplier participates free.')+
   menu('Compare both invitation directions','data-dialog="network"')+menu('Supplier guide','data-dialog="suppliers"')],
+ pricing:['LitravaEnergies   /   Pricing','How much is inefficient energy management costing your business?',pricing],
+ signin:['Local simulation','Sign In',()=>'<p>Live sign-in is Coming Soon. The workspace uses fictional accounts only.</p>'+(window.location?.hostname==='127.0.0.1'?'<a class="primary" href="http://127.0.0.1:3000/workspace">Open local workspace</a>':'')+menu('Explore the free preview','data-dialog="start"')],
  menu:['Navigation','Explore',()=>ServiceMenus.mobile()+
   '<div class="chapter-links" role="group" aria-label="Go to a chapter">'+['Diesel','Gas','Fleet','Aviation'].map((label,i)=>'<button data-go="'+i+'">'+label+'</button>').join('')+'</div>'+
-  [['Ask Litrava','ask'],['Get Started','start'],['The platform','about'],['Private network','network'],['Explore Gas','gas'],['FAQs','faq']].map(([text,target])=>menu(text,'data-dialog="'+target+'"')).join('')],
+  [['Sign In','signin'],['Get Started','start'],['Ask Litrava','ask'],['The platform','about'],['Private network','network'],['Explore Gas','gas'],['FAQs','faq']].map(([text,target])=>menu(text,'data-dialog="'+target+'"')).join('')],
  start:['Explore the preview','Where would you like to start?',()=>'<p>Suppliers and basic buyers participate free at launch. Try inviting a supplier you trust or discovering new suppliers for your site. These examples create no account, order or payment.</p>'+
   menu('Compare diesel quotes','data-dialog="quotes"')+menu('Explore Gas','data-dialog="gas"')+menu('Check a fleet report','data-dialog="fleet"')+menu('Review an aviation invoice','data-dialog="air"')+menu('Invite an existing partner','data-dialog="network"')+menu('For suppliers','data-dialog="suppliers"')],
  savings:['Private illustration   /   12 months','What would it take to break even?',()=>`<div class="savings">
@@ -59,9 +86,9 @@ const pages={
 <dl><div><dt>Gross opportunity / month</dt><dd id="gross"></dd></div><div><dt>Total costs / month</dt><dd id="cost"></dd></div><div><dt>Break-even reduction</dt><dd id="be"></dd></div><div><dt>First-year net benefit</dt><dd id="year"></dd></div></dl>
 <p id="detail"></p></div></aside></div>
 <p class="note">This is an illustration, not a guaranteed result or a price offer. Figures stay in this page and are never sent to LitravaEnergies. Monthly amounts are rounded to the nearest kobo. Break-even rounds up to the next 0.01%.</p>
-</div>`+menu('Explore Enterprise','data-dialog="enterprise"')],
+</div>`+menu('Explore Enterprise','data-dialog="enterprise"')+menu('Compare Plans','data-dialog="pricing"')],
  enterprise:['Enterprise  /  Coming Soon','Know what you ordered, received and paid for.',()=>'<p>Keep the suppliers you trust and your agreed terms. Where your contracts allow, discover new suppliers through LitravaEnergies and compare delivered prices for each site.</p>'+
-  action('Estimate savings','savings')+
+  action('Estimate savings','savings')+menu('Compare Plans','data-dialog="pricing"')+
   explain('01   ·   Before ordering','Include freight and taxes when comparing quotes. Check site budgets and approval limits against your existing terms.')+
   explain('02   ·   At delivery','Record the litres accepted at each site and keep independent evidence of any shortfall.')+
   explain('03   ·   Before payment','Match invoices to receipts. Flag duplicates and follow credits through to finance sign-off. A flag alone proves neither fraud nor savings.')+
@@ -173,6 +200,7 @@ function renderQuotes(){
  document.getElementById('offers').innerHTML=sorted.map(q=>`<div class="offer ${q===best&&!q.late?'win':''}"><div><strong>Supplier ${q.name}${q.name==='A'?' · Usual':''}</strong><small>${money(q.unit)}/L + ${money(q.fee)} delivery</small></div><div><strong>${money(q.total)}</strong><small>${q.h-12} pm · ${q.late?'Too late':q===best?'Best fit':'On time'}</small></div></div>`).join('')+'<p class="result">'+outcome+'</p>';
 }
 const samples=[
+ ['What happens when a trial or plan ends?','Paid tools end at the exact agreed time in WAT unless a confirmed renewal is effective. Free orders, records, supplier terms and open disputes continue. A pending transfer does not extend access.','Compare Plans','pricing'],
  ["Can you help me find a bulk LPG supplier?","Commercial matching is coming soon. Compare the fictional 20 t offers with the same delivery and measurement basis. You decide who to invite.","Compare sample offers","gasBuy"],
  ["Can I bring my existing gas supplier?","A proposed private invitation needs two confirmations. The existing agreement stays in place with no matching fee.","Review a supplier invitation","gasInviteSupplier"],
  ["Can I invite my existing gas customers?","The buyer would confirm its sites independently. An invitation shares no balance or customer list.","Review a buyer invitation","gasInviteBuyer"],
@@ -193,7 +221,7 @@ const samples=[
  ['When should we reorder diesel?','A forecast needs complete readings and a delivery lead time. Explore how changing the daily use affects the reserve date. No order is placed.','Try the estimate','generator'],
  ['Did Vehicle 07 receive the petrol?','A card charge alone cannot establish a refill. Review independent evidence and ask the driver and station for clarification.','Review evidence','evidence'],
  ['Can I keep my fuel cards?','The planned fleet service would accept existing statements and match them with mileage records. It would not control your cards.','Open sample report','fleet'],
- ['What does it cost?','Suppliers participate free with no commission. Basic buying is free. Companies can choose additional software for approvals, audit and reporting.','Explore Enterprise','enterprise'],
+ ['What does it cost?','Suppliers participate free with no commission. Basic buying is free. Companies can choose additional software for approvals, audit and reporting.','Compare Plans','pricing'],
  ['How much will we save?','Test the cost of software, setup and operations against your own assumptions. Only finance can confirm realised benefits.','Estimate savings','savings']
 ];
 function open(name){
@@ -201,6 +229,12 @@ function open(name){
  document.getElementById('category').textContent=group;document.getElementById('panel-title').textContent=title;
  content.innerHTML=body(); if(!panel.open)panel.showModal();
  panel.dataset.view=name;
+ if(name!=='pricing'&&window.location?.hash==='#pricing'&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search);
+ if(name==='pricing'){
+   const heading=document.getElementById('compare-heading');
+   document.getElementById('compare-plans').onclick=()=>{heading.focus();heading.scrollIntoView({block:'start'})};
+   if(window.location.protocol!=='file:'&&location.hash!=='#pricing') history.replaceState(null,'','#pricing');
+ }
  if(name==='savings') mountSavings();
  panel.scrollTop=0;document.getElementById('panel-title').focus({preventScroll:true});
  const compare=(id,element,states)=>{
@@ -270,7 +304,10 @@ function open(name){
  }
 }
 document.addEventListener('click',e=>{const name=e.target.closest('[data-dialog]')?.dataset.dialog;if(name) open(name)});
-panel.addEventListener('close',()=>{if(panel.open)return;content.replaceChildren();delete panel.dataset.view});
+function routePricing(){if(window.location?.hash==='#pricing')open('pricing')}
+window.addEventListener('hashchange',routePricing);
+routePricing();
+panel.addEventListener('close',()=>{if(panel.open)return;if(location.hash==='#pricing'&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search);content.replaceChildren();delete panel.dataset.view});
 panel.querySelector('.close').onclick=()=>panel.close();
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
 })();

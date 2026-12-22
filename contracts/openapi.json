@@ -52,6 +52,52 @@
         "title": "Acceptance",
         "type": "object"
       },
+      "AccessRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "document": {
+            "maxLength": 61,
+            "title": "Document",
+            "type": "string"
+          },
+          "hours": {
+            "maximum": 168.0,
+            "minimum": 1.0,
+            "title": "Hours",
+            "type": "integer"
+          },
+          "member": {
+            "maxLength": 36,
+            "title": "Member",
+            "type": "string"
+          },
+          "revision": {
+            "exclusiveMinimum": 0.0,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "member",
+          "document",
+          "revision",
+          "hours",
+          "term",
+          "confirmed"
+        ],
+        "title": "AccessRequest",
+        "type": "object"
+      },
       "Account": {
         "properties": {
           "company": {
@@ -273,6 +319,228 @@
           "kobo"
         ],
         "title": "Allocate",
+        "type": "object"
+      },
+      "AllocationBatch": {
+        "additionalProperties": false,
+        "properties": {
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costs"
+          },
+          "drops": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationSite"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Drops",
+            "type": "array"
+          },
+          "reference": {
+            "pattern": "^[A-Z][A-Z0-9-]{1,29}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "source": {
+            "default": "",
+            "maxLength": 650,
+            "title": "Source",
+            "type": "string"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "term",
+          "reference",
+          "drops"
+        ],
+        "title": "AllocationBatch",
+        "type": "object"
+      },
+      "AllocationDesk": {
+        "properties": {
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "sites": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Sites",
+            "type": "object"
+          },
+          "term": {
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "term",
+          "expires",
+          "sites"
+        ],
+        "title": "AllocationDesk",
+        "type": "object"
+      },
+      "AllocationReview": {
+        "properties": {
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "shares": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationShare"
+            },
+            "title": "Shares",
+            "type": "array"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "shares",
+          "digest",
+          "version",
+          "expires"
+        ],
+        "title": "AllocationReview",
+        "type": "object"
+      },
+      "AllocationShare": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "billed": {
+            "title": "Billed",
+            "type": "integer"
+          },
+          "collectible": {
+            "title": "Collectible",
+            "type": "integer"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costs"
+          },
+          "credit": {
+            "title": "Credit",
+            "type": "integer"
+          },
+          "disputed": {
+            "title": "Disputed",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "paid": {
+            "title": "Paid",
+            "type": "integer"
+          },
+          "receipt": {
+            "title": "Receipt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "costs",
+          "receipt",
+          "accepted",
+          "billed",
+          "paid",
+          "credit",
+          "disputed",
+          "collectible"
+        ],
+        "title": "AllocationShare",
+        "type": "object"
+      },
+      "AllocationSite": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "billed": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Billed",
+            "type": "integer"
+          },
+          "ordered": {
+            "default": 0,
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Ordered",
+            "type": "integer"
+          },
+          "receipt": {
+            "default": "",
+            "pattern": "^([A-Z][A-Z0-9-]{1,29})?$",
+            "title": "Receipt",
+            "type": "string"
+          },
+          "site": {
+            "pattern": "^[0-9a-f-]{36}$",
+            "title": "Site",
+            "type": "string"
+          },
+          "weight": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000.0,
+            "title": "Weight",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "site",
+          "weight"
+        ],
+        "title": "AllocationSite",
         "type": "object"
       },
       "Answer-Input": {
@@ -596,6 +864,90 @@
         "title": "Assignment",
         "type": "object"
       },
+      "AuditEvidence": {
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "figures": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Figures",
+            "type": "object"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "document",
+          "month",
+          "revision",
+          "expires",
+          "figures",
+          "evidence"
+        ],
+        "title": "AuditEvidence",
+        "type": "object"
+      },
+      "AuditPass": {
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "month",
+          "document",
+          "revision",
+          "expires",
+          "state",
+          "label"
+        ],
+        "title": "AuditPass",
+        "type": "object"
+      },
       "Award": {
         "additionalProperties": false,
         "properties": {
@@ -690,6 +1042,55 @@
           "bucket"
         ],
         "title": "Balance",
+        "type": "object"
+      },
+      "BatchDesk": {
+        "properties": {
+          "example": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Example",
+            "type": "array"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "latest": {
+            "title": "Latest",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/InviteCandidate"
+            },
+            "title": "Outcomes",
+            "type": "array"
+          },
+          "term": {
+            "title": "Term",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "term",
+          "version",
+          "example",
+          "message",
+          "expires",
+          "outcomes",
+          "latest"
+        ],
+        "title": "BatchDesk",
         "type": "object"
       },
       "Bid": {
@@ -1028,6 +1429,75 @@
         "title": "BillView",
         "type": "object"
       },
+      "BillingEntry": {
+        "properties": {
+          "cancellation": {
+            "title": "Cancellation",
+            "type": "boolean"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "confirmed": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed"
+          },
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "end": {
+            "format": "date-time",
+            "title": "End",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "start": {
+            "format": "date-time",
+            "title": "Start",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "start",
+          "end",
+          "state",
+          "reference",
+          "channel",
+          "confirmed",
+          "cancellation",
+          "document"
+        ],
+        "title": "BillingEntry",
+        "type": "object"
+      },
       "Candidate": {
         "properties": {
           "agreement": {
@@ -1277,6 +1747,334 @@
         "title": "Clear",
         "type": "object"
       },
+      "CloseDecision": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "prepare",
+              "approve",
+              "import",
+              "submit",
+              "sign",
+              "return",
+              "reverse",
+              "reopen",
+              "authorise"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "amount": {
+            "default": 0,
+            "maximum": 10000000000000.0,
+            "minimum": 0.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "baseline": {
+            "default": 0,
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Baseline",
+            "type": "integer"
+          },
+          "budget": {
+            "default": 0,
+            "maximum": 100000000000000.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "type": "integer"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costs"
+          },
+          "data": {
+            "default": "",
+            "maxLength": 1350,
+            "title": "Data",
+            "type": "string"
+          },
+          "digest": {
+            "default": "",
+            "maxLength": 64,
+            "title": "Digest",
+            "type": "string"
+          },
+          "due": {
+            "default": "",
+            "maxLength": 10,
+            "title": "Due",
+            "type": "string"
+          },
+          "frozen": {
+            "default": "",
+            "maxLength": 10,
+            "title": "Frozen",
+            "type": "string"
+          },
+          "owner": {
+            "default": "",
+            "maxLength": 30,
+            "title": "Owner",
+            "type": "string"
+          },
+          "reference": {
+            "pattern": "^[A-Z][A-Z0-9-]{1,29}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "source": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Source",
+            "type": "string"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          },
+          "terms": {
+            "default": "",
+            "maxLength": 30,
+            "title": "Terms",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "term",
+          "confirmed",
+          "reference"
+        ],
+        "title": "CloseDecision",
+        "type": "object"
+      },
+      "CloseMatch": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "ageing": {
+            "title": "Ageing",
+            "type": "string"
+          },
+          "benefit": {
+            "title": "Benefit",
+            "type": "integer"
+          },
+          "billed": {
+            "title": "Billed",
+            "type": "integer"
+          },
+          "collectible": {
+            "title": "Collectible",
+            "type": "integer"
+          },
+          "disputed": {
+            "title": "Disputed",
+            "type": "integer"
+          },
+          "evidence": {
+            "title": "Evidence",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "ordered": {
+            "title": "Ordered",
+            "type": "integer"
+          },
+          "outstanding": {
+            "title": "Outstanding",
+            "type": "integer"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "evidence",
+          "ordered",
+          "accepted",
+          "billed",
+          "outstanding",
+          "disputed",
+          "collectible",
+          "ageing",
+          "benefit",
+          "explanation"
+        ],
+        "title": "CloseMatch",
+        "type": "object"
+      },
+      "ClosePreview": {
+        "properties": {
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/CloseSummary"
+          }
+        },
+        "required": [
+          "digest",
+          "totals"
+        ],
+        "title": "ClosePreview",
+        "type": "object"
+      },
+      "CloseSummary": {
+        "properties": {
+          "billed": {
+            "title": "Billed",
+            "type": "integer"
+          },
+          "collectible": {
+            "title": "Collectible",
+            "type": "integer"
+          },
+          "compared": {
+            "title": "Compared",
+            "type": "integer"
+          },
+          "credited": {
+            "title": "Credited",
+            "type": "integer"
+          },
+          "disputed": {
+            "title": "Disputed",
+            "type": "integer"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/CloseMatch"
+            },
+            "title": "Matches",
+            "type": "array"
+          },
+          "net": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net"
+          },
+          "outstanding": {
+            "title": "Outstanding",
+            "type": "integer"
+          },
+          "overdue": {
+            "title": "Overdue",
+            "type": "integer"
+          },
+          "paid": {
+            "title": "Paid",
+            "type": "integer"
+          },
+          "proposed": {
+            "title": "Proposed",
+            "type": "integer"
+          },
+          "recognised": {
+            "title": "Recognised",
+            "type": "integer"
+          },
+          "reserved": {
+            "title": "Reserved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "matches",
+          "reserved",
+          "billed",
+          "paid",
+          "credited",
+          "outstanding",
+          "disputed",
+          "collectible",
+          "overdue",
+          "proposed",
+          "recognised",
+          "net",
+          "compared"
+        ],
+        "title": "CloseSummary",
+        "type": "object"
+      },
+      "CommercialReport": {
+        "properties": {
+          "as_of": {
+            "title": "As Of",
+            "type": "string"
+          },
+          "booked_mrr": {
+            "title": "Booked Mrr",
+            "type": "integer"
+          },
+          "churn_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Churn Percent"
+          },
+          "plans": {
+            "items": {
+              "$ref": "#/components/schemas/PlanPerformance"
+            },
+            "title": "Plans",
+            "type": "array"
+          },
+          "scenario": {
+            "title": "Scenario",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "as_of",
+          "plans",
+          "scenario",
+          "booked_mrr",
+          "churn_percent"
+        ],
+        "title": "CommercialReport",
+        "type": "object"
+      },
       "Comparison": {
         "properties": {
           "fee_review_required": {
@@ -1313,6 +2111,71 @@
           "result"
         ],
         "title": "Comparison",
+        "type": "object"
+      },
+      "ConfirmAllocation": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costs"
+          },
+          "digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "drops": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationSite"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Drops",
+            "type": "array"
+          },
+          "reference": {
+            "pattern": "^[A-Z][A-Z0-9-]{1,29}$",
+            "title": "Reference",
+            "type": "string"
+          },
+          "source": {
+            "default": "",
+            "maxLength": 650,
+            "title": "Source",
+            "type": "string"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "term",
+          "reference",
+          "drops",
+          "digest",
+          "confirmed"
+        ],
+        "title": "ConfirmAllocation",
         "type": "object"
       },
       "Consent": {
@@ -2007,6 +2870,49 @@
         "title": "Evidence",
         "type": "object"
       },
+      "ExcelFile": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 174764,
+            "title": "Content",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "term",
+          "content"
+        ],
+        "title": "ExcelFile",
+        "type": "object"
+      },
+      "ExcelReview": {
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "string"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/ClosePreview"
+          }
+        },
+        "required": [
+          "data",
+          "preview"
+        ],
+        "title": "ExcelReview",
+        "type": "object"
+      },
       "Export": {
         "additionalProperties": false,
         "properties": {
@@ -2092,6 +2998,53 @@
           "searches"
         ],
         "title": "Gap",
+        "type": "object"
+      },
+      "GrantDesk": {
+        "properties": {
+          "documents": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/AuditPass"
+            },
+            "title": "Grants",
+            "type": "array"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "term": {
+            "title": "Term",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "viewers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Viewers",
+            "type": "object"
+          }
+        },
+        "required": [
+          "version",
+          "term",
+          "revision",
+          "viewers",
+          "documents",
+          "grants"
+        ],
+        "title": "GrantDesk",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -2318,6 +3271,101 @@
           "sites"
         ],
         "title": "Invitation",
+        "type": "object"
+      },
+      "InviteCandidate": {
+        "properties": {
+          "contact": {
+            "title": "Contact",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "contact",
+          "outcome"
+        ],
+        "title": "InviteCandidate",
+        "type": "object"
+      },
+      "InviteConfirmation": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "contacts": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Contacts",
+            "type": "array"
+          },
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "selected": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Selected",
+            "type": "array"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contacts",
+          "term",
+          "selected",
+          "digest",
+          "confirmed"
+        ],
+        "title": "InviteConfirmation",
+        "type": "object"
+      },
+      "InviteList": {
+        "additionalProperties": false,
+        "properties": {
+          "contacts": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Contacts",
+            "type": "array"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contacts",
+          "term"
+        ],
+        "title": "InviteList",
         "type": "object"
       },
       "Item": {
@@ -3065,6 +4113,94 @@
         "title": "Overview",
         "type": "object"
       },
+      "PeriodView": {
+        "properties": {
+          "activity": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Activity",
+            "type": "array"
+          },
+          "budget": {
+            "title": "Budget",
+            "type": "integer"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costs"
+          },
+          "details": {
+            "title": "Details",
+            "type": "string"
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "maker": {
+            "title": "Maker",
+            "type": "boolean"
+          },
+          "offsets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Offsets",
+            "type": "array"
+          },
+          "phase": {
+            "title": "Phase",
+            "type": "string"
+          },
+          "retained": {
+            "title": "Retained",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "term": {
+            "title": "Term",
+            "type": "integer"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/CloseSummary"
+          }
+        },
+        "required": [
+          "phase",
+          "revision",
+          "term",
+          "expires",
+          "budget",
+          "details",
+          "digest",
+          "maker",
+          "totals",
+          "costs",
+          "activity",
+          "offsets",
+          "retained"
+        ],
+        "title": "PeriodView",
+        "type": "object"
+      },
       "Plan": {
         "additionalProperties": false,
         "properties": {
@@ -3234,6 +4370,64 @@
           "confirmed"
         ],
         "title": "PlanChange",
+        "type": "object"
+      },
+      "PlanPerformance": {
+        "properties": {
+          "active": {
+            "default": 0,
+            "title": "Active",
+            "type": "integer"
+          },
+          "cancelling": {
+            "default": 0,
+            "title": "Cancelling",
+            "type": "integer"
+          },
+          "churned": {
+            "default": 0,
+            "title": "Churned",
+            "type": "integer"
+          },
+          "ended": {
+            "default": 0,
+            "title": "Ended",
+            "type": "integer"
+          },
+          "expiring": {
+            "default": 0,
+            "title": "Expiring",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "pending": {
+            "default": 0,
+            "title": "Pending",
+            "type": "integer"
+          },
+          "renewed": {
+            "default": 0,
+            "title": "Renewed",
+            "type": "integer"
+          },
+          "scenario": {
+            "default": 0,
+            "title": "Scenario",
+            "type": "integer"
+          },
+          "trials": {
+            "default": 0,
+            "title": "Trials",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "PlanPerformance",
         "type": "object"
       },
       "Preference": {
@@ -3515,6 +4709,34 @@
           "declined"
         ],
         "title": "QuoteComparison",
+        "type": "object"
+      },
+      "RateScenario": {
+        "additionalProperties": false,
+        "properties": {
+          "business": {
+            "default": 0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Business",
+            "type": "integer"
+          },
+          "enterprise": {
+            "default": 0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Enterprise",
+            "type": "integer"
+          },
+          "enterprise_plus": {
+            "default": 0,
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Enterprise Plus",
+            "type": "integer"
+          }
+        },
+        "title": "RateScenario",
         "type": "object"
       },
       "Readiness": {
@@ -3955,6 +5177,78 @@
           "last"
         ],
         "title": "ReviewedZone",
+        "type": "object"
+      },
+      "Rollup": {
+        "properties": {
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "expires": {
+            "title": "Expires",
+            "type": "string"
+          },
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "sites": {
+            "items": {
+              "$ref": "#/components/schemas/SiteResult"
+            },
+            "title": "Sites",
+            "type": "array"
+          },
+          "term": {
+            "title": "Term",
+            "type": "integer"
+          },
+          "totals": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Totals",
+            "type": "object"
+          }
+        },
+        "required": [
+          "month",
+          "term",
+          "expires",
+          "sites",
+          "totals",
+          "complete"
+        ],
+        "title": "Rollup",
+        "type": "object"
+      },
+      "Screening": {
+        "properties": {
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/InviteCandidate"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows",
+          "digest"
+        ],
+        "title": "Screening",
         "type": "object"
       },
       "Search": {
@@ -4466,6 +5760,310 @@
           "covered"
         ],
         "title": "SiteLabel",
+        "type": "object"
+      },
+      "SiteResult": {
+        "properties": {
+          "amount": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Amount",
+            "type": "object"
+          },
+          "centre": {
+            "title": "Centre",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "phase": {
+            "title": "Phase",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "centre",
+          "phase",
+          "revision",
+          "amount"
+        ],
+        "title": "SiteResult",
+        "type": "object"
+      },
+      "SoftwareDesk": {
+        "properties": {
+          "activity": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Activity",
+            "type": "array"
+          },
+          "admin": {
+            "title": "Admin",
+            "type": "boolean"
+          },
+          "allowed": {
+            "title": "Allowed",
+            "type": "boolean"
+          },
+          "contact": {
+            "title": "Contact",
+            "type": "string"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "entitled": {
+            "title": "Entitled",
+            "type": "boolean"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/BillingEntry"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "jobs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "next_start": {
+            "format": "date-time",
+            "title": "Next Start",
+            "type": "string"
+          },
+          "now": {
+            "format": "date-time",
+            "title": "Now",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          },
+          "plan_version": {
+            "title": "Plan Version",
+            "type": "integer"
+          },
+          "reminders": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reminders",
+            "type": "array"
+          },
+          "reports": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Reports",
+            "type": "object"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "successor": {
+            "title": "Successor",
+            "type": "string"
+          },
+          "trial_days": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Trial Days",
+            "type": "object"
+          },
+          "trials": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Trials",
+            "type": "array"
+          },
+          "usage": {
+            "title": "Usage",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "admin",
+          "allowed",
+          "entitled",
+          "version",
+          "plan_version",
+          "plan",
+          "state",
+          "now",
+          "end",
+          "successor",
+          "usage",
+          "message",
+          "contact",
+          "history",
+          "activity",
+          "trials",
+          "reports",
+          "jobs",
+          "reminders",
+          "next_start",
+          "trial_days"
+        ],
+        "title": "SoftwareDesk",
+        "type": "object"
+      },
+      "SoftwareSimulation": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "trial",
+              "pilot",
+              "paid",
+              "pending",
+              "confirm",
+              "request",
+              "report",
+              "schedule",
+              "release",
+              "cancel"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "channel": {
+            "default": "invoice",
+            "enum": [
+              "invoice",
+              "transfer",
+              "card",
+              "contract"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "ends": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "enum": [
+                  "business",
+                  "enterprise",
+                  "enterprise_plus"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan"
+          },
+          "starts": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          }
+        },
+        "required": [
+          "action",
+          "confirmed"
+        ],
+        "title": "SoftwareSimulation",
+        "type": "object"
+      },
+      "SourceFile": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "maxLength": 1350,
+            "minLength": 1,
+            "title": "Data",
+            "type": "string"
+          },
+          "term": {
+            "exclusiveMinimum": 0.0,
+            "title": "Term",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "term"
+        ],
+        "title": "SourceFile",
         "type": "object"
       },
       "Staff": {
@@ -5199,6 +6797,21 @@
         "title": "ValidationError",
         "type": "object"
       },
+      "Withdraw": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "title": "Withdraw",
+        "type": "object"
+      },
       "Zone": {
         "properties": {
           "id": {
@@ -5618,6 +7231,150 @@
           }
         },
         "summary": "Allocate",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/allocations/{month}": {
+      "get": {
+        "operationId": "allocation_sites_api_v1_allocations__month__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationDesk"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Allocation Sites",
+        "tags": [
+          "workspace"
+        ]
+      },
+      "post": {
+        "operationId": "record_allocation_api_v1_allocations__month__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmAllocation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Allocation",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/allocations/{month}/preview": {
+      "post": {
+        "operationId": "preview_allocation_api_v1_allocations__month__preview_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocationBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllocationReview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Allocation",
         "tags": [
           "workspace"
         ]
@@ -6571,6 +8328,197 @@
         ]
       }
     },
+    "/api/v1/enterprise/{month}": {
+      "get": {
+        "operationId": "period_view_api_v1_enterprise__month__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Period View",
+        "tags": [
+          "workspace"
+        ]
+      },
+      "post": {
+        "operationId": "decide_month_api_v1_enterprise__month__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide Month",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/enterprise/{month}/evidence": {
+      "get": {
+        "operationId": "retained_month_api_v1_enterprise__month__evidence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Retained Month Api V1 Enterprise  Month  Evidence Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retained Month",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/enterprise/{month}/preview": {
+      "post": {
+        "operationId": "preview_month_api_v1_enterprise__month__preview_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosePreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Month",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
     "/api/v1/exports": {
       "post": {
         "operationId": "export_api_v1_exports_post",
@@ -7416,6 +9364,47 @@
         ]
       }
     },
+    "/api/v1/operations/commercial": {
+      "post": {
+        "operationId": "commercial_activity_api_v1_operations_commercial_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateScenario"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommercialReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commercial Activity",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
     "/api/v1/operations/tickets/{identifier}": {
       "post": {
         "operationId": "update_ticket_api_v1_operations_tickets__identifier__post",
@@ -7661,6 +9650,403 @@
           }
         },
         "summary": "Policies",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/grants/{identifier}/revoke": {
+      "post": {
+        "operationId": "revoke_auditor_api_v1_portfolio_grants__identifier__revoke_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Withdraw"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Revoke Auditor",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/grants/{month}": {
+      "get": {
+        "operationId": "grant_desk_api_v1_portfolio_grants__month__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrantDesk"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Grant Desk",
+        "tags": [
+          "workspace"
+        ]
+      },
+      "post": {
+        "operationId": "invite_auditor_api_v1_portfolio_grants__month__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Invite Auditor",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/invitations": {
+      "get": {
+        "operationId": "batch_desk_api_v1_portfolio_invitations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchDesk"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Batch Desk",
+        "tags": [
+          "workspace"
+        ]
+      },
+      "post": {
+        "operationId": "confirm_batch_api_v1_portfolio_invitations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteConfirmation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Confirm Batch",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/invitations/preview": {
+      "post": {
+        "operationId": "check_batch_api_v1_portfolio_invitations_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteList"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Screening"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check Batch",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/room": {
+      "get": {
+        "operationId": "room_index_api_v1_portfolio_room_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AuditPass"
+                  },
+                  "title": "Response Room Index Api V1 Portfolio Room Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Room Index",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/room/{identifier}": {
+      "get": {
+        "operationId": "room_document_api_v1_portfolio_room__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEvidence"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Room Document",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/summary/{month}": {
+      "get": {
+        "operationId": "summary_view_api_v1_portfolio_summary__month__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "title": "Month",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rollup"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary View",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/portfolio/workbook": {
+      "post": {
+        "operationId": "preview_excel_api_v1_portfolio_workbook_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExcelFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExcelReview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Excel",
         "tags": [
           "workspace"
         ]
@@ -8625,6 +11011,25 @@
       }
     },
     "/api/v1/subscriptions": {
+      "get": {
+        "operationId": "subscription_desk_api_v1_subscriptions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SoftwareDesk"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Subscription Desk",
+        "tags": [
+          "workspace"
+        ]
+      },
       "post": {
         "operationId": "subscribe_api_v1_subscriptions_post",
         "requestBody": {
@@ -8742,6 +11147,92 @@
           }
         },
         "summary": "Change Plan",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/subscriptions/reports/{identifier}": {
+      "get": {
+        "operationId": "retained_api_v1_subscriptions_reports__identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Retained Api V1 Subscriptions Reports  Identifier  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retained",
+        "tags": [
+          "workspace"
+        ]
+      }
+    },
+    "/api/v1/subscriptions/simulate": {
+      "post": {
+        "operationId": "simulate_event_api_v1_subscriptions_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SoftwareSimulation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulate Event",
         "tags": [
           "workspace"
         ]

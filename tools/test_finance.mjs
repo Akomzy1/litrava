@@ -160,9 +160,15 @@ try{
  console.log("Bilateral statement matched and scoped evidence downloaded.");
  if(process.argv.includes("--controls")){
    await b.bringToFront();
-   await step(b,"Simulate a subscription",{});
-   await step(b,"Return to free participation");
-   await visible(panel(b).getByText(/Free participation/));
+   const billing=b.locator(".software");
+   await billing.locator("summary").first().click();
+   await billing.getByText("Explore a plan",{exact:true}).click();
+   await billing.getByLabel(/Simulate a 14-day/).check();
+   await billing.getByLabel(/I reviewed the simulated/).check();
+   await button(b,"Confirm simulation").click();
+   await billing.getByText("Manage current term",{exact:true}).click();
+   await button(b,"End simulated trial").click();
+   await visible(billing.getByText(/Your organisation is now on Free/));
    await s.bringToFront();
    await step(s,"Propose allocation reversal");
    await click(s,"Receipts");

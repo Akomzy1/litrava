@@ -23,8 +23,8 @@ const ServiceMenus = (() => {
     },
     enterprise: {
       name:'Enterprise',
-      upcoming:['Purchase Approvals','Multi-site Reporting','Auditor Access','ERP Integration'],
-      previews:[['Enterprise Overview','enterprise'],['Review an Invoice','audit'],['Explore Private Accounts','network']]
+      upcoming:['Audit & Financial Controls','Fuel Consumption Monitoring','Fraud Detection','AI & Business Intelligence','Integrations','Book a Demo'],
+      previews:[['Enterprise Overview','enterprise'],['Procurement Management','network'],['Invoice Reconciliation','audit'],['Estimate Your Savings','savings']]
     },
     suppliers: {
       name:'For suppliers',
@@ -38,6 +38,11 @@ const ServiceMenus = (() => {
     const {name,upcoming,previews}=catalog[key];
     const pending=upcoming.map(label=>'<li class="service-pending"><span>'+label+'</span><span class="service-badge">Coming Soon</span></li>').join('');
     const actions=previews.map(([label,destination])=>'<li><button type="button" data-dialog="'+destination+'">'+label+arrow+'</button></li>').join('');
+    if(key==='enterprise'){
+      const ready=actions.match(/<li>.*?<\/li>/g);
+      const future=pending.match(/<li .*?<\/li>/g);
+      return '<div class="service-caption">Interactive previews</div><ul>'+ready.slice(0,3).join('')+future.slice(0,5).join('')+ready[3]+future[5]+'</ul>';
+    }
     return (pending?'<ul aria-label="'+name+' upcoming services">'+pending+'</ul>':'')+
       (actions?
       '<div class="service-caption">'+(key==='gas'?'Calculator':'Interactive previews')+'</div>'+
@@ -45,6 +50,7 @@ const ServiceMenus = (() => {
   }
   function mobile() {
     return Object.entries(catalog).map(([key,entry])=>
+      (key==='suppliers'?'<button class="menu-link mobile-price" data-dialog="pricing">Pricing'+arrow+'</button>':'')+
       '<details class="service-mobile" id="'+key+'-mobile" name="services"><summary>'+entry.name+chevron+'</summary>'+
       '<div class="service-list">'+dropdown(key)+'</div></details>').join('');
   }

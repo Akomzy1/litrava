@@ -9,7 +9,7 @@ const browser=await chromium.launch({channel});
 console.log(channel,browser.version());
 const check = expect.configure({ timeout: 35000 });
 try {
-  for(const width of [360,1440]){
+  for(const width of (process.argv.includes("--desktop") ? [1440] : [360,1440])){
     const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<400});
     const p=await context.newPage(), errors=[],posts=[];
     p.setDefaultTimeout(60000);
@@ -130,8 +130,11 @@ try {
     await check(p.getByRole("heading",{name:"Yaba Annex"})).toBeVisible();
     await check.poll(()=>lookups).toBeGreaterThan(0);
     await check.poll(()=>p.evaluate(()=>sessionStorage.getItem("litrava-draft") === null)).toBe(true);
+    await check(consent).toHaveCount(1);
     if(!await consent.isVisible())await draft.click();
+    await check(consent).not.toBeChecked();
     await consent.check();
+    await check(label("Draft litres")).toHaveValue("");
     await label("Draft litres").fill("752");await label("Preferred delivery time").fill(time);
     await btn("Save draft").click();await check(p.getByText(/Saved in this tab/)).toBeVisible();
     await btn("Sign out").click();

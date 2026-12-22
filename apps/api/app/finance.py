@@ -10,7 +10,7 @@ from fastapi import Request
 from pydantic import BaseModel
 
 from app import bookings as jobs
-from app import commercial
+from app import commercial, subscriptions
 from app import procurement as p
 from app.domain import finance as f
 from app.domain.procurement import WAT, instant
@@ -559,7 +559,7 @@ def statement(conn, a, who, month, notices=True):
         plan_version=plan["version"] if plan else 0,
         plan_usage=(f"{len(plan['sites'])}/{plan['site_limit']} sites and "
                     f"{len(plan['people'])}/{plan['seat_limit']} buyer users") if enabled else "",
-        trial_ended=bool(plan and not enabled),
+        trial_ended=bool(not enabled and a["role"]=="admin" and commercial.history(conn,a)),
         subscriptions_kobo=0,
         fees_kobo=commercial.supplier_charge(),
         can_draft=who == "buyer" and p.site_access(conn, a, a["site_id"]) != "approver",
@@ -720,6 +720,10 @@ def case_event(conn, r, a, who, body):
 
 
 def finance(api, engine):
+    from app import enterprise
+
+    subscriptions.install(api, engine)
+    enterprise.install(api, engine)
     @api.get("/finance/{month}")
     def finance_desk(month: str, request: Request) -> Statement:
         with engine.begin() as conn:
@@ -1042,7 +1046,7 @@ def finance(api, engine):
             month = day(body.month + "-01")
             plan = commercial.current(conn, a, month)
             enable = request.url.path.endswith("/enable")
-            if not plan or a["role"] != "admin" or month != today().replace(day=1):
+            if a["role"] != "admin" or month != today().replace(day=1):
                 fail("No current buyer plan.", 403)
             if enable != bool(body.member and body.site) or bool(body.member) != bool(body.site):
                 fail("Check member and site.", 422)
@@ -1053,7 +1057,10 @@ def finance(api, engine):
                                   uid(body.site) if enable else None)
 
             action = "plan.enable" if enable else "plan.downgrade"
-            return command(conn, request, a, action, a["org"], plan["version"], body, apply)
+            result = command(conn, request, a, action, a["org"], plan["version"] if plan else commercial.revision(conn,a), body, apply)
+            if enable and not commercial.current(conn, a):
+                fail("Access ended. Refresh the plan.", 403)
+            return result
 
     @api.post("/subscriptions", status_code=201)
     def subscribe(body: f.Subscription, request: Request) -> Receipt:
@@ -1084,6 +1091,7 @@ def finance(api, engine):
             commercial.authorise(conn, a, feature, p.clock(), version)
             month = today().strftime("%Y-%m")
             rows = statement(conn, a, "buyer", month, False).monthly
+            commercial.authorise(conn, a, feature, p.clock(), version)
             return {"cases": rows["cases"], "disputed_kobo": rows["disputed_kobo"]}
 
 

@@ -46,6 +46,8 @@ Depends on M3–M5. §§13, 27–30. Implement the fixture-backed assistant in b
 
 Depends on M1–M6. §§14–16. Complete installation experience, keyboard review, safe offline drafts, update handling, refresh after connection loss, opt-in channels and simulated notification fallback. Test a lost response, same-key retry, shared-device sign-out and stale service worker. Demonstrate unavailable actions without connectivity. Use the device matrix in docs/TESTS.md.
 
+**22 December 2026 · scheduling decision.** Physical Android installation and TalkBack, iPhone installation and VoiceOver and the remaining physical checks move to pre-launch acceptance. W01–03 and LEPW03 remain open. Keep browser, accessibility and reconnect regression checks in development. No pilot or production release can bypass device acceptance.
+
 ## M8 · Operations and launch rehearsal
 
 Depends on M1–M7. §§14, 17–18, 30, 46–48. Implement ZN04 zone controls and demand reporting. Finish staff queues, audit export, dashboards, expiry pause, scoped restoration, backup rehearsal and CI. Test every RG case across channels. Build a scorecard separating fictional activity from any future observations. Keep all customer-facing services offline. Output a dated gap report and test evidence with owners.
@@ -83,16 +85,20 @@ The earlier M0–M6 results apply to the scope tested at the time. Review the [r
 
 The four-chapter experience, local calculator and fictional scenarios belong to SITE. The new GS17–GS28 rows extend the deferred scope identified in GAS_BUILD_PROMPTS.md. No change to the M0–M9 sequence, account entitlements or release gates follows from these examples.
 
-## Enterprise 2.0 · separate acceptance gates
+## Enterprise 2.1 · separate acceptance gates
 
-All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public paid amount, paid ranking or guaranteed savings.
 
 M7 adds the buyer entitlement boundary and W01–W10 alongside the SITE estimator. Preserve M8 operations and M9 founder acceptance and all release gates. Map the existing E1 portfolio work into ENT1, and E2 file staging into ENT1 with provider and recovery work in ENT3. Preserve every earlier ID and prerequisite.
 
 | Phase | Depends on | Acceptance |
 | --- | --- | --- |
-| ENT1 · finance close | M9, separate founder decision, reviewed pilot controls | Close a month with existing vendors only. Prove budgets, maker separation, buyer-private CSV/Excel imports, mutual terms, invoice, PO, receipt, credit and payment matching, ageing, cases, scoped AI citations with equivalent forms and controlled exports. Prove signed savings and reversals with no overlap. |
+| ENT1 · finance close | Local simulation selected on 22 December 2026. See [site allocations, workbook imports, bulk invitations, grant checks and the historical rehearsal](docs/ENT1.md). Formal acceptance still requires M9 and reviewed pilot controls. | Close a month with existing vendors only. Prove budgets, maker separation, buyer-private CSV/Excel imports, mutual terms, invoice, PO, receipt, credit and payment matching, ageing, cases, scoped AI citations with equivalent forms and controlled exports. Prove signed savings and reversals with no overlap. |
 | ENT2 · operating controls | ENT1, data quality and sector approval | Reconcile tanks, generator hours, transfers, maintenance, existing card spend and mileage. Show a 20 L variance as a review signal. Reject undefined ratios. Verify the board pack against scoped source records. |
 | ENT3 · integrations | ENT2, contract, security and provider decisions | Isolate each ERP, sensor, telematics, SSO and group grant. Test sibling denials, expired credentials, duplicate imports, audit and recovery before considering connection. |
 
 Use [the integration tests](docs/ACCEPTANCE.md). No release follows automatically.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.

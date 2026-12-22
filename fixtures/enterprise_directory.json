@@ -1,0 +1,14 @@
+{
+  "mode": "simulation",
+  "suppressed": [
+    "DEMO-0901",
+    "DEMO-0902",
+    "DEMO-0903",
+    "DEMO-0904"
+  ],
+  "connected": [
+    "DEMO-0905",
+    "DEMO-0906",
+    "DEMO-0907"
+  ]
+}

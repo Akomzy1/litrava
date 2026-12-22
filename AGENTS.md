@@ -39,8 +39,12 @@ Read docs/ENTERPRISE.md and the PN, AU and EN rows at their assigned milestones.
 
 Keep the Gas list shared across viewport sizes. Only the calculator is enabled. Explore Gas holds the fictional examples and clearable local note. Review GAS_WEBSITE_PROMPT.md, GAS_BUYER_SUPPLIER_PROMPT.md, GAS_DROPDOWN_PROMPT.md and docs/GAS_MARKETPLACE.md. Preserve the local diesel footage, vendor runtime, public file allowlist and authentication boundaries. Keep GAS0–4 deferred. Run node tools/verify_gas_site.cjs and the browser checks in website/README.md after rebuilding the portable file.
 
-## Enterprise 2.0 · PRD v0.22
+## Enterprise 2.1 · PRD v0.23
 
-All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public paid amount, paid ranking or guaranteed savings.
 
 Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.

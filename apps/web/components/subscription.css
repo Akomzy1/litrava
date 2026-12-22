@@ -1,0 +1,81 @@
+.software {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.software fieldset {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.software summary {
+	min-height: 48px;
+	cursor: pointer;
+	font-size: 1.08rem;
+	font-weight: 650;
+	padding: 12px 0;
+}
+.software summary span {
+	color: var(--le-muted);
+	font-size: 0.82rem;
+}
+.software details details,
+.software article {
+	border-top: 1px solid #d4dce3;
+	padding: 10px 0;
+}
+.software p {
+	margin: 10px 0;
+	max-width: 68ch;
+	line-height: 1.55;
+}
+.software .term,
+.software .upgrade {
+	margin: 18px 0;
+	padding: clamp(16px, 3vw, 30px);
+	border-radius: 18px;
+}
+.software .term {
+	background: var(--le-navy);
+	color: white;
+}
+.software .term p {
+	color: #e3eaf0;
+}
+.software .upgrade {
+	background: #eff4ea;
+}
+.software h3 {
+	font: 500 clamp(24px, 3vw, 38px) / 1.15 var(--le-body);
+	letter-spacing: -0.04em;
+	margin: 10px 0;
+}
+.software .term .kicker,
+.software .term h3 {
+	color: var(--le-lime);
+}
+.software button,
+.software a {
+	margin: 6px 8px 6px 0;
+	max-width: 100%;
+	white-space: normal;
+	height: auto;
+	min-height: 44px;
+	padding: 12px 15px;
+	line-height: 1.3;
+}
+.software a {
+	display: inline-flex;
+	text-decoration: underline;
+}
+.software select,
+.software input {
+	max-width: 100%;
+	min-width: 0;
+}
+.software label {
+	margin-block: 12px;
+}
+.software .snapshot {
+	white-space: pre-line;
+}

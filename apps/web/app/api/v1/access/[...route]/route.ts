@@ -1,9 +1,13 @@
 import type { NextRequest } from "next/server";
 
 const allowed = [
+  /^allocations\/[0-9]{4}-[0-9]{2}(\/preview)?$/,
+  /^operations\/commercial$/,
+  /^portfolio\/(workbook|invitations(\/preview)?|summary\/[0-9]{4}-[0-9]{2}|grants\/[0-9]{4}-[0-9]{2}|grants\/[a-f0-9-]{36}\/revoke|room(\/[a-f0-9-]{36})?)$/,
+  /^enterprise\/[0-9]{4}-[0-9]{2}(\/preview|\/evidence)?$/,
   /^operations(\/audit|\/(zones|tickets)\/[a-f0-9-]+)?$/,
   /^origin-reviews(\/[a-f0-9-]+)?$/,
-  /^subscriptions\/(downgrade|enable)$/,
+  /^subscriptions\/(downgrade|enable|simulate|reports\/[a-f0-9-]+)$/,
   /^reports\/buyer\/\d+\/[a-z_]+$/,
   /^reconciliation(\/events|\/export)?$/,
   /^ask$/,
@@ -46,10 +50,11 @@ async function forward(req: NextRequest, context: { params: Promise<{ route: str
   if (req.method === "POST") {
     if (req.headers.get("content-type") !== "application/json")
       return new Response(null, { status: 415 });
-    if (Number(req.headers.get("content-length") ?? Infinity) > 2048)
+    const limit = path === "portfolio/workbook" ? 180000 : path.startsWith("portfolio/invitations") ? 16384 : 2048;
+    if (Number(req.headers.get("content-length") ?? Infinity) > limit)
       return new Response(null, { status: 413 });
     body = await req.text();
-    if (body.length > 2048) return new Response(null, { status: 413 });
+    if (new TextEncoder().encode(body).length > limit) return new Response(null, { status: 413 });
   }
   const headers = new Headers({ "Content-Type": "application/json", "X-Litrava": "workspace" });
   for (const name of ["if-match", "idempotency-key", "origin", "x-workspace-scope"]) {

@@ -7,7 +7,7 @@ const portable=read('LitravaEnergies_Preview.html');
 const menus=vm.runInNewContext(read('gas.js')+'\n'+source+'\nServiceMenus',{});
 const expected={
  diesel:['quotes','delivery','generator'],gas:['energy'],fleet:['fleet','evidence','stations'],
- aviation:['air','avquote'],enterprise:['enterprise','audit','network'],suppliers:['suppliers','buyerInvite']
+ aviation:['air','avquote'],enterprise:['enterprise','network','audit','savings'],suppliers:['suppliers','buyerInvite']
 };
 assert.deepEqual(Object.keys(menus.catalog),Object.keys(expected));
 assert.ok(html.indexOf('gas.js')<html.indexOf('services.js') && html.indexOf('services.js')<html.indexOf('demo.js'));
@@ -29,7 +29,7 @@ for(const [key,links] of Object.entries(expected)){
   const position=Object.keys(expected).indexOf(key)*2;
   assert.deepEqual(pending.map(row=>row.match(/<span>([^<]+)<\/span>/)[1]),groups[position]);
   assert.deepEqual(Array.from(text.matchAll(/<button [^>]+>([^<]+)/g),m=>m[1]),groups[position+1]);
-  assert.equal(pending.length,key==='gas'?3:4);
+  assert.equal(pending.length,key==='gas'?3:key==='enterprise'?6:4);
   for (const line of pending) {
     assert.match(line,/Coming Soon/);
     assert.doesNotMatch(line,/<button|<a |data-dialog|tabindex|onclick/);
@@ -40,5 +40,5 @@ for(const [key,links] of Object.entries(expected)){
     assert.ok(!set.has(destination));set.add(destination);
   }
 }
-assert.equal(set.size,14);
-console.log('PASS desktop and mobile parity, 6 service menus, 23 inert Coming Soon entries, 14 preview and calculator links');
+assert.equal(set.size,15);
+console.log('PASS desktop and mobile parity, 6 service menus, 25 inert Coming Soon entries, 15 preview and calculator links');

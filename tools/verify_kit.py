@@ -29,7 +29,11 @@ def documents():
     check(re.findall(r"^## (\d+)\.", prd, re.M) == [str(i) for i in range(1, 49)], "PRD headings")
     ids = re.findall(r"^(?:\| )?([A-Z]+\d{2})(?:   | \| )", prd, re.M)
     rows = list(csv.DictReader(read("requirements.csv").splitlines()))
-    check(len(set(ids)) == len(ids) >= 306 and {row["id"] for row in rows} == set(ids) and len(rows) == len(ids), "requirement mapping")
+    check(len(set(ids)) == len(ids) >= 318 and {row["id"] for row in rows} == set(ids) and len(rows) == len(ids), "requirement mapping")
+    check({x for x in ids if x.startswith("LEPA")} == {f"LEPA{i:02d}" for i in range(1,13)}, "Enterprise access IDs")
+    rule=fixture("access_policy")
+    check(rule["endExclusive"] and rule["fallbackPlan"]=="free" and rule["supplierFeesKobo"]==0 and
+          not any(rule[k] for k in ("liveBilling","liveTrials","outboundMessages","autoConvertTrial","requiresCardForTrial")), "Exact expiry simulation defaults")
     areas = fixture("lagos")
     check({m["label"]: m["phase"] for m in areas["markets"] if m["preview"]} ==
           {"Lagos State": 1}, "Initial demonstration market")

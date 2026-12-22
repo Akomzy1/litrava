@@ -54,7 +54,7 @@ Open [the offline website](website/LitravaEnergies_Preview.html) in a browser. N
 - **Explore Fleet** — Calculate mileage, investigate a fuel-card charge and compare station costs with and without a detour.
 - **Explore Aviation** — Review a ticket discrepancy and compare private Jet A-1 offers with different payment terms.
 
-Read the [service catalogue](docs/SERVICES.md), [diesel plan](docs/DIESEL.md), [petrol fleet plan](docs/FLEET.md), [Lagos coverage](docs/COVERAGE.md), [aviation plan](docs/AVIATION.md) and [PRD v0.22](PRD.md). The tracker has 306 requirements. No roadmap feature becomes live by appearing in this preview.
+Read the [service catalogue](docs/SERVICES.md), [diesel plan](docs/DIESEL.md), [petrol fleet plan](docs/FLEET.md), [Lagos coverage](docs/COVERAGE.md), [aviation plan](docs/AVIATION.md) and [PRD v0.23](PRD.md). The tracker has 306 requirements. No roadmap feature becomes live by appearing in this preview.
 
 ## Try M6 · Ask LitravaEnergies
 
@@ -161,3 +161,11 @@ This is the public engineering copy. Commercial inputs are synthetic. Internal r
 All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
 
 [Try M7](docs/M7.md) · [Commercial assumptions](docs/COMMERCIAL_MODEL.md) · [Enterprise gates](BUILD_PLAN.md) · [Evidence](STATUS.md) · [Profile](customer/Profile_v5.md)
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.
+
+### ENT1 · Local monthly close
+
+Review diesel history with Excel imports, shared-cost allocation, multi-site receipts, independent sign-off, private invitations and restricted invoice access. The full operations reviewer can model recurring software revenue and review renewal and churn counts. Physical Android and iPhone acceptance is deferred until pre-launch. See the [rehearsal](docs/ENT1.md).

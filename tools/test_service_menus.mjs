@@ -7,7 +7,7 @@ const menus={
   gas:['Gas',['energy']],
   fleet:['Fleet',['fleet','evidence','stations']],
   aviation:['Aviation',['air','avquote']],
-  enterprise:['Enterprise',['enterprise','audit','network']],
+  enterprise:['Enterprise',['enterprise','network','audit','savings']],
   suppliers:['For suppliers',['suppliers','buyerInvite']]
 };
 const out='.local/qa192',base='http://127.0.0.1:4500/';
@@ -59,7 +59,7 @@ try {
     assert.equal(details.invalid,0);
     assert.equal(details.caption,key==='gas'?'Calculator':'Interactive previews');
     assert.deepEqual(details.entries.filter(e=>e[1]).map(e=>e[1]),ids);
-    assert.equal(details.entries.filter(e=>!e[1]&&e[0].endsWith('Coming Soon')).length,key==='gas'?3:4);
+    assert.equal(details.entries.filter(e=>!e[1]&&e[0].endsWith('Coming Soon')).length,key==='gas'?3:key==='enterprise'?6:4);
     baseline[key]??=details;
     assert.deepEqual(details,baseline[key]);
     const box=await at(mobile?'#panel .close':l).boundingBox();
@@ -68,7 +68,7 @@ try {
       await p.waitForTimeout(260);await shot(key);
     }
     if(full){
-      await click(l+' .service-pending:first-child');
+      await at(l+' .service-pending').first().click();
       await expect(at(l)).toBeVisible();
       for(const [i,id] of ids.entries()){
         if(i){if(mobile)await click('#menu');await click(t)}
@@ -124,6 +124,6 @@ try {
   assert.deepEqual(await p.evaluate(()=>[localStorage.length,sessionStorage.length,document.cookie]),[0,0,'']);
   assert.deepEqual(faults,[]);
   await p.close();
-  console.log('PASS',width,height,full?'all 14 actions':'all six menus','keyboard, focus and bounds');
+  console.log('PASS',width,height,full?'all 15 actions':'all six menus','keyboard, focus and bounds');
  }
 }finally{await browser.close()}

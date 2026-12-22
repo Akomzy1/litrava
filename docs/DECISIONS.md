@@ -151,3 +151,21 @@ The founder authorised starting M8 locally while M7 physical acceptance stays op
 ## 21 December 2026 · Operational review and recovery
 
 Separate source conditions from staff follow-up. Closing a review never mutates a payment, agreement or supplier status. A secondary simulated alert has its own retry key. Require role-scoped exports, local encrypted evidence and a restore into disposable databases. Keep the existing secret for verification. A permission-only rollback avoids decrypting stored evidence in place. Retain the [acceptance gaps](M8.md) until independent checks are available.
+
+## 22 December 2026 · Enterprise v2.1
+
+The founder removed all post-expiry access. Check contractual dates at use, independent of jobs and notifications. Preserve earlier verified milestone evidence. Keep subscription events, software documents, retained reviews and plan reminders separate from supplier finance. Use read-time in-app notices and explicit manual execution for queued simulation checks. The example corporate term is 30 days. DEMO-PLUS uses 25 sites and 80 users for the fictional agreement only. No paid price is public. No provider, external message, automated trial or actual settlement is enabled.
+
+## 22 December 2026 · physical acceptance and ENT1
+
+The founder postponed physical Android and iPhone acceptance to pre-launch and selected local ENT1 work. Keep W01–03 and LEPW03 pending. Browser checks continue. M8 acceptance, M9 founder review and pilot controls remain separate gates. ENT1 engineering can proceed in parallel in simulation only.
+
+The first finance close is a buyer's internal statement of historical AGO purchases at one selected site. It does not confirm mutual terms for a counterparty. Existing bilateral workflows remain authoritative for shared records. Use two different authorised users. One proposes a budget and prepares the records, the other reviews the budget and signs the version. Store dates in UTC and display decisions in WAT. Protect the evidence with the existing simulation journal key and an append-only revision chain. No new phone permissions, supplier message, approval of a purchase or payment follows.
+
+## 22 December 2026 · Portfolio scope
+
+Use existing signed site statements as the sole source of consolidated results. Require human review of converted Excel rows and batch recipients. A grant is bound to a named, seated site recipient and one signed document. No transferable token, public export or automatic new account is created. Use a fictional directory for volume rehearsals and retain the ordinary bilateral workflow for actual demo identities. See [ENT1](ENT1.md).
+
+## 22 December 2026 · Joint purchases and term churn
+
+Use a single atomic cross-site draft and independent site approvals. Allocate whole kobo with largest remainders and deterministic site ordering. Keep contested amounts outside settlement. Bind the preview to current signed history and reject repeated sources. Count expired paid terms without a timely confirmed successor as lapses, including a later reactivation. Keep modelled software amounts separate from booked revenue. The [90-day trial](ENT1.md) uses synthetic transactions only.

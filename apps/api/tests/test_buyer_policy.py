@@ -131,6 +131,10 @@ async def test_dual_workspace(isolated, monkeypatch):
                 assert account["kind"] == kind
                 trial = dict(plan="Business", month="2027-01", confirmed=True)
                 await write(c, "subscriptions", trial, status=201 if kind=="buyer" else 403)
+                if kind == "buyer":
+                    monkeypatch.setattr("app.procurement.clock", lambda: now.replace(month=2))
+                    assert (await c.get("subscriptions")).json()["state"] == "free"
+                    assert (await c.get("reports/buyer/1/reports")).status_code == 403
                 report = (await c.get("finance/2027-01")).json()
                 assert not report["fees_kobo"] and not report["subscriptions_kobo"]
                 if kind == "supplier":

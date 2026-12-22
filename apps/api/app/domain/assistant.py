@@ -23,6 +23,7 @@ class Intent(Strict):
         "safety",
         "roadmap",
         "pricing",
+        "advanced",
         "fleet",
         "deny",
         "rival",
@@ -121,7 +122,12 @@ class Local:
             )
         ):
             return reply("deny")
-        if has("matching fee|commission|subscription|supplier fee|cost to join|free to join|pricing plan|what does it cost"):
+        close = re.fullmatch(r"(?:explain|show|review) (?:my |the )?(?:monthly |finance )?close (20[0-9]{2}-(?:0[1-9]|1[0-2]))[?.]?", s)
+        if close:
+            return reply("advanced", month=close[1])
+        if has("advanced ai|advanced analysis|premium analysis|premium report|advanced report"):
+            return reply("advanced")
+        if has(r"matching fee|commission|subscription|supplier fee|cost to join|free to join|pricing|what does it cost|plan expires|\btrials?\b|renewal|enterprise plus|plan ends"):
             return reply("pricing")
         if has(r"\btanker|your driver|your truck|send a truck"):
             return reply("fleet")

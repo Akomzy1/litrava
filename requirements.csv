@@ -216,7 +216,7 @@ PN06,4,Negotiated terms,M2,verified,apps/api/tests/test_controls.py::test_crosse
 PN07,4,Management only,M5,verified,apps/api/tests/test_finance.py::test_scope_history_and_calendar
 PN08,4,Free participation,M5,verified,apps/api/tests/test_controls.py::test_trial_expiry_and_opening
 PN09,4,Disconnect safely,M2,verified,apps/api/tests/test_relationships.py::test_disconnection_preserves_exclusive_obligation
-PN10,4,Bulk invitations,E1,deferred,
+PN10,4,Bulk invitations,E1,in_progress,apps/api/tests/test_portfolio.py::test_screen_and_confirm + docs/ENT1.md (local simulation)
 AU01,11,Purchase authority,M4,verified,apps/api/tests/test_controls.py::test_award_pack
 AU02,11,Independent receipt,M4,verified,apps/api/tests/test_controls.py::test_platform_drops
 AU03,11,Four-way reconciliation,M5,verified,apps/api/tests/test_controls.py::test_bilateral
@@ -225,20 +225,20 @@ AU05,11,Case ownership,M5,verified,apps/api/tests/test_controls.py::test_bilater
 AU06,11,Adjustments,M5,verified,apps/api/tests/test_finance.py::test_two_bills_and_reversal
 AU07,11,Bilateral statements,M5,verified,apps/api/tests/test_controls.py::test_bilateral
 AU08,11,Evidence pack,M5,verified,apps/api/tests/test_controls.py::test_award_pack
-AU09,11,Period control,E1,deferred,
+AU09,11,Period control,E1,in_progress,apps/api/tests/test_enterprise.py::test_pending_dispute_and_reopen + apps/api/tests/test_acceptance.py
 AU10,11,Stock and usage,E1,deferred,
-AU11,11,Audit room,E1,deferred,
+AU11,11,Audit room,E1,in_progress,apps/api/tests/test_portfolio.py::test_room + docs/ENT1.md (local simulation)
 AU12,11,Outcome measures,E1,deferred,
 EN01,14,Scope,M1,verified,apps/api/tests/test_controls.py::test_independent_asset_grants
 EN02,14,Separation of duties,M4,verified,apps/api/tests/test_controls.py::test_split_order
 EN03,14,Sourcing controls,M3,verified,apps/api/tests/test_procurement.py::test_coverage_fixture
 EN04,14,Assisted review,M6,verified,apps/api/tests/test_assistant.py::test_finance_handoff
 EN05,14,Audit integrity,M8,in_progress,apps/api/tests/test_oversight.py + apps/api/app/recovery.py + docs/M8.md (local journals and restore)
-EN06,14,Portfolio console,E1,deferred,
-EN07,14,Identity and lifecycle,E1,deferred,
+EN06,14,Portfolio console,E1,in_progress,apps/api/tests/test_portfolio.py::test_two_site_consolidation_and_workbook + docs/ENT1.md (local simulation)
+EN07,14,Identity and lifecycle,E1,in_progress,apps/api/tests/test_acceptance.py::test_ninety_day_close_and_offboarding + apps/api/tests/test_access.py
 EN08,14,Integration controls,E2,deferred,
 EN09,14,Service readiness,E2,deferred,
-EN10,14,Historical trial,E1,deferred,
+EN10,14,Historical trial,E1,in_progress,apps/api/tests/test_acceptance.py::test_ninety_day_close_and_offboarding + docs/ENT1.md (synthetic control totals only)
 GS01,21,Discovery,GAS0,deferred,
 GS02,21,Private LPG records,GAS1,deferred,
 GS03,21,Unit integrity,GAS1,deferred,
@@ -284,24 +284,36 @@ LEBM02,Commercial,Free basic buyer and mutual invites retain existing rights,M7,
 LEBM03,Commercial,Separate buyer subscription and optional services from fuel,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_finance.py
 LEBM04,Commercial,Organisation limits and server-side entitlements in simulation,M7,verified,apps/api/tests/test_buyer_policy.py + tools/test_buyer_plan.mjs
 LEBM05,Commercial,Legacy jobs fail closed and historical postings preserved,M7,verified,apps/api/tests/test_buyer_policy.py + apps/api/migrations/versions/0014_buyer_plans.py
-LEBM06,Commercial,Commercial reporting excludes fuel services and trial amounts from MRR,ENT1,planned,
+LEBM06,Commercial,Commercial reporting excludes fuel services and trial amounts from MRR,ENT1,verified,apps/api/tests/test_acceptance.py::test_software_report_boundaries
 LEWEB01,Website,Cost-control hero and supplier FAQ with availability preserved,SITE,verified,tools/test_savings.mjs + tools/test_service_menus.mjs
 LEWEB02,Website,Private scenario estimate and break-even including all costs,SITE,verified,tools/test_savings.mjs + tools/verify_savings.cjs
 LEWEB03,Website,Keyboard and responsive access without public price claims,SITE,verified,tools/test_savings.mjs + tools/test_service_menus.mjs
 LEPW01,Reliability,Public shell update and opted-in safe drafts with purge,M7,verified,tools/test_pwa.mjs + docs/M7.md
 LEPW02,Reliability,Recheck reconnect and single effect after lost response,M7,verified,tools/test_pwa.mjs + docs/M7.md
 LEPW03,Reliability,Installation accessibility and opt-in simulated fallback,M7,in_progress,tools/test_pwa.mjs + tools/test_m7_devices.mjs + docs/M7.md
-LEEN01,Enterprise,Multi-site grants budgets and separated approvals,ENT1,planned,
-LEEN02,Enterprise,Two-way invitations and private versioned terms,ENT1,planned,
-LEEN03,Enterprise,Imported records without marketplace purchase or supplier account,ENT1,planned,
-LEEN04,Enterprise,Reconcile accepted receipts invoices credits and payments,ENT1,planned,
-LEEN05,Enterprise,Cases statements ageing and signed close with reversals,ENT1,planned,
-LEEN06,Enterprise,Scoped AI explanations with sources and equivalent forms,ENT1,planned,
-LESV01,Savings,Frozen comparable baseline and coverage disclosures,ENT1,planned,
-LESV02,Savings,Independent signoff no overlap and linked reversals,ENT1,planned,
-LESV03,Savings,Net costs counted once with negative and incomplete states,ENT1,planned,
+LEEN01,Enterprise,Multi-site grants budgets and separated approvals,ENT1,in_progress,apps/api/tests/test_acceptance.py + apps/api/tests/test_portfolio.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
+LEEN02,Enterprise,Two-way invitations and private versioned terms,ENT1,in_progress,apps/api/tests/test_portfolio.py + apps/api/tests/test_relationships.py + docs/ENT1.md
+LEEN03,Enterprise,Imported records without marketplace purchase or supplier account,ENT1,in_progress,apps/api/tests/test_portfolio.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
+LEEN04,Enterprise,Reconcile accepted receipts invoices credits and payments,ENT1,in_progress,apps/api/tests/test_acceptance.py + apps/api/tests/test_portfolio.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
+LEEN05,Enterprise,Cases statements ageing and signed close with reversals,ENT1,in_progress,apps/api/tests/test_acceptance.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
+LEEN06,Enterprise,Scoped AI explanations with sources and equivalent forms,ENT1,in_progress,apps/api/tests/test_enterprise.py + docs/ENT1.md
+LESV01,Savings,Frozen comparable baseline and coverage disclosures,ENT1,in_progress,apps/api/tests/test_enterprise.py + docs/ENT1.md
+LESV02,Savings,Independent signoff no overlap and linked reversals,ENT1,in_progress,apps/api/tests/test_enterprise.py + docs/ENT1.md
+LESV03,Savings,Net costs counted once with negative and incomplete states,ENT1,in_progress,apps/api/tests/test_acceptance.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
 LEEN07,Enterprise,Tank generator maintenance and consumption variance,ENT2,planned,
 LEEN08,Enterprise,Existing card data mileage review and independent evidence,ENT2,planned,
 LEEN09,Enterprise,Board pack and multi-site trends with data quality,ENT2,planned,
 LEEN10,Enterprise,Scoped ERP and sensor integration with idempotent imports,ENT3,planned,
 LEEN11,Enterprise,Contracted group permissions SSO and account support,ENT3,planned,
+LEPA01,Pricing,Four public plan categories and private paid prices,SITE,verified,tools/test_pricing.mjs
+LEPA02,Pricing,Enterprise menu and responsive comparison with readiness labels,SITE,verified,tools/test_service_menus.mjs + tools/test_pricing.mjs
+LEPA03,Pricing,Free supplier participation and dual sourcing message,SITE,verified,apps/api/tests/test_buyer_policy.py + apps/api/tests/test_relationships.py
+LEPA04,Paywall,Contextual locked preview and role appropriate action,M7,verified,tools/test_subscriptions.mjs + apps/api/tests/test_exact_expiry.py
+LEPA05,Terms,Exact end of access for paid plans trials and pilots,M7,verified,apps/api/tests/test_exact_expiry.py::test_exact_service_interval
+LEPA06,Terms,Renewal handover and recovery after late confirmation,M7,verified,apps/api/tests/test_exact_expiry.py::test_renewal_and_stale_expiry + test_late_transfer_confirm_once_and_admin_scope
+LEPA07,Terms,No auto-conversion or card requirement for proposed trials,M7,verified,apps/api/tests/test_exact_expiry.py::test_exact_service_interval
+LEPA08,Terms,Pre-expiry reminders and accurate expiry notices,M7,in_progress,apps/api/tests/test_exact_expiry.py::test_notice_and_value + test_exact_service_interval
+LEPA09,Records,Historical retrieval active orders and disputes survive expiry,M7,in_progress,apps/api/tests/test_exact_expiry.py::test_report_preservation_scope_job_and_assistant + apps/api/tests/test_controls.py + tools/test_finance.mjs --controls
+LEPA10,Controls,Enforce cutoff across APIs jobs sessions and offline recovery,M7,in_progress,apps/api/tests/test_exact_expiry.py::test_final_check_rolls_back + test_report_preservation_scope_job_and_assistant + tools/test_pwa.mjs
+LEPA11,Billing,Authorised buyer administration and software invoice history,ENT1,in_progress,apps/api/tests/test_exact_expiry.py::test_late_transfer_confirm_once_and_admin_scope
+LEPA12,Reporting,Trial results distinguish alerts from verified benefits,ENT1,in_progress,apps/api/tests/test_exact_expiry.py::test_notice_and_value

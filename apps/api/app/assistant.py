@@ -63,6 +63,7 @@ TITLES = dict(
     support="Talk to support",
     help="How can you help?",
     pricing="What does it cost?",
+    advanced="Run advanced analysis",
     roadmap="What services are planned?",
     deny="Private or restricted request",
     rival="Private bids",
@@ -82,7 +83,7 @@ GUIDE = {
     "unknown": "I can help with diesel purchasing, deliveries, invoices and support. Which would you like to check?",
     "help": "Ask about diesel suppliers, compare offers, track a booking or check an invoice. Select a record for follow-ups. Only independent suppliers invoice and deliver fuel. This local demo cannot place orders.",
     "failed": "The assistant is unavailable. Your earlier draft is preserved. Use the standard form or Talk to support.",
-    "pricing": "Supplier participation and basic buying are free at launch, with no commission. Business, Enterprise and Enterprise Plus are optional buyer software plans. Training and implementation are separate. Suppliers invoice and receive payment directly. Estimates are illustrative. Confirm corrections with finance.",
+    "pricing": "Supplier participation and basic buying are free at launch, with no commission. Free includes supplier invitations and discovery. Business and Enterprise offer Request pricing. Enterprise Plus has Custom pricing. Planned trials last 14 and 30 days respectively for Business and Enterprise, with no card or conversion. Plus pilots have fixed dates. Premium tools stop at the exact WAT end unless a confirmed renewal is effective. Records, orders, agreements and disputes continue. Training and implementation are separate. Suppliers invoice and receive payment directly. Estimates are illustrative. Confirm corrections with finance.",
     "roadmap": "Only eligible Lagos sites can try the prepaid diesel simulation. Bulk LPG for refilling plants is a planned study. Industrial gas, energy intelligence and fleet reporting are planned. Aviation and Jet A-1 are research only. Abuja natural gas, CNG and power are separate research. AKK access is unverified at each site. No supply is available here in Kaduna or Kano. Petrol, gas orders and card controls are unavailable. Contact your card issuer directly for a block.",
 }
 DENIED = "I cannot access that record in this role and site. Switch to an authorised account or ask your administrator."
@@ -180,6 +181,8 @@ def ref(kind, id):
 
 
 def title(i):
+    if i.topic=="advanced" and i.month:
+        return "Explain close "+i.month
     parts = [TITLES[i.topic]]
     if i.litres:
         parts.append(f"{i.litres:,} L")
@@ -318,6 +321,36 @@ class Desk:
                 )
             return result
 
+        if topic == "advanced":
+            if a["kind"]!="buyer" or not self.billing:
+                return done(DENIED)
+            from fastapi import HTTPException
+
+            from app import commercial
+            try:
+                row = commercial.current(conn,a)
+                if not row:
+                    return done("A new premium check requires active access. See Plans & billing or continue with ordinary records.")
+                commercial.authorise(conn,a,"advanced_ai",p.clock(),row["version"])
+                if i.month:
+                    from app.enterprise import read
+
+                    sheet=read(conn,a,i.month,conn.info["evidence_key"])
+                    commercial.authorise(conn,a,"advanced_ai",p.clock(),row["version"])
+                    if sheet.term!=row["version"]:
+                        return done(DENIED)
+                    t=sheet.totals
+                    cite("site-close/"+i.month,sheet.revision,"Selected site · monthly close "+i.month)
+                    net="unavailable" if t.net is None else f"₦{t.net/100:,.2f}"
+                    return done(f"{i.month} · {sheet.phase}. Invoices less confirmed payments and applied credits leave ₦{t.outstanding/100:,.2f}. "
+                        f"₦{t.disputed/100:,.2f} under review. Recognised ₦{t.recognised/100:,.2f}. Net {net}. "
+                        "Open Monthly close at this site for source records. Only a second reviewer can sign.", "finance")
+                items=self.finance().items
+                cases=sum(item.open_case for item in items)
+                commercial.authorise(conn,a,"advanced_ai",p.clock(),row["version"])
+            except HTTPException:
+                return done("Check plan, role and site permissions with your administrator.")
+            return done(f"Site exception review · {cases} open cases across {len(items)} invoices. Verify disputed amounts before recording a correction. No saving is assumed.", "finance")
         if topic in GUIDE:
             return done(
                 GUIDE[topic],

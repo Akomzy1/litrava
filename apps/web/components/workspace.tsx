@@ -7,6 +7,9 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import lagoon from "../../../website/assets/lagos.webp";
 import type { components } from "../lib/api";
 import { Assistant } from "./assistant";
+import { CommercialActivity, Portfolio } from "./portfolio";
+import { MonthClose } from "./month-close";
+import { Subscription } from "./subscription";
 import { Finance } from "./finance";
 import { Jobs } from "./jobs";
 import { Operations } from "./operations";
@@ -500,8 +503,8 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
   const active = account.sites.find((s) => s.id === account.site_id);
   return (
     <>
-      <Reliability key={account.draft_scope} account={account} offline={offline}/>
-      {offline ? <button type="button" onClick={()=>recheck(n=>n+1)}>Check connection</button> : <Fragment key={account.draft_scope}>
+      <Reliability key={`draft/${account.draft_scope}`} account={account} offline={offline}/>
+      {offline ? <button type="button" onClick={()=>recheck(n=>n+1)}>Check connection</button> : <Fragment key={`workspace/${account.draft_scope}`}>
       <div className="headline">
         <div>
           <span className="kicker">
@@ -521,6 +524,7 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
         {account.kind === "buyer" &&
           " Invite a supplier you trust or discover new suppliers through LitravaEnergies where your terms allow."}
       </p>
+      {data.operations && account.kind==="operations" && account.role==="reviewer" && <CommercialActivity key={account.draft_scope} query={query} />}
       {data.operations && <Operations report={data.operations} act={act} busy={busy} />}
       {!data.operations && account.kind === "operations" && ["reviewer", "zone_reviewer"].includes(account.role) && (
         <section className="paper" aria-label="Coverage report unavailable">
@@ -581,6 +585,15 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
           <Procurement key={`quotes/${account.company}/${account.site_id}`} account={account} query={query} />
         )}
         {account.role !== "zone_reviewer" && <Jobs key={`jobs/${account.company}/${account.site_id}`} account={account} query={query} />}
+        {account.kind==="buyer" && active && ["admin","staff"].includes(account.role) &&
+          <>
+            <Subscription key={account.draft_scope} query={query} />
+            {(active.role === "approver" || account.role === "admin") &&
+              <MonthClose key={`close/${account.draft_scope}`} query={query} site={active.name} />}
+            {(active.role === "approver" || active.role === "recipient" || account.role === "admin") &&
+              <Portfolio key={`portfolio/${account.draft_scope}`} query={query}
+                site={active.name} admin={account.role==="admin"} viewer={active.role==="recipient"} />}
+          </>}
         {(["finance", "admin", "reviewer", "household"].includes(account.role) ||
           active?.role === "approver") && (
           <Finance key={`finance/${account.company}/${account.site_id}`} account={account} query={query} />

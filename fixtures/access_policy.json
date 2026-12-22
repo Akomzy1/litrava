@@ -1,0 +1,22 @@
+{
+  "release": "2.1",
+  "mode": "local_simulation",
+  "timezone": "Africa/Lagos",
+  "publicPriceLabels": {
+    "free": "₦0",
+    "business": "Request pricing",
+    "enterprise": "Request pricing",
+    "enterprise_plus": "Custom pricing"
+  },
+  "supplierFeesKobo": 0,
+  "endExclusive": true,
+  "fallbackPlan": "free",
+  "subscriptionReminderDaysBeforeEnd": [14, 7],
+  "trialDays": {"business": 14, "enterprise": 30},
+  "plusPilot": "explicit_fixed_end",
+  "requiresCardForTrial": false,
+  "autoConvertTrial": false,
+  "liveBilling": false,
+  "liveTrials": false,
+  "outboundMessages": false
+}

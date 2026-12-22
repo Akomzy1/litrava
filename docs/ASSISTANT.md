@@ -56,3 +56,11 @@ The public Ask Litrava prompt list links to fictional offer, invitation, verific
 All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
 
 Never count estimates or flags as realised benefits. Recheck current plan and scoped evidence before any future premium answer.
+
+## Enterprise access 2.1
+
+Answer questions about pricing, trials, renewals and expiry with the public plan labels and exact WAT rule. A pending payment never prolongs access. Keep ordinary scoped spending, record and dispute enquiries available. Run advanced analysis only with an active advanced AI grant, seat, site and finance authority. Recheck on history access. Direct the buyer to Plans & billing. Never initiate a subscription through conversation.
+
+### ENT1 · Local monthly close
+
+Use “Explain close 2026-11” for a read-only explanation at the selected site. A current Enterprise seat, site finance grant and advanced AI permission are required. A citation identifies the statement and revision. Review month opens the equivalent records. The assistant cannot import, sign, reopen or reverse a benefit. See the [rehearsal](ENT1.md).

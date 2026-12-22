@@ -615,14 +615,14 @@ function Reports({ d, account, post, query }: { d: Desk; account: S["Account"]; 
         )}
         <p role="status">{result}</p>
       </article>
-      <article className="invoice">
+      {account.kind==="buyer" && <article className="invoice">
         <h3>Buyer software · simulation</h3>
         <p>Suppliers and basic buyers participate free. No commission, fees or automatic renewal.
         Independent suppliers invoice for fuel. Optional buyer software and training stay separate.</p>
         {account.role === "admin" && d.plan_usage && <>
           <details>
             <summary>Enable a buyer seat or site</summary>
-            <Confirm button="Enable for this trial" submit={v => post("subscriptions/enable",{
+            <Confirm button="Enable for this term" submit={v => post("subscriptions/enable",{
               member: v("member"), site: account.site_id, month: d.month, confirmed:true
             }, d.plan_version)}>
               <label>Existing team member at this site
@@ -637,7 +637,7 @@ function Reports({ d, account, post, query }: { d: Desk; account: S["Account"]; 
               </label>
             </Confirm>
           </details>
-          <p>{d.plan_name} · {d.plan_usage} · simulated until month end</p>
+          <p>{d.plan_name} · {d.plan_usage} · see Plans &amp; billing for the current term</p>
           <button type="button" className="light" onClick={async () => {
             try {
               const r = await query<Record<string, number>>(`reports/buyer/${d.plan_version}/reports`);
@@ -645,60 +645,8 @@ function Reports({ d, account, post, query }: { d: Desk; account: S["Account"]; 
             } catch { tell("Refresh to check plan and site access."); }
           }}>Check site exceptions</button>
         </>}
-        {d.trial_ended && (
-          <p>Free participation · trial ended for this month. The original record is retained.</p>
-        )}
-        {account.role === "admin" && d.plan_usage &&
-          d.month === dateNow().slice(0, 7) && (
-            <details>
-              <summary>Return to free participation</summary>
-              <Confirm
-                button="End trial"
-                submit={() => post("subscriptions/downgrade", { month: d.month, confirmed: true }, d.plan_version)}
-              >
-                <label className="tick">
-                  <input type="checkbox" required />
-                  End this organisation’s simulated trial. Evidence, statements, corrections, disputes and
-                  authorised exports remain available.
-                </label>
-              </Confirm>
-            </details>
-          )}
-        {account.role === "admin" && !d.plan_version &&
-          d.month === dateNow().slice(0, 7) && (
-            <details>
-              <summary>Simulate a subscription</summary>
-              <Confirm
-                button="Record trial only"
-                submit={(v) =>
-                  post(
-                    "subscriptions",
-                    {
-                      plan: v("plan"),
-                      month: d.month,
-                      confirmed: true,
-                    },
-                    0,
-                  )
-                }
-              >
-                <label>
-                  Demo plan
-                  <select name="plan">
-                    <option>Business</option>
-                    <option>Enterprise</option>
-                  </select>
-                </label>
-                <p>Business covers 3 sites and 10 buyer users. Enterprise covers 15 and 50.
-                  Enterprise Plus requires contracted limits. Start with this site and your seat.</p>
-                <label className="tick">
-                  <input type="checkbox" required />
-                  Record one fictional month. No collection or automatic renewal.
-                </label>
-              </Confirm>
-            </details>
-          )}
-      </article>
+        <p>Open Plans &amp; billing to check current access, exact dates and renewal options.</p>
+      </article>}
     </>
   );
 }

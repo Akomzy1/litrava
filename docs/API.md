@@ -140,7 +140,7 @@ Delivery responses accept optional `final` (default true) and `rejected_l` (defa
 
 An allocation with `reverses` now **proposes** a correction. The response acknowledges the proposal only. The buyer reviews the current statement digest and sends `approve` or `decline` with the exact proposal target to `/reconciliation/events`. A negative posting can only follow approval. Cash stays unchanged on proposal or decline.
 
-Trial exits use the current WAT month, `confirmed=true` and version 1. Origin decisions require the referral version, outcome, corresponding reason, fictional proof and explicit confirmation. Both use the existing command key and audit path. Decisions preserve the original trial or introduction. No charges or outbound operations.
+For compatibility, the monthly form uses the current reporting month and the active term revision. A reporting month never grants access. Origin decisions require the referral version, outcome, corresponding reason, fictional proof and explicit confirmation. Both use the existing command key and audit path. Decisions preserve the original trial or introduction. No charges or outbound operations.
 
 `GET /reports/buyer/{version}/{feature}` rechecks membership, site, scoped finance access and current buyer plan before reading the site's current case totals. It is a local entitlement exercise. Retired fee fields always project zero or false. Browser writes include X-Workspace-Scope for stale-tab protection. Never log or persist the session-bound draft key from /me.
 
@@ -149,3 +149,36 @@ Trial exits use the current WAT month, `confirmed=true` and version 1. Origin de
 GET /operations returns a market-scoped desk with a default 30-day period. The API also accepts days=7 or days=90. GET /operations/audit verifies the zone histories before returning signed events. POST /operations/zones/{identifier} uses If-Match and Idempotency-Key. Supply an action, fictional evidence reference, reason and confirmation. Creation also requires a unique name and [west, south, east, north] inside the referenced area. Newly created areas have their own revision sequence. See [review roles](M8.md).
 
 POST /operations/tickets/{identifier} is restricted to full operations reviewers with MFA and assigned markets. Use the current history length as the revision with If-Match, an Idempotency-Key, a permitted step, a fictional DEMO- proof reference and confirmed=true. The steps are claim, escalate, close, reopen and a single retry for a simulated notification. Retry has no external effect. Queue counts reflect source records. Case history and the pilot scorecard are withheld from area-only reviewers. Export checks the command journal before returning role-scoped records.
+
+## Enterprise 2.1 · local software contract
+
+- GET /subscriptions resolves current buyer access, usage, exact dates, reminders and scoped retained results. Staff cannot view billing history. The buyer administrator is the simulated billing contact. Supplier and operations roles have no software desk.
+- POST /subscriptions/simulate uses the current organisation event version, a session-scoped command key and explicit confirmation. Admin commands simulate a dated trial, an agreed Plus pilot, a 30-day paid example, a pending transfer, confirmed settlement or cancellation. Transfer evidence alone creates no rights. No gateway callback is exposed. Request records an employee request locally.
+- Report and schedule commands require the current term version and authorised site. Release checks the stored site, actor and original grant revision again. GET /subscriptions/reports/{identifier} can return only an existing permitted snapshot. A historical download never runs fresh analysis.
+- GET /reports/buyer/{version}/{feature} checks access before and after computing results. The ordinary statement, essential supplier reconciliation, basic CSV and open disputes retain their own financial rules. Ask reconstructs advanced answers from live permissions on each read. No live integrations.
+
+### ENT1 · Local monthly close
+
+Use YYYY-MM for the month and the authenticated buyer site. GET `enterprise/{month}` reads the current version or a retained signed snapshot. POST `enterprise/{month}/preview` validates a private batch and returns a digest. POST `enterprise/{month}` requires If-Match, an idempotency key, confirmation and an active term version. Decision digests bind reviewers to the statement they saw. GET `enterprise/{month}/evidence` returns signed historical versions without creating a new analysis. See the [rehearsal](ENT1.md).
+
+### ENT1 · Portfolio endpoints
+
+All paths below are relative to the authenticated simulation API. The web proxy sends private, uncached responses. Existing decision headers and active term checks apply.
+
+| Path | Behaviour |
+| --- | --- |
+| GET `portfolio/summary/{month}` | Read signed subtotals in kobo for authorised sites. Net is nullable. |
+| POST `portfolio/workbook` | Validate base64 XLSX with month and term. Review returned data and digest before the normal close import. Only this request allows 180,000 bytes. |
+| GET or POST `portfolio/invitations` | Director reviews examples and last batch or confirms the selected one-based row numbers with the reviewed digest, term and batch version. |
+| POST `portfolio/invitations/preview` | Screen 1–200 directory codes. Both invitation writes are limited to 16 KiB including JSON. |
+| GET or POST `portfolio/grants/{month}` | Director reviews grants or confirms one member, document, hours, revision and term against the desk version. |
+| POST `portfolio/grants/{id}/revoke` | Confirm revocation with expected version zero. No renewal required. |
+| GET `portfolio/room` or `portfolio/room/{id}` | Read current personal grants or one allowlisted invoice projection. Every read checks the current site, viewer, signed revision and expiry. |
+
+Previews do not create business records. Commands use If-Match and Idempotency-Key. Other request bodies keep the 2,048-byte limit.
+
+### ENT1 · Allocations and commercial reports
+
+- GET `allocations/{month}` lists eligible open sites for the current authorised preparer. POST `allocations/{month}/preview` checks receipt quantities, aggregate source identities, budgets and integer cost shares. The digest binds the selected sites, current site seals, subscription version, source data and calculated shares.
+- POST `allocations/{month}` requires the same draft, digest, confirmation, Idempotency-Key and the preview version as If-Match. A single database transaction appends one sealed revision per site and reserves the common document keys once. Site approvals remain separate.
+- POST `operations/commercial` accepts optional business, enterprise and enterprise_plus rates in integer kobo. The full MFA reviewer receives aggregate simulated activity only. No request can change prices or recognise revenue.

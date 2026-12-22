@@ -45,7 +45,7 @@ The [service catalogue](../website/services.js) supplies the desktop dropdowns a
 | Gas | Find a Gas Supplier, Become a Gas Supplier, Manage My Gas Business | Compare Energy Costs (calculator) |
 | Fleet | Manage My Fleet, Connect Existing Fuel Cards, Monitor Fuel Use Live, LitravaEnergies Fuel Cards | Review Fleet Mileage, Investigate a Card Charge, Compare Petrol Stations |
 | Aviation | Find a Jet A-1 Supplier, Request Private Quotes, Track Flight Costs, Manage Multiple Airports | Reconcile a Jet A-1 Invoice, Compare Jet A-1 Offers |
-| Enterprise | Purchase Approvals, Multi-site Reporting, Auditor Access, ERP Integration | Enterprise Overview, Review an Invoice, Explore Private Accounts |
+| Enterprise | Audit & Financial Controls, Fuel Consumption Monitoring, Fraud Detection, AI & Business Intelligence, Integrations, Book a Demo | Enterprise Overview, Procurement Management, Invoice Reconciliation, Estimate Your Savings |
 | For suppliers | Become a Supplier, Invite My Buyers, Submit Private Quotes, Track Receivables | Supplier Guide, Preview a Buyer Invitation |
 
 When a local example is ready, add the tested dialog in `website/demo.js`, move its catalogue label from `upcoming` to a `[label, dialogId]` entry in `previews` and update both menu tests. Gas reuses the role labels from `GasRoles.paths`. Keep the public availability decision in `services.js`. A new preview never grants trading permission.

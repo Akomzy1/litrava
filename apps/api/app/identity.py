@@ -47,7 +47,12 @@ async def protect(request: Request):
         if request.headers.get("content-type", "").split(";")[0] != "application/json":
             raise HTTPException(415, "Send JSON.")
         length = request.headers.get("content-length", "")
-        if not length.isdigit() or int(length) > 2048:
+        # Larger payloads are allowed only for bounded private file staging.
+        suffix=request.url.path.removeprefix("/api/v1/")
+        limit = 180000 if suffix=="portfolio/workbook" else 16384 if suffix in {
+            "portfolio/invitations","portfolio/invitations/preview"
+        } else 2048
+        if not length.isdigit() or len(length)>8 or int(length) > limit:
             raise HTTPException(413, "Request too large.")
 
 

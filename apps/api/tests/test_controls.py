@@ -257,7 +257,7 @@ async def test_trial_expiry_and_opening(client, monkeypatch):
             report = await finance_desk(c)
             assert report["trial_ended"] and not report["subscriptions_kobo"]
             await write(c, "reconciliation/export", selection(before))
-        assert client.connection.scalar(text("SELECT count(*) FROM buyer_plan_events")) == 2
+        assert client.connection.scalar(text("SELECT count(*) FROM software_events")) == 2
         monkeypatch.setattr("app.procurement.clock", lambda: now.replace(month=2))
         after = await account(b)
         assert after["totals"]["opening"] == data["amount_kobo"] - 50000

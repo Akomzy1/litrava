@@ -93,6 +93,12 @@ Ran node tools/test_preview.mjs against the loopback preview and the standalone 
 
 The additional checks exercised both invitation directions, invoice dispute, payment and credit states, LPG quantity differences, missing weights and generator, fleet and missing-meter comparisons. The dialogs fit the viewport and returned keyboard focus. Reviewed local screenshots in .local/qa142 including energy-320.jpg, energy-1366.jpg, 390-0.jpg and reduced.jpg. Chrome emulation only. Physical devices, screen readers and other engines were not tested in this pass.
 
-## Enterprise v2.0 · 21 December 2026
+## Enterprise v2.1 · 21 December 2026
 
 Chrome local simulation passed the savings suite at seven sizes, the six service menus at nine sizes, the Gas suite at seven and the cinematic preview at eleven plus three offline checks. Include keyboard, reverse scroll, reduced motion, narrow layout, invalid money, negative results, reset, clear and local-only input checks. Review [phone](../../docs/website-review/v20-390-home.png), [desktop](../../docs/website-review/v20-1440-home.png), [phone estimate](../../docs/website-review/v20-390-estimate.png) and [desktop estimate](../../docs/website-review/v20-1440-estimate.png). These are browser viewports. Device acceptance is separate.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.
+
+Run `node tools/test_pricing.mjs` from the root for pricing, all ten comparison rows, focus, the savings calculator and private price exclusion.

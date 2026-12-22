@@ -1,4 +1,4 @@
-# LitravaEnergies | Product requirements v0.22
+# LitravaEnergies | Product requirements v0.23
 
 21 December 2026 · Project 2.0 · 48 sections and 306 requirements. Proposed Lagos State prepaid diesel pilot and parallel Abuja research. All transactions are fictional. Sections 46–48 govern activation. Historical regulatory notes require fresh review before use.
 
@@ -11,6 +11,157 @@ Software only. Independent suppliers handle physical supply. Buyers retain their
 ## 2. Revenue model and release priorities
 
 See the [participation policy](docs/COMMERCIAL_MODEL.md).
+
+### Enterprise software access · v0.23
+
+The confirmed service interval begins at the later of confirmation and the agreed start and ends at the exact exclusive expiry. A buyer returns to Free immediately unless a confirmed successor is effective. This rule governs paid subscriptions, no-card trials and fixed pilots. A scheduled cancellation leaves the current term intact. There is no grace period.
+
+### What happens at expiry
+At 3 pm WAT on 31 January, a company’s Enterprise subscription expires. At 2.59 pm, its authorised finance team can still start an invoice check. At 3 pm, the company can no longer run premium checks. The team can still retrieve existing invoices, review past results and resolve open disputes.
+A renewal confirmed at 3.20 pm restores the agreed access from its effective time. A pending transfer, an unpaid software invoice or an uploaded payment slip cannot extend the old subscription.
+
+| Access after expiry | Buyer experience |
+|---|---|
+| Continues | Find or invite suppliers, compare quotes, manage ordinary orders and communicate about existing transactions. |
+| Remains accessible | Authorised records, historical documents, previous reports, permitted exports, existing agreements and open disputes. |
+| Ends immediately | New premium analysis, bulk reconciliation, advanced AI, automated reports, paid integrations and new paid workflows. |
+| Always separate | Supplier accounts, supplier invoices, agreed fuel credit terms, payment due dates and dispute rights. |
+
+### Who pays
+Suppliers participate free at launch. Basic buyers pay nothing. Companies may pay for business software and separately agreed implementation services. Buyers can retain existing suppliers, discover new ones or record purchases made outside the platform.
+**Scope**   This amendment governs Enterprise pricing, access and communications. It supersedes conflicting recommendations. Keep the remaining PRD, sector roadmap, approval gates and milestone evidence intact.
+
+### The public pricing page
+
+**Page headline**   How much is inefficient energy management costing your business?
+Show how a buyer can compare delivered prices, check quantities and identify invoice errors. Place Estimate savings and Compare plans before the plan cards. Put Pricing in the main navigation, mobile menu and footer.
+
+| Plan | Public price | Intended customer | Action when available |
+|---|---|---|---|
+| Free | ₦0 | Households and businesses buying fuel | Get Started Free |
+| Business | Request pricing | Growing teams managing several sites | Request Access |
+| Enterprise | Request pricing | Organisations with finance and audit teams | Book a Demo |
+| Enterprise Plus | Custom pricing | Groups with bespoke controls and integrations | Contact Sales |
+
+### How to present the plans
+Use the approved Double L artwork, deep navy and lime. Highlight Enterprise as recommended for multi-site finance teams. Do not imply popularity, demonstrated savings or customer adoption. Keep plan limits and feature availability legible on phones.
+Only show working actions. If registration, enquiry handling, scheduling or trials are unavailable, label the action Coming Soon or offer a clearly identified preview. Do not collect details using an inactive form.
+
+### Homepage message
+**Cut fuel costs. Stay in control.**
+Compare delivered prices, verify deliveries and spot billing errors across your sites. Keep the suppliers you already trust or discover new suppliers through LitravaEnergies.
+
+### Supplier message
+**Free for suppliers. Zero commission.**   Bring your buyers, receive eligible requests and retain your agreed terms. Independent suppliers sell, arrange delivery and invoice. Buyers pay them directly.
+
+### What each plan includes
+
+**Publication rule**   Publish the four categories first. Keep paid amounts private pending validation. Future monthly and annual options require approved prices, terms and any annual discount.
+
+| Capability | Free | Business | Enterprise | Enterprise Plus |
+|---|---|---|---|---|
+| Find and invite suppliers, compare quotes | Included | Included | Included | Included |
+| Orders and transaction records | Basic | Included | Included | Included |
+| Sites and buyer users | Basic access | 3 sites, 10 users | 15 sites, 50 users | Agreed limits |
+| Approvals and budget controls | — | Basic | Advanced | Custom |
+| Invoice matching and savings tracking | — | Included | Included | Included |
+| Consumption analytics | — | Standard | Advanced | Custom |
+| Exception detection and AI analysis | — | Basic, limited AI | Advanced | Custom |
+| Internal audit and board reports | — | — | Included | Included |
+| ERP integration | — | — | Optional | Custom |
+| Dedicated account manager | — | — | — | Included |
+
+### The upgrade experience
+
+**Entry point**   Show an upgrade panel when a buyer deliberately opens an available premium feature outside their plan. Leave the rest of the free workflow usable.
+
+### Example panel for invoice reconciliation
+**Check invoices before you pay.**   Match purchase orders to accepted deliveries and supplier invoices. Review differences and follow corrections through to resolution.
+Included with Business, Enterprise and Enterprise Plus. Show Compare Plans, Preview with Sample Data and Continue Free. Offer a trial only to an eligible administrator once the feature is operational.
+
+| Situation | What the user sees |
+|---|---|
+| Signed-out visitor | Public comparison and clearly labelled examples. No private records. |
+| Authorised buyer administrator | Eligible trial, request pricing, upgrade or renew as appropriate. Show term, scope and end time before confirmation. |
+| Employee without billing authority | Request Upgrade from Administrator. No purchase, plan change or trial activation. |
+| Supplier using seller tools | No paywall or upsell on supplier activity. Standard qualification and safety checks still apply. |
+| Feature in development | Coming Soon. A purchase must never imply that an unfinished capability becomes available. |
+| Member without record permission | Explain the permission restriction. A higher plan cannot grant access to another team’s records. |
+
+### Design and access
+Keep locked features discoverable. Label sample data clearly and isolate it from customer reports. Avoid repeated pop-ups. Provide keyboard navigation, visible focus, a dismiss action and a return to the original task.
+A subscription cannot override contract restrictions, site permissions, approval thresholds or safety checks. When access expires, preserve the original controls on unfinished work and route blocked items for authorised handling.
+
+### Trials and renewal
+
+**Trial policy**   The planned trials require no card and no automatic conversion. Open trials only when the relevant service and its supporting workflows are operational.
+
+| Plan | Proposed term | At the end |
+|---|---|---|
+| Free | No expiry | Continue ordinary access. |
+| Business | 14-day trial | Move immediately to Free unless an approved paid term is effective. |
+| Enterprise | 30-day trial | Present a value report, then apply the same expiry rule. |
+| Enterprise Plus | Agreed pilot with a fixed end time | Enforce that time. Any extension requires a separately confirmed term. |
+
+### Communications
+At activation, show the exact day, date and time in WAT. For subscriptions, remind administrators 14 and 7 days before expiry when those dates fall inside the term. Skip past reminders and avoid repeating the welcome notice. Show trial end time at signup and send a pre-expiry reminder when applicable.
+At expiry, update access immediately. If the plan has ended, send a confirmation with the Free features, records access and renewal path. Failure to send a notice has no effect on permissions.
+
+### Renewals and cancellations
+A confirmed successor starting exactly at expiry provides uninterrupted access under its own terms. A scheduled cancellation preserves access only through the paid term. A declined payment or renewal under review grants no additional time.
+When renewal is confirmed late, restore benefits only once the new term is valid and confirmed. Preserve prior records. Never run missed automated jobs without a fresh authorisation check.
+
+### Trial value report
+Show activity, verified corrections, unresolved differences, estimated opportunities and attributable costs separately. Only finance-approved amounts count as realised savings. Retain the authorised historical report after expiry. A new premium analysis requires renewed access.
+
+### Billing and customer records
+
+**Billing ownership**   Only designated buyer administrators can accept terms or change subscriptions. Apply explicit finance permissions to invoice and receipt access. Employees can request a change without committing funds.
+
+### Billing and subscription page
+Show current plan, current access state, seat and site usage, exact expiry in WAT, renewal status, available actions and billing contact. Provide billing history, downloadable software invoices, receipts, purchase order references and a record of plan changes.
+
+| Proposed channel | Required behaviour |
+|---|---|
+| Corporate or debit card | Use an approved provider after launch clearance. No full card data or PIN. |
+| Bank transfer | Reconcile the payment reference to the correct company and invoice. An uploaded receipt alone does not activate access. |
+| Purchase order and invoice | Record the authorisation and agreed service dates. An approved contract can grant a defined term. A draft PO alone cannot. |
+| Negotiated enterprise contract | Record approved limits, price, billing schedule, effective dates and authorised parties. Keep renewal explicit. |
+
+### Preserve financial controls
+A subscription change cannot cancel a supplier contract, write off a balance or authorise a transaction. Preserve open orders, receipts, invoices, credits, approved reports and dispute evidence under existing data-retention rules.
+An expired organisation can retrieve permitted records and resolve an existing case. It cannot create a fresh advanced report by calling an export endpoint. Never drop approval checks to accommodate a downgrade.
+
+### Platform boundary
+Keep fuel purchases and software billing separate. LitravaEnergies connects independent parties. It holds no fuel, operates no delivery fleet, takes no custody of fuel payments and extends no credit. All current billing work is a local simulation.
+
+### Acceptance requirements for pricing and access
+
+LEPA01   Four public plan categories and private paid prices.
+
+LEPA02   Enterprise menu and responsive comparison with readiness labels.
+
+LEPA03   Free supplier participation and dual sourcing message.
+
+LEPA04   Contextual locked preview and role appropriate action.
+
+LEPA05   Exact end of access for paid plans trials and pilots.
+
+LEPA06   Renewal handover and recovery after late confirmation.
+
+LEPA07   No auto-conversion or card requirement for proposed trials.
+
+LEPA08   Pre-expiry reminders and accurate expiry notices.
+
+LEPA09   Historical retrieval active orders and disputes survive expiry.
+
+LEPA10   Enforce cutoff across APIs jobs sessions and offline recovery.
+
+LEPA11   Authorised buyer administration and software invoice history.
+
+LEPA12   Trial results distinguish alerts from verified benefits.
+
+See [access acceptance tests](docs/ACCEPTANCE.md), [public wording](docs/WEBSITE_AND_PROFILE.md) and [server policy](docs/ARCHITECTURE_AND_CONTROLS.md). These controls supplement the original Enterprise milestones. They do not authorise a product, billing provider or external message.
 
 LEBM01   Zero supplier charges and no accrual in all paths.
 

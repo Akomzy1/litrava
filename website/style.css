@@ -553,3 +553,64 @@ nav{gap:clamp(13px,1.4vw,29px)}
     background:linear-gradient(transparent,#04122aa6 52%,transparent);
   }
 }
+/* Public plan comparison. The four chapter buttons retain their own navigation. */
+.price-foot{min-width:56px;min-height:44px;font-size:14px;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:6px}
+@media(min-width:1051px) and (max-width:1430px){
+ header nav{gap:clamp(7px,.82vw,12px)}
+ header nav button{font-size:14px}
+ header .ask,header .start{font-size:14px;padding:0 10px}
+ header .utilities{gap:6px}
+ header .wordmark img{width:clamp(150px,14vw,205px)}
+}
+@media(min-width:1051px) and (max-width:1210px){
+ header .ask{font-size:0;gap:0;width:44px;justify-content:center}
+ .service-trigger{gap:1px}
+ header nav button{font-size:13px}
+}
+@media(max-width:980px){footer .chapters{width:calc(100% - 200px)}footer .chapters img{display:none}}
+@media(max-width:805px){footer .stepper{gap:4px}footer .stepper button{width:44px;height:44px}footer .chapters{width:calc(100% - 165px)}}
+@media(max-width:659px){footer .chapters{width:calc(100% - 60px);gap:1.8vw}.price-foot{font-size:13px}}
+@media(max-width:395px){footer .chapters button{font-size:12px}.price-foot{font-size:12px;min-width:46px}footer .chapters{width:calc(100% - 50px)}}
+#panel[data-view="pricing"]{width:min(1280px,97vw);max-height:96dvh;scroll-padding-top:78px}
+#panel[data-view="pricing"] .dialog-inner{padding-top:0}
+#panel[data-view="pricing"] .dialog-top{position:sticky;top:0;background:var(--paper);z-index:2;padding:12px 0;border-bottom:1px solid #14264222}
+#panel[data-view="pricing"] h2{font-size:clamp(32px,4.4vw,64px);max-width:25ch;text-wrap:balance;margin:0 0 18px}
+.pricing{font:16px/1.48 DM,Arial,sans-serif;overflow-wrap:anywhere}
+.pricing .intro{font-size:clamp(16px,1.6vw,21px);max-width:66ch}
+.price-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pricing .primary{margin:0;line-height:1.22}
+#compare-plans{font-weight:bold;min-height:44px;padding:0 14px}
+.pricing .availability{font-size:14px;margin:16px 0}
+.plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{padding:clamp(15px,1.5vw,26px);border:1px solid #13263b30;background:#fff;border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.plan>small,.plan>span{font:600 12px/1.5 DM,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.pricing h3{font:500 clamp(25px,2.5vw,38px)/1.12 DM,sans-serif;letter-spacing:-.045em;margin:42px 0 18px}
+.pricing .plan h3{margin:4px 0 0;font-size:clamp(21px,2vw,29px)}
+.plan p,.supplier-band p{color:inherit;font-size:15px;margin:0}
+.plan strong{font-size:18px}
+.plan-state{margin-top:auto;padding-top:13px;border-top:1px solid #8b9eb661;width:100%;font-weight:600}
+.plan-state small{display:block;font-weight:400}
+.plan.recommended,.supplier-band{background:var(--night);color:white}
+.recommended strong,.recommended>small{color:var(--lime)}
+.pricing table{width:100%;border-collapse:collapse;font-size:15px;text-align:left;table-layout:fixed}
+.pricing caption{text-align:left;padding-bottom:15px}
+.pricing :is(td,th){padding:16px 10px;border-bottom:1px solid #10203822}
+.pricing th:first-child{width:30%}
+.pricing thead{background:var(--night);color:white}
+.pricing thead th:nth-child(4){color:var(--lime)}
+.pricing tbody td:nth-child(4){background:#bff55f30}
+.supplier-band{padding:clamp(20px,4vw,46px);margin-top:44px;border-radius:18px}
+.pricing .supplier-band h3{margin:0 0 14px}
+.supplier-band p{max-width:65ch;margin-bottom:18px}
+.pricing summary{cursor:pointer;padding-block:15px;font-weight:600}
+.pricing details{border-bottom:1px solid #13263b28}
+@media(max-width:970px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .pricing :is(table,tbody,tr){display:block}
+ .pricing thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .pricing th:first-child{display:block;width:100%;background:var(--night);color:white}
+ .pricing td{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+ .pricing td::before{content:attr(data-name);font-weight:600}
+ .pricing tr{margin-bottom:16px}
+}
+@media(max-width:535px){.plan-grid{grid-template-columns:1fr}.price-actions{gap:4px}.pricing .primary{font-size:14px;padding:12px 16px}.plan{padding:22px}}

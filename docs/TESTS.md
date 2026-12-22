@@ -124,3 +124,15 @@ The [M7 evidence guide](M7.md#completing-device-acceptance) covers the separate 
 - In apps/api with the virtual environment active, run `python -m ruff check .` and `python -m pytest -q` against the isolated local test database. Stop any rollback browser server first.
 - With matching PostgreSQL tools and pgcrypto, run `python -m app.recovery` after tests. Use only the marked local test database with the configured local admin. The drill creates two unique databases, encrypts a dump in memory, restores, reconciles, replays and tests permission rollback before dropping only those temporary databases. Do not interrupt cleanup. No permanent backup is produced.
 - Build and start the web workspace. Use separate fresh rollback sessions for `node tools/test_operations.mjs` and `node tools/test_procurement.mjs --m7-network --delivery --split`. Restore the ordinary simulation API before `npm run test:e2e`. See [the reviewer walkthrough](M8.md).
+
+## Enterprise v2.1
+
+Run `python -m pytest -q tests/test_exact_expiry.py tests/test_buyer_policy.py tests/test_assistant.py tests/test_controls.py` in apps/api. Test 14:59:59.999999, 15:00:00 and 15:00:00.000001 WAT at the 31 January 2027 boundary. Include a delayed confirmation, overlapping grants, duplicate commands, an old expiry event, interrupted work, a stale job, history after expiry and role isolation.
+
+Run `node tools/test_pricing.mjs`, `node tools/test_service_menus.mjs` and `node tools/test_savings.mjs` with the rebuilt marketing snapshot. For the workspace, run `node tools/test_subscriptions.mjs` and `node tools/test_finance.mjs --controls` in separate rollback sessions. The first verifies the sample preview, focus return, administrator trial, retained review download and seller experience. A billing simulation records local data only. The isolated demonstration is separate from live access or provider acceptance.
+
+### ENT1 · Local monthly close
+
+Run `python -m pytest -q tests/test_enterprise.py tests/test_portfolio.py` from apps/api with the isolated database. On a fresh rollback session use `node tools/test_enterprise.mjs` from the root. It uses separate sessions for the director, approver and recipient. Verify workbook import, site subtotals, batch confirmation, read-only document access, revocation and viewport bounds. Keep physical Android and iPhone checks deferred until pre-launch. See the [rehearsal](ENT1.md).
+
+Run `python -m pytest -q tests/test_acceptance.py` for the 90-day two-site controls, negative batches, denied tenants, exact expiry, retained evidence, offboarding and term performance. Use the isolated rollback API for `node tools/test_enterprise.mjs`. It also exercises the two-destination preview, confirmation, cost review and full-MFA report. See [control totals](ENT1.md).

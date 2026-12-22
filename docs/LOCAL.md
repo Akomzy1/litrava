@@ -131,3 +131,11 @@ For the outage drill, stop only this project's database with the stop command ab
 Run the existing migration and seed commands through `0013_diesel_review` before rebuilding. The demo includes 17 identities. Open the [control walkthrough](DIESEL_CONTROLS.md) for the independent hotel requester, sealed Yaba quotes, receipt counts and statement downloads.
 
 The M7 baseline used 0014_buyer_plans. For the [M8 local rehearsal](M8.md), upgrade through 0017_rehearsal and rerun the seed before starting the API. Fresh database setup enables pgcrypto. For a pre-M8 installation, use the local database administrator to run `CREATE EXTENSION IF NOT EXISTS pgcrypto;` separately in litrava_demo and litrava_test before upgrading. Keep the existing session secret private and stable. Replacing it would break evidence decryption and signature checks. Use loopback only. Keep [M7 checks](M7.md) open for the physical devices. Rebuild the web application to update the service worker.
+
+## Enterprise v2.1
+
+After 0017, upgrade the local database to 0018_service_terms. Use the existing migration command with head. Restart the API, web application and website snapshot. Try [Pricing](http://127.0.0.1:4500/#pricing) and the [buyer walkthrough](M7.md). Only simulation is supported.
+
+### ENT1 · Local monthly close
+
+Upgrade through 0019_finance_close and 0020_enterprise_access using the local migration command, rebuild the workspace and restart the API. Use a fresh rollback session to avoid replacing fictional team grants. See the [rehearsal](ENT1.md).

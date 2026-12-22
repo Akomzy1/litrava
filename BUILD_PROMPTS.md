@@ -133,6 +133,10 @@ Read docs/ENTERPRISE.md and include EN05 integrity and restore in this simulated
 Implement M8 only under the BUILD_PROMPTS.md working agreement. Implement ZN04 with audited zone activation, suspension and aggregate unmet demand. Complete operations queues, scoped staff views, audit exports and the simulated pilot scorecard. Add repeatable local quality checks and CI configuration for locked installs, migrations, types, schema drift, tests and builds. Do not enable hosted deployment or connect remote accounts. Rehearse backup and restore into an isolated database and verify record counts. Test the complete RG matrix across channels and issue a dated gap report with evidence.
 ```
 
+## ENT1 local simulation · selected 22 December 2026
+
+Continue the buyer-private monthly close under the existing simulation and Enterprise policy. Reuse membership, plan version, site grants and command audit. Exercise independent approval, duplicate imports, disputes, evidence retention, expiry and signed reversals. Keep the physical M7 matrix mandatory at pre-launch. Do not infer M9 acceptance, reviewed pilot controls, provider activation or live authority.
+
 ## M9 · Founder acceptance
 
 ```text
@@ -216,8 +220,12 @@ After E1, rehearse EN08–09 using local synthetic files. Stage a read-only stat
 
 ## M7 · v2.0 acceptance supplement
 
-All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public paid amount, paid ranking or guaranteed savings.
 
 Lead with “Cut fuel costs. Stay in control.” Use Estimate savings and Explore Enterprise alongside diesel quote access. Retain the six menus, cinematic chapters and Coming Soon labels. Follow docs/WEBSITE_AND_PROFILE.md and docs/SAVINGS.md. Keep the estimator local and ephemeral. Run node tools/verify_savings.cjs and node tools/test_savings.mjs.
 
 Read docs/M7.md and docs/ARCHITECTURE_AND_CONTROLS.md. Exercise LEPW01–03, LEBM01–05 and LEWEB01–03. Require evidence at every gate. For ENT1–3 follow BUILD_PLAN and docs/ACCEPTANCE.md only after explicit selection.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.

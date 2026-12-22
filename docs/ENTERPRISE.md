@@ -23,7 +23,7 @@ Rehearse 200 fictional rows, excluding eight duplicates, five invalid contacts, 
 
 No automatic switch after silence. Version prices, indices, dates, quantities, deposits, credits, rebates, penalties, renewal and dispute procedure. Both sides accept the same revision. An exclusive site with Net 30 can keep historical records. Block substitution with prepaid terms until an authorised amendment applies. New site rights need consent.
 
-All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
+All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public paid amount, paid ranking or guaranteed savings.
 
 ## Roles and controls
 
@@ -69,7 +69,7 @@ E1 covers portfolio, identity, audit room, bulk invitations and close. E2 tests 
 
 [Gas marketplace](GAS_MARKETPLACE.md) applies the same private defaults and signed authority boundaries. A plant operator's combined target is a plan. A branch transfer changes two site balances once, while pending deliveries stay out of measured stock. Supplier records show only their own offers. The local example has no accounts or live financial authority.
 
-## Enterprise 2.0 · separate acceptance gates
+## Enterprise 2.1 · separate acceptance gates
 
 All supplier participation and basic buying are free at launch. Never post, accrue or simulate a supplier liability, even for a new introduction, dispute closure, repeat order or historic approval. Preserve freight, tax, private terms and direct supplier settlement. Only buyer organisations can choose Business, Enterprise or contracted Enterprise Plus software. Keep onboarding, training and integrations separate. No live billing, public price, paid ranking or guaranteed savings.
 
@@ -82,3 +82,13 @@ M7 adds the buyer entitlement boundary and W01–W10 alongside the SITE estimato
 | ENT3 · integrations | ENT2, contract, security and provider decisions | Isolate each ERP, sensor, telematics, SSO and group grant. Test sibling denials, expired credentials, duplicate imports, audit and recovery before considering connection. |
 
 Use [the integration tests](ACCEPTANCE.md). No release follows automatically.
+
+### Pricing and access · v2.1
+
+PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterprise with Request pricing, and Enterprise Plus with Custom pricing. Keep interview figures internal. Confirmed premium terms end immediately at the exclusive UTC end. Recheck protected reads, writes, AI, jobs and reconnects. Preserve fuel agreements, ordinary orders, history, disputes and free supplier access. No live trials, payments or messages.
+
+### ENT1 · Local monthly close
+
+The internal monthly close requires site finance authority and an enabled Enterprise or Enterprise Plus seat. Approved evidence remains available to authorised users after expiry. An import never creates an order, supplier account, fee, payment or shared record. See the [rehearsal](ENT1.md).
+
+Site summary aggregates the signed revisions of explicitly permitted, subscription-enabled cost centres. Directors can preview weighted cost allocations and reconcile a single PO across two to five authorised open sites. Each still needs an independent close. Directors can screen up to 200 fictional supplier codes and stage individually confirmed messages. Audit access is a revocable, time-limited read of one signed invoice for a named site recipient. A room grant does not expose the full close or extend a subscription.

@@ -1,7 +1,7 @@
 import {chromium, expect} from "@playwright/test";
 import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
-const folder="docs/website-review";
+const folder=".local/pricing-review";
 await mkdir(folder,{recursive:true});
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||"chrome"});
 const base="http://127.0.0.1:4500/";
@@ -15,7 +15,7 @@ try{
   await p.goto(base);
   await p.evaluate(()=>document.fonts.ready);
   const hero=p.locator(".caption.active");
-  const shoot=async tag=>{if([390,1440].includes(width)||(width===820 && tag==='home'))await p.screenshot({path:folder+"/v20-"+width+"-"+tag+".png"})};
+  const shoot=async tag=>{if([390,1440].includes(width)||(width===820 && tag==='home'))await p.screenshot({path:folder+"/v21-"+width+"-"+tag+".png"})};
   await expect(hero.locator("p")).toHaveText("Compare delivered prices, verify deliveries and spot billing errors across your sites. Keep the suppliers you already trust or discover new suppliers through LitravaEnergies.");
   const bounds=await hero.evaluate(el=>{
     const box=s=>document.querySelector(s).getBoundingClientRect();
@@ -25,7 +25,7 @@ try{
   });
   assert.ok(bounds,"Hero clears navigation and chapter controls at "+width+"x"+height);
   await shoot("home");
-  const trigger=hero.getByText("Estimate savings");
+  const trigger=hero.getByText("Estimate Savings");
   await trigger.focus();await p.keyboard.press("Enter");
   const at=id=>p.locator("#"+id);
   await expect(at("net")).toHaveText("₦70,000");

@@ -21,3 +21,7 @@ M6 was reported complete by the founder. See STATUS.md for the local M7 evidence
 
 ## Future operating milestones
 ENT1 first demonstrates one finance team closing one month with its existing suppliers. ENT2 adds usage controls. ENT3 expands integration. Keep each phase traceable in the tracker and acceptance cases. A local demonstration is never a customer pilot. Never mark a later feature complete based on a mockup.
+
+## Enterprise v2.1
+
+Use [the term migration notes](DATA_MODEL.md) and [acceptance cases](ACCEPTANCE.md). Inventory buyer_plans by status and inspect existing start, expiry and confirmation evidence before upgrading. Keep monthly snapshots. Run Alembic through 0018_service_terms and recheck application permissions, expired and unknown states, authorised history and the zero supplier balance rule. The reference checker tests the documentation examples only.
