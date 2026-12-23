@@ -92,3 +92,7 @@ PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterp
 The internal monthly close requires site finance authority and an enabled Enterprise or Enterprise Plus seat. Approved evidence remains available to authorised users after expiry. An import never creates an order, supplier account, fee, payment or shared record. See the [rehearsal](ENT1.md).
 
 Site summary aggregates the signed revisions of explicitly permitted, subscription-enabled cost centres. Directors can preview weighted cost allocations and reconcile a single PO across two to five authorised open sites. Each still needs an independent close. Directors can screen up to 200 fictional supplier codes and stage individually confirmed messages. Audit access is a revocable, time-limited read of one signed invoice for a named site recipient. A room grant does not expose the full close or extend a subscription.
+
+### ENT2 · Local operating controls
+
+The [operating rehearsal](ENT2.md) separates physical stock, generator consumption and existing card evidence from the signed financial close. Board reports use authorised site rows only. Review decisions are independent and append-only. Formal acceptance, live operations and integrations remain separate.

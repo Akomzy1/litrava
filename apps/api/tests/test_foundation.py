@@ -129,6 +129,8 @@ async def test_simulation_only(isolated):
         "/api/v1/subscriptions":{"get","post"},
         "/api/v1/enterprise/{month}":{"get","post"},
         "/api/v1/operations/commercial":{"post"},
+        "/api/v1/usage/{month}": {"get","post"},
+        "/api/v1/usage/{month}/board": {"get"},
         "/api/v1/allocations/{month}":{"get","post"},
         "/api/v1/allocations/{month}/preview":{"post"},
         "/api/v1/portfolio/summary/{month}":{"get"},

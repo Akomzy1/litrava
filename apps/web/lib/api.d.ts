@@ -1604,6 +1604,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/usage/{month}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Operating Desk */
+        get: operations["operating_desk_api_v1_usage__month__get"];
+        put?: never;
+        /** Operating Record */
+        post: operations["operating_record_api_v1_usage__month__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/usage/{month}/board": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Operating Board */
+        get: operations["operating_board_api_v1_usage__month__board_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3130,6 +3165,30 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** Movement */
+        Movement: {
+            /** Acceptance */
+            acceptance: string;
+            /** Amount */
+            amount: number;
+            /** Destination */
+            destination: string;
+            /** Dispatch */
+            dispatch: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "transfer";
+            /** Owner */
+            owner: string;
+            /** Receiving */
+            receiving: string;
+            /** Reference */
+            reference: string;
+            /** Tank */
+            tank: string;
+        };
         /** Offer */
         Offer: {
             /** Additional Kobo */
@@ -3194,6 +3253,99 @@ export interface components {
             exception: string;
             /** Independent */
             independent: boolean;
+        };
+        /** OperatingBoard */
+        OperatingBoard: {
+            /** Expires */
+            expires: string;
+            /** Months */
+            months: string[];
+            /** Records */
+            records: components["schemas"]["OperatingSite"][];
+            /** Totals */
+            totals: {
+                [key: string]: number | null;
+            }[];
+        };
+        /** OperatingCommand */
+        OperatingCommand: {
+            /**
+             * Confirmed
+             * @constant
+             */
+            confirmed: true;
+            /** Entry */
+            entry: components["schemas"]["Plant"] | components["schemas"]["Swipe"] | components["schemas"]["Movement"] | components["schemas"]["UsageReview"];
+            /** Term */
+            term: number;
+        };
+        /** OperatingDesk */
+        OperatingDesk: {
+            /** Destinations */
+            destinations: {
+                [key: string]: string;
+            };
+            /** Expires */
+            expires: string;
+            /** Items */
+            items: components["schemas"]["OperatingItem"][];
+            /** Month */
+            month: string;
+            /** Revision */
+            revision: number;
+            /** Term */
+            term: number;
+        };
+        /** OperatingItem */
+        OperatingItem: {
+            /** At */
+            at: string;
+            /** Decisions */
+            decisions: string[];
+            /** Kind */
+            kind: string;
+            /** Owner */
+            owner: string;
+            /** Reference */
+            reference: string;
+            result: components["schemas"]["UsageResult"];
+            /** Revision */
+            revision: number;
+            /** Source */
+            source: {
+                [key: string]: string;
+            };
+            /** State */
+            state: string;
+            /** Steps */
+            steps: string[];
+        };
+        /** OperatingSite */
+        OperatingSite: {
+            /** Card Kobo */
+            card_kobo: number | null;
+            /** Centre */
+            centre: string;
+            /** Close Version */
+            close_version: number | null;
+            /** Invoiced */
+            invoiced: number | null;
+            /** Issued */
+            issued: number | null;
+            /** Month */
+            month: string;
+            /** Name */
+            name: string;
+            /** Open Cases */
+            open_cases: number;
+            /** Quality */
+            quality: string[];
+            /** Sources */
+            sources: string[];
+            /** Variance */
+            variance: number | null;
+            /** Version */
+            version: number;
         };
         /** Option */
         Option: {
@@ -3431,6 +3583,58 @@ export interface components {
              * @default 0
              */
             trials: number;
+        };
+        /** Plant */
+        Plant: {
+            /** Allocation Verified */
+            allocation_verified: boolean;
+            /** Closing */
+            closing: number | null;
+            /** Dip Verified */
+            dip_verified: boolean;
+            /** Fuel */
+            fuel: number | null;
+            /** Generator */
+            generator: string;
+            /** Hours */
+            hours: number | null;
+            /** Issues */
+            issues: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "plant";
+            /** Lead */
+            lead: number;
+            /** Limit */
+            limit: number | null;
+            /** Meter */
+            meter: number | null;
+            /** Meter Reset */
+            meter_reset: boolean;
+            /** Opening */
+            opening: number | null;
+            /** Output */
+            output: number | null;
+            /** Output Verified */
+            output_verified: boolean;
+            /** Owner */
+            owner: string;
+            /** Rate */
+            rate: number | null;
+            /** Received */
+            received: number | null;
+            /** Reference */
+            reference: string;
+            /** Reserve */
+            reserve: number;
+            /** Service */
+            service: number | null;
+            /** Tank */
+            tank: string;
+            /** Tolerance */
+            tolerance: number;
         };
         /** Preference */
         Preference: {
@@ -4209,6 +4413,53 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** Swipe */
+        Swipe: {
+            /** Capacity */
+            capacity: number;
+            /** Ceiling */
+            ceiling: number;
+            /** Driver */
+            driver: string;
+            /** End */
+            end: number | null;
+            /**
+             * Exception
+             * @enum {string}
+             */
+            exception: "none" | "cash" | "override" | "reset";
+            /** Full Interval */
+            full_interval: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "card";
+            /** Owner */
+            owner: string;
+            /** Proof */
+            proof: string | null;
+            /** Quantity */
+            quantity: number;
+            /** Receipt */
+            receipt: string | null;
+            /** Reference */
+            reference: string;
+            /** Shift */
+            shift: string;
+            /** Spend */
+            spend: number;
+            /** Start */
+            start: number | null;
+            /** Station */
+            station: string;
+            /** Token */
+            token: string;
+            /** Vehicle */
+            vehicle: string;
+            /** When */
+            when: string;
+        };
         /** Terms */
         Terms: {
             /**
@@ -4373,6 +4624,41 @@ export interface components {
             /** Question */
             question: string;
             result: components["schemas"]["Answer-Output"];
+        };
+        /** UsageResult */
+        UsageResult: {
+            /** Flags */
+            flags: string[];
+            /** Metrics */
+            metrics: {
+                [key: string]: number | null;
+            };
+            /** Notes */
+            notes: string[];
+        };
+        /** UsageReview */
+        UsageReview: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "review";
+            /** Owner */
+            owner: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "measurement" | "timing" | "missing record" | "maintenance" | "confirmed adjustment" | "other evidence";
+            /** Reference */
+            reference: string;
+            /**
+             * Step
+             * @enum {string}
+             */
+            step: "escalate" | "resolve" | "appeal";
+            /** Target */
+            target: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -7588,6 +7874,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Check"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    operating_desk_api_v1_usage__month__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatingDesk"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    operating_record_api_v1_usage__month__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OperatingCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receipt"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    operating_board_api_v1_usage__month__board_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                month: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OperatingBoard"];
                 };
             };
             /** @description Validation Error */

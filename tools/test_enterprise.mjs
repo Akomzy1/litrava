@@ -62,6 +62,71 @@ try {
  });
  console.log("Rehearsal controls ready",setup);
  const r=await open(17,360);
+
+ // Reuse the authorised enterprise seats. No real fuel or payment data.
+ const controls=p=>p.locator(".usage");
+ async function usageDesk(p) {
+   await p.bringToFront();
+   const section=controls(p);
+   if(!await section.getByLabel("Operating month").isVisible())await section.locator("summary").first().click();
+   await button(section,"Review operations").click();
+   await check(section.locator(".term")).toBeVisible();
+   return section;
+ }
+ async function metricLayout(section) {
+   const metrics=section.locator("article dl").first();
+   await check(metrics).toBeVisible();
+   assert.ok(await metrics.evaluate(dl=>[...dl.querySelectorAll("dt")].every(label=>
+     label.getBoundingClientRect().bottom < label.nextElementSibling.getBoundingClientRect().top
+   )), "Each metric value clears its label");
+ }
+ const observations=await usageDesk(b);
+ await button(observations,"Tank & generator").click();
+ await button(observations,"Load fictional example").click();
+ await check(button(observations,"Record evidence")).toBeDisabled();
+ await observations.getByLabel("I reviewed this fictional entry").check();
+ await button(observations,"Record evidence").click();
+ await check(observations.getByRole("status")).toContainText("Recorded");
+ await check(observations.locator("dt").filter({hasText:"Stock variance"}).locator("..").locator("dd")).toHaveText("20");
+ await check(observations).toContainText("Maintenance due");
+ await check(button(observations,"resolve · DIP-01")).toHaveCount(0);
+ await bounds(b);
+ await metricLayout(observations);
+ await check(observations.locator(".term")).toContainText("1 record ·");
+ await observations.locator(".term").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+ await b.screenshot({path:".local/qa/ent2-desktop.png"});
+ await button(observations,"Existing card").click();
+ await button(observations,"Load fictional example").click();
+ await observations.getByLabel("Independent evidence code").fill("");
+ await observations.getByLabel("I reviewed this fictional entry").check();
+ await button(observations,"Record evidence").click();
+ await check(observations).toContainText("Check the receipt");
+ await check(observations.locator("dt").filter({hasText:"Fuel cost / km"}).locator("..").locator("dd")).toHaveText("Unknown");
+ const reviews=await usageDesk(r);
+ await check(reviews.locator(".term")).toContainText("2 open reviews");
+ await check(reviews.getByRole("button",{name:"resolve · DIP-01"})).toBeVisible();
+ await reviews.locator(".term").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+ await bounds(r);
+ await metricLayout(reviews);
+ await r.screenshot({path:".local/qa/ent2-mobile.png"});
+ await button(reviews,"resolve · DIP-01").click();
+ await reviews.getByLabel("Evidence reference").fill("CHECK-01");
+ await reviews.getByLabel("Review owner code").fill("FIN-01");
+ await reviews.getByLabel("I reviewed this fictional entry").check();
+ await button(reviews,"Record decision").click();
+ await check(reviews.locator(".term")).toContainText("1 open review");
+ await check(button(reviews,"appeal · DIP-01")).toBeVisible();
+ await button(reviews,"Open board pack").click();
+ await check(reviews).toContainText("Selected month");
+ await check(reviews).not.toContainText("Laundry tank");
+ await bounds(r);
+ await b.bringToFront();
+ await button(observations,"Open board pack").click();
+ await check(observations).toContainText("Laundry tank");
+ await check(observations).toContainText("Previous month");
+ await bounds(b);
+ console.log("PASS operating evidence, independent decisions, suppressed ratios and scoped board pack");
+
  const sheet=p=>p.locator(".monthly");
  async function refresh(p,phase){
    await p.bringToFront();
@@ -231,5 +296,5 @@ await bounds(ops);
 console.log("PASS multi-site allocation, shared costs, recipient totals, MFA-only simulated reporting and viewport bounds");
 
  assert.deepEqual(errors,[]);
- console.log("PASS signed private close and evidence, two sessions, 1440 and 360, budget, import, cost, decision and viewport bounds");
+ console.log("PASS signed private close and evidence, four accounts, 1440, 390, 360 and 320, budget, import, cost, decision and viewport bounds");
 }finally{await browser.close()}

@@ -34,3 +34,5 @@ Use an injected time and local simulation data. Actual evidence is tracked in [t
 | LEPA10 | Retain a stale browser tab, worker, token or scheduled report through expiry. Start a job before and finish after the cutoff. | Recheck access on the server before work and protected writes. Reject unauthorised effects. Disallow offline bypass. |
 | LEPA11 | Attempt changes as a non-admin, then inspect authorised billing history and confirmed contract dates. | No unauthorised purchase or change. No change to supplier balances or agreed fuel credit. |
 | LEPA12 | Create a duplicate flag and a later signed correction before trial expiry. | Count only realised eligible credit once. Keep the historical summary available to authorised roles. |
+
+For LEEN07–09 and AU10 compare [the operating walkthrough](ENT2.md) with the underlying site revisions. Verify that one transfer changes two stock balances without increasing usage. Test an unsupported card transaction, an attempted self-resolution and a single-site board including a missing previous period. Require zero automatic postings or external actions.

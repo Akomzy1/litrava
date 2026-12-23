@@ -182,3 +182,7 @@ Previews do not create business records. Commands use If-Match and Idempotency-K
 - GET `allocations/{month}` lists eligible open sites for the current authorised preparer. POST `allocations/{month}/preview` checks receipt quantities, aggregate source identities, budgets and integer cost shares. The digest binds the selected sites, current site seals, subscription version, source data and calculated shares.
 - POST `allocations/{month}` requires the same draft, digest, confirmation, Idempotency-Key and the preview version as If-Match. A single database transaction appends one sealed revision per site and reserves the common document keys once. Site approvals remain separate.
 - POST `operations/commercial` accepts optional business, enterprise and enterprise_plus rates in integer kobo. The full MFA reviewer receives aggregate simulated activity only. No request can change prices or recognise revenue.
+
+### ENT2 · Operating evidence
+
+GET `usage/{month}` returns the current buyer site's authorised measurements, calculations, review actions, paired-transfer destinations, version and exclusive term end. GET `usage/{month}/board` requires board rights and compares the selected and previous month across enabled finance grants. POST `usage/{month}` accepts one confirmed plant, transfer, card or review entry with term version, If-Match and Idempotency-Key. Each source has a unique reference and owner. The existing JSON body limit remains unchanged. See [ENT2](ENT2.md).

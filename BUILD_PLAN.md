@@ -94,7 +94,7 @@ M7 adds the buyer entitlement boundary and W01–W10 alongside the SITE estimato
 | Phase | Depends on | Acceptance |
 | --- | --- | --- |
 | ENT1 · finance close | Local simulation selected on 22 December 2026. See [site allocations, workbook imports, bulk invitations, grant checks and the historical rehearsal](docs/ENT1.md). Formal acceptance still requires M9 and reviewed pilot controls. | Close a month with existing vendors only. Prove budgets, maker separation, buyer-private CSV/Excel imports, mutual terms, invoice, PO, receipt, credit and payment matching, ageing, cases, scoped AI citations with equivalent forms and controlled exports. Prove signed savings and reversals with no overlap. |
-| ENT2 · operating controls | ENT1, data quality and sector approval | Reconcile tanks, generator hours, transfers, maintenance, existing card spend and mileage. Show a 20 L variance as a review signal. Reject undefined ratios. Verify the board pack against scoped source records. |
+| ENT2 · operating controls | [Local simulation selected](docs/ENT2.md). Formal acceptance requires ENT1, data quality and sector approval. | Reconcile tanks, generator hours, transfers, maintenance, existing card spend and mileage. Show a 20 L variance as a review signal. Reject undefined ratios. Verify the board pack against scoped source records. |
 | ENT3 · integrations | ENT2, contract, security and provider decisions | Isolate each ERP, sensor, telematics, SSO and group grant. Test sibling denials, expired credentials, duplicate imports, audit and recovery before considering connection. |
 
 Use [the integration tests](docs/ACCEPTANCE.md). No release follows automatically.

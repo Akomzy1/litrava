@@ -198,11 +198,11 @@ def exercise():
                 script = (
                     ScriptDirectory.from_config(migrations()).get_revision(current_head()).module
                 )
-                assert script.revision == "0020_enterprise_access"
+                assert script.revision == "0021_operating_evidence"
                 with Operations.context(MigrationContext.configure(conn)):
                     script.downgrade()
                     assert not conn.scalar(
-                        text("SELECT has_table_privilege('litrava_api','close_audit_grants','INSERT')")
+                        text("SELECT has_table_privilege('litrava_api','operating_evidence','INSERT')")
                     )
                     script.upgrade()
             assert snapshot(target) == expected

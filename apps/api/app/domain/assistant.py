@@ -44,6 +44,7 @@ class Intent(Strict):
     access: Literal["standard", "compact"] | None = None
     mode: Literal["marketplace", "hybrid", "private"] | None = None
     preference: Literal["nearby", "earliest"] | None = None
+    operating: bool = False
     month: str | None = Field(None, pattern=r"^[1-9]\d{3}-(?:0[1-9]|1[0-2])$")
     customer: str | None = None
     ambiguity: str | None = None
@@ -122,6 +123,9 @@ class Local:
             )
         ):
             return reply("deny")
+        usage = re.fullmatch(r"(?:explain|show|review) (?:my |the )?(?:usage|tank variance|operating controls) (20[0-9]{2}-(?:0[1-9]|1[0-2]))[?.]?", s)
+        if usage:
+            return reply("advanced", month=usage[1], operating=True)
         close = re.fullmatch(r"(?:explain|show|review) (?:my |the )?(?:monthly |finance )?close (20[0-9]{2}-(?:0[1-9]|1[0-2]))[?.]?", s)
         if close:
             return reply("advanced", month=close[1])

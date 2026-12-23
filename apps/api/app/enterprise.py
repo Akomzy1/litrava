@@ -371,7 +371,9 @@ def append_revision(conn, a, items, month, s, action, reference, keys, secret):
 
 
 def install(api, engine):
-    from app import allocations, performance, portfolio
+    from app import allocations, performance, portfolio, usage
+
+    usage.install(api, engine)
 
     allocations.install(api, engine)
     performance.install(api, engine)

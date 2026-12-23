@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 
 const allowed = [
+  /^usage\/[0-9]{4}-[0-9]{2}(\/board)?$/,
   /^allocations\/[0-9]{4}-[0-9]{2}(\/preview)?$/,
   /^operations\/commercial$/,
   /^portfolio\/(workbook|invitations(\/preview)?|summary\/[0-9]{4}-[0-9]{2}|grants\/[0-9]{4}-[0-9]{2}|grants\/[a-f0-9-]{36}\/revoke|room(\/[a-f0-9-]{36})?)$/,

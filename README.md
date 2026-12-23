@@ -169,3 +169,7 @@ PRD v0.23 and LEPA01–12 govern pricing. Show Free at ₦0, Business and Enterp
 ### ENT1 · Local monthly close
 
 Review diesel history with Excel imports, shared-cost allocation, multi-site receipts, independent sign-off, private invitations and restricted invoice access. The full operations reviewer can model recurring software revenue and review renewal and churn counts. Physical Android and iPhone acceptance is deferred until pre-launch. See the [rehearsal](docs/ENT1.md).
+
+### ENT2 · Operating controls
+
+In the [buyer workspace](http://127.0.0.1:3000/workspace) open Operating controls to reconcile historical tank balances, generator hours, transfers and existing-card evidence. Review exceptions independently and compare authorised site results in the board pack. See the [local walkthrough](docs/ENT2.md).

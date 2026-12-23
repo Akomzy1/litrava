@@ -169,3 +169,7 @@ Use existing signed site statements as the sole source of consolidated results. 
 ## 22 December 2026 · Joint purchases and term churn
 
 Use a single atomic cross-site draft and independent site approvals. Allocate whole kobo with largest remainders and deterministic site ordering. Keep contested amounts outside settlement. Bind the preview to current signed history and reject repeated sources. Count expired paid terms without a timely confirmed successor as lapses, including a later reactivation. Keep modelled software amounts separate from booked revenue. The [90-day trial](ENT1.md) uses synthetic transactions only.
+
+## ENT2 · Local historical evidence
+
+The founder selected local operating controls after the ENT1 engineering rehearsal. Keep formal approvals and provider gates separate. Use completed Lagos months, whole litres, verified intervals and a declared inventory rate. Transfers require both site grants and separate evidence references before either balance is entered. Human review can escalate, resolve or reopen a case by appeal. No automatic loss estimate, payment, accusation or dispatch. Board totals remain unknown when the contributing sites lack evidence. See [ENT2](ENT2.md).

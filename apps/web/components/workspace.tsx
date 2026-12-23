@@ -7,6 +7,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import lagoon from "../../../website/assets/lagos.webp";
 import type { components } from "../lib/api";
 import { Assistant } from "./assistant";
+import { Usage } from "./usage";
 import { CommercialActivity, Portfolio } from "./portfolio";
 import { MonthClose } from "./month-close";
 import { Subscription } from "./subscription";
@@ -590,6 +591,8 @@ function Session({activate}:{activate:(active:boolean)=>void}) {
             <Subscription key={account.draft_scope} query={query} />
             {(active.role === "approver" || account.role === "admin") &&
               <MonthClose key={`close/${account.draft_scope}`} query={query} site={active.name} />}
+            {(active.role === "approver" || account.role === "admin") &&
+              <Usage key={`usage/${account.draft_scope}`} query={query} site={active.name} />}
             {(active.role === "approver" || active.role === "recipient" || account.role === "admin") &&
               <Portfolio key={`portfolio/${account.draft_scope}`} query={query}
                 site={active.name} admin={account.role==="admin"} viewer={active.role==="recipient"} />}

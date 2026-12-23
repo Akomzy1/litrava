@@ -139,3 +139,7 @@ After 0017, upgrade the local database to 0018_service_terms. Use the existing m
 ### ENT1 · Local monthly close
 
 Upgrade through 0019_finance_close and 0020_enterprise_access using the local migration command, rebuild the workspace and restart the API. Use a fresh rollback session to avoid replacing fictional team grants. See the [rehearsal](ENT1.md).
+
+### ENT2 · Operating controls
+
+Apply the additive 0021_operating_evidence migration with the existing migration command. Rebuild the workspace and restart the API. See [operating controls](ENT2.md) for the synthetic walkthrough. No device, issuer, payment or other external integration is required.

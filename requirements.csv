@@ -226,7 +226,7 @@ AU06,11,Adjustments,M5,verified,apps/api/tests/test_finance.py::test_two_bills_a
 AU07,11,Bilateral statements,M5,verified,apps/api/tests/test_controls.py::test_bilateral
 AU08,11,Evidence pack,M5,verified,apps/api/tests/test_controls.py::test_award_pack
 AU09,11,Period control,E1,in_progress,apps/api/tests/test_enterprise.py::test_pending_dispute_and_reopen + apps/api/tests/test_acceptance.py
-AU10,11,Stock and usage,E1,deferred,
+AU10,11,Stock and usage,E1,in_progress,ENT2 manual rehearsal in apps/api/tests/test_usage.py + docs/ENT2.md (E1 deferred)
 AU11,11,Audit room,E1,in_progress,apps/api/tests/test_portfolio.py::test_room + docs/ENT1.md (local simulation)
 AU12,11,Outcome measures,E1,deferred,
 EN01,14,Scope,M1,verified,apps/api/tests/test_controls.py::test_independent_asset_grants
@@ -300,9 +300,9 @@ LEEN06,Enterprise,Scoped AI explanations with sources and equivalent forms,ENT1,
 LESV01,Savings,Frozen comparable baseline and coverage disclosures,ENT1,in_progress,apps/api/tests/test_enterprise.py + docs/ENT1.md
 LESV02,Savings,Independent signoff no overlap and linked reversals,ENT1,in_progress,apps/api/tests/test_enterprise.py + docs/ENT1.md
 LESV03,Savings,Net costs counted once with negative and incomplete states,ENT1,in_progress,apps/api/tests/test_acceptance.py + apps/api/tests/test_enterprise.py + docs/ENT1.md
-LEEN07,Enterprise,Tank generator maintenance and consumption variance,ENT2,planned,
-LEEN08,Enterprise,Existing card data mileage review and independent evidence,ENT2,planned,
-LEEN09,Enterprise,Board pack and multi-site trends with data quality,ENT2,planned,
+LEEN07,Enterprise,Tank generator maintenance and consumption variance,ENT2,in_progress,apps/api/tests/test_usage.py::test_uncertainty + test_measurement_case_and_access + docs/ENT2.md
+LEEN08,Enterprise,Existing card data mileage review and independent evidence,ENT2,in_progress,apps/api/tests/test_usage.py::test_uncertainty + test_transfers_board_and_cards + docs/ENT2.md
+LEEN09,Enterprise,Board pack and multi-site trends with data quality,ENT2,in_progress,apps/api/tests/test_usage.py::test_transfers_board_and_cards + docs/ENT2.md
 LEEN10,Enterprise,Scoped ERP and sensor integration with idempotent imports,ENT3,planned,
 LEEN11,Enterprise,Contracted group permissions SSO and account support,ENT3,planned,
 LEPA01,Pricing,Four public plan categories and private paid prices,SITE,verified,tools/test_pricing.mjs

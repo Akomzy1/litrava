@@ -64,3 +64,7 @@ Answer questions about pricing, trials, renewals and expiry with the public plan
 ### ENT1 · Local monthly close
 
 Use “Explain close 2026-11” for a read-only explanation at the selected site. A current Enterprise seat, site finance grant and advanced AI permission are required. A citation identifies the statement and revision. Review month opens the equivalent records. The assistant cannot import, sign, reopen or reverse a benefit. See the [rehearsal](ENT1.md).
+
+### ENT2 · Operating evidence
+
+“Explain usage 2026-11” and “Show tank variance 2026-11” retrieve the current site's recorded variance and number of unresolved reviews. An authorised advanced analysis and active finance seat are required. The citation uses the site operating revision. Empty or incomplete evidence stays unknown. Open Operating controls for the equivalent source records. Conversation cannot record readings or close a review.

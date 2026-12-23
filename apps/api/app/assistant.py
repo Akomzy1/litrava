@@ -182,7 +182,7 @@ def ref(kind, id):
 
 def title(i):
     if i.topic=="advanced" and i.month:
-        return "Explain close "+i.month
+        return ("Explain usage " if i.operating else "Explain close ")+i.month
     parts = [TITLES[i.topic]]
     if i.litres:
         parts.append(f"{i.litres:,} L")
@@ -332,6 +332,19 @@ class Desk:
                 if not row:
                     return done("A new premium check requires active access. See Plans & billing or continue with ordinary records.")
                 commercial.authorise(conn,a,"advanced_ai",p.clock(),row["version"])
+                if i.month and i.operating:
+                    from app.usage import desk
+
+                    usage = desk(conn, a, i.month)
+                    commercial.authorise(conn, a, "advanced_ai", p.clock(), row["version"])
+                    if not usage.items:
+                        return done("Insufficient evidence for this site and month. Open Operating controls.", "finance")
+                    cite("site-usage/"+i.month,usage.revision,"Selected site · operating evidence "+i.month)
+                    variances = [x.result.metrics["variance"] for x in usage.items if x.kind=="plant"]
+                    amount = f"{sum(variances):g} L" if variances and None not in variances else "unavailable"
+                    cases = sum(x.state in ("open","escalated","appealed") for x in usage.items)
+                    return done(f"{i.month} · Recorded tank variance {amount}. {cases} open reviews. "
+                                "Check readings, transfer timing and issues in Operating controls. No loss or saving is assumed.", "finance")
                 if i.month:
                     from app.enterprise import read
 
